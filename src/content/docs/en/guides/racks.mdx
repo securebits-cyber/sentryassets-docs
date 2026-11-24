@@ -41,7 +41,7 @@ Mounts can be dragged or moved one unit with the arrow keys; the rack never take
 
 <Steps>
 
-1. Choose a mount in the rack. Under **Ports of …**, **Add ports** adds a row: **Prefix** and a running number, such as “Gi1/0/” with 1 to 24, at most 128 ports at once.
+1. Choose a mount in the rack. Under **Ports of …**, **Add ports** adds a row: **Prefix** and a running number, such as “Gi1/0/” with 1 to 24, at most 128 ports at once. **Kind** sets the connector (such as RJ45, SFP+ or LC), **Speed** optionally what the ports carry at most: 100 Mbit/s, 1, 2.5, 5, 10, 25, 40, 50, 100 or 400 Gbit/s; **Not specified** leaves it open. Both apply to every port of the row and can be changed at each port afterwards. Ports of the kinds console, USB and power have no speed; the field does not show for them.
 
 2. If the device reports its interfaces by SNMP through the [collector](/en/guides/collector/#snmpv3-and-lldp), take them over with **Take over … ports**.
 
@@ -63,7 +63,7 @@ Only patch panels have a rear; devices and other mounts have ports in front only
 
 ## Printing the port list
 
-The port list shows the ports of one device or of all devices with ports, each with **Type**, **Label** and **Description** and, if wanted, the other end and the cable.
+The port list shows the ports of one device or of all devices with ports, each with **Type**, **Label** and **Description**, with the **Speed** once a port of the device has one, and, if wanted, the other end and the cable.
 
 <Steps>
 

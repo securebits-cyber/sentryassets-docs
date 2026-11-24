@@ -41,7 +41,7 @@ Einbauten lassen sich ziehen oder mit den Pfeiltasten um eine Einheit verschiebe
 
 <Steps>
 
-1. Wählen Sie im Rack einen Einbau. Unter **Ports von …** legen Sie mit **Ports anlegen** eine Reihe an: **Präfix** und fortlaufende Nummer, etwa „Gi1/0/“ mit 1 bis 24, höchstens 128 Ports auf einmal.
+1. Wählen Sie im Rack einen Einbau. Unter **Ports von …** legen Sie mit **Ports anlegen** eine Reihe an: **Präfix** und fortlaufende Nummer, etwa „Gi1/0/“ mit 1 bis 24, höchstens 128 Ports auf einmal. Mit **Art** wählen Sie den Anschluss (etwa RJ45, SFP+ oder LC), mit **Geschwindigkeit** optional, was die Ports höchstens leisten: 100 Mbit/s, 1, 2,5, 5, 10, 25, 40, 50, 100 oder 400 Gbit/s; **Nicht angegeben** lässt sie offen. Beides gilt für alle Ports der Reihe und lässt sich danach am einzelnen Port ändern. Ports der Arten Konsole, USB und Strom haben keine Geschwindigkeit; das Feld erscheint dort nicht.
 
 2. Meldet das Gerät seine Schnittstellen per SNMP über den [Collector](/guides/collector/#snmpv3-und-lldp), übernehmen Sie sie mit **… Ports übernehmen**.
 
@@ -65,7 +65,7 @@ Unter **Vorschläge aus LLDP** stehen Kabel, die die Switches selbst melden; jed
 
 ## Portliste drucken
 
-Die Portliste zeigt die Ports eines Geräts oder aller Geräte mit Ports, je mit **Typ**, **Beschriftung** und **Beschreibung**, auf Wunsch mit der Gegenseite und dem Kabel.
+Die Portliste zeigt die Ports eines Geräts oder aller Geräte mit Ports, je mit **Typ**, **Beschriftung** und **Beschreibung**, mit der **Geschwindigkeit**, sobald ein Port des Geräts eine hat, und auf Wunsch mit der Gegenseite und dem Kabel.
 
 <Steps>
 
