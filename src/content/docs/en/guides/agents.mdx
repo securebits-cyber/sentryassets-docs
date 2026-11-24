@@ -179,6 +179,17 @@ Notes:
 - **Enrolling again:** stop the service first (`sudo systemctl stop sentryassets-agent`) and start it again afterwards. The command from the rollout dialog does that itself.
 - **Service does not start, "access denied":** see the following section.
 
+### The installation command stops
+
+The command installs only a program whose SHA-256 sum is right. If it stops before that, nothing is installed, and its message names the cause:
+
+- **"The download … failed":** the download itself failed, there is no file. The message carries the reason the system gives, such as DNS, a proxy, an HTTP error or the certificate. With a certificate error, the computer must trust the CA that issued the certificate of the server. On Windows you can download the file in a browser instead and run the command in the same folder; it checks that file alike. The certificate check cannot be switched off.
+- **"The file … was used instead of the download and does not match this version"** (Windows): the current folder holds a file with the name of the program that belongs to another version. The command takes such a file instead of the download. Delete it or change to an empty folder; the command itself leaves your file as it is.
+- **"… was removed or locked right after it was fetched"** (Windows) or **"… is missing or cannot be read"** (Linux): the file was gone or unreadable after it was fetched, mostly because of a virus scanner or application control. See [Exclusions in virus scanners and EDR](#exclusions-in-virus-scanners-and-edr).
+- **"The download … does not match this version":** the fetched file has other content, often the error page of a proxy. The message names the expected and the found sum and the size of the file; an error page is only a few kilobytes.
+- **"Windows did not start the program":** the program is checked, but Windows does not start it because application control (Smart App Control, WDAC, AppLocker) or a virus scanner blocks it. The Windows programs are not signed with Authenticode yet; where your policy allows signed programs only, allow the file there by its SHA-256 sum, which the message names. The command puts a previous installation back.
+- **"The system did not start …"** (Linux, status 126): the folder of the program is mounted `noexec`, or SELinux, AppArmor or fapolicyd blocks it.
+
 ### Service does not start: access denied
 
 If a virus scanner or EDR product has quarantined the agent, it looks like this:

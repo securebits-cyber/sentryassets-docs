@@ -121,3 +121,12 @@ The collector's findings are no longer visible afterwards; assets you took over 
 - **No scan after a restart:** the collector remembers when the last scan began and scans again only once the interval has passed. A scan by hand with `run --once` counts as well.
 - **An approval does not take effect at once:** after a refused message, for example while the approval is pending, the collector waits with a growing interval of up to 15 minutes before it tries again.
 - **Clock:** if the host's clock is off by more than 5 minutes, the log carries a warning; certificates need a correct clock.
+
+### The installation command stops
+
+The command installs only a program whose SHA-256 sum is right. If it stops before that, nothing is installed, and its message names the cause:
+
+- **"The download … failed":** the download itself failed, there is no file. The message carries the reason the system gives, such as DNS, a proxy, an HTTP error or the certificate. With a certificate error, the computer must trust the CA that issued the certificate of the server. The certificate check cannot be switched off.
+- **"… is missing or cannot be read"** (Linux): the file was gone or unreadable after it was fetched, mostly because of a virus scanner or application control.
+- **"The download … does not match this version":** the fetched file has other content, often the error page of a proxy. The message names the expected and the found sum and the size of the file; an error page is only a few kilobytes.
+- **"The system did not start …"** (Linux, status 126): the folder of the program is mounted `noexec`, or SELinux, AppArmor or fapolicyd blocks it.

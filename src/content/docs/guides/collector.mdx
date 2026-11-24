@@ -121,3 +121,12 @@ Die Funde des Collectors sind danach nicht mehr sichtbar; Assets, die Sie aus ih
 - **Nach einem Neustart kein Scan:** Der Collector merkt sich den Beginn des letzten Scans und scannt erst wieder, wenn das Intervall um ist. Auch ein Scan von Hand mit `run --once` zählt.
 - **Freigabe wirkt nicht sofort:** Nach einer abgelehnten Meldung, etwa solange die Freigabe aussteht, wartet der Collector mit wachsendem Abstand bis zu 15 Minuten bis zum nächsten Versuch.
 - **Uhrzeit:** Weicht die Uhr des Hosts mehr als 5 Minuten ab, steht eine Warnung im Log; Zertifikate brauchen eine korrekte Uhr.
+
+### Der Installationsbefehl bricht ab
+
+Der Befehl installiert nur ein Programm, dessen SHA-256-Summe stimmt. Bricht er vorher ab, ist nichts installiert, und seine Meldung (auf Englisch) nennt die Ursache:
+
+- **„The download … failed“:** Der Download selbst ist gescheitert, es gibt keine Datei. Die Meldung nennt die Ursache des Systems, etwa DNS, Proxy, einen HTTP-Fehler oder das Zertifikat. Bei einem Zertifikatsfehler muss der Rechner der CA vertrauen, die das Zertifikat des Servers ausgestellt hat. Die Zertifikatsprüfung lässt sich nicht abschalten.
+- **„… is missing or cannot be read“** (Linux): Die Datei war nach dem Laden nicht mehr da oder nicht lesbar, meist durch einen Virenscanner oder eine Anwendungssteuerung.
+- **„The download … does not match this version“:** Die geladene Datei hat einen anderen Inhalt, oft die Fehlerseite eines Proxys. Die Meldung nennt die erwartete und die tatsächliche Summe und die Größe der Datei; eine Fehlerseite ist nur wenige Kilobyte groß.
+- **„The system did not start …“** (Linux, Status 126): Der Ordner des Programms ist mit `noexec` eingehängt, oder SELinux, AppArmor oder fapolicyd blockiert es.

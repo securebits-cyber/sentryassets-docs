@@ -146,6 +146,17 @@ Hinweise dazu:
 | Zertifikat ungültig | Name des Domänencontrollers nicht im Zertifikat oder falsche CA in `--ca-file`. |
 | Anmeldung abgelehnt | Bind-Name oder Passwort falsch; mit `set` neu setzen. Nach einer Ablehnung versucht der Verzeichnis-Agent keine weiteren Domänencontroller, damit das Konto nicht gesperrt wird. |
 
+### Der Installationsbefehl bricht ab
+
+Der Befehl installiert nur ein Programm, dessen SHA-256-Summe stimmt. Bricht er vorher ab, ist nichts installiert, und seine Meldung (auf Englisch) nennt die Ursache:
+
+- **„The download … failed“:** Der Download selbst ist gescheitert, es gibt keine Datei. Die Meldung nennt die Ursache des Systems, etwa DNS, Proxy, einen HTTP-Fehler oder das Zertifikat. Bei einem Zertifikatsfehler muss der Rechner der CA vertrauen, die das Zertifikat des Servers ausgestellt hat. Unter Windows können Sie die Datei stattdessen im Browser laden und den Befehl im selben Ordner starten; er prüft sie genauso. Die Zertifikatsprüfung lässt sich nicht abschalten.
+- **„The file … was used instead of the download and does not match this version“** (Windows): Im aktuellen Ordner liegt eine Datei mit dem Namen des Programms, die zu einer anderen Version gehört. Der Befehl nimmt eine solche Datei statt des Downloads. Löschen Sie sie oder wechseln Sie in einen leeren Ordner; der Befehl selbst lässt Ihre Datei unverändert.
+- **„… was removed or locked right after it was fetched“** (Windows) oder **„… is missing or cannot be read“** (Linux): Die Datei war nach dem Laden nicht mehr da oder nicht lesbar, meist durch einen Virenscanner oder eine Anwendungssteuerung. Siehe [Ausnahmen in Virenscannern und EDR](#ausnahmen-in-virenscannern-und-edr).
+- **„The download … does not match this version“:** Die geladene Datei hat einen anderen Inhalt, oft die Fehlerseite eines Proxys. Die Meldung nennt die erwartete und die tatsächliche Summe und die Größe der Datei; eine Fehlerseite ist nur wenige Kilobyte groß.
+- **„Windows did not start the program“:** Das Programm ist geprüft, aber Windows startet es nicht, weil eine Anwendungssteuerung (Smart App Control, WDAC, AppLocker) oder ein Virenscanner es blockiert. Die Windows-Programme sind noch nicht mit Authenticode signiert; lässt Ihre Richtlinie nur signierte Programme zu, geben Sie die Datei dort über ihre SHA-256-Summe frei, die in der Meldung steht. Eine vorherige Installation stellt der Befehl wieder her.
+- **„The system did not start …“** (Linux, Status 126): Der Ordner des Programms ist mit `noexec` eingehängt, oder SELinux, AppArmor oder fapolicyd blockiert es.
+
 ### Dienst startet nicht: Zugriff verweigert
 
 Hat ein Virenscanner oder EDR-Produkt den Verzeichnis-Agent in Quarantäne genommen, sieht das so aus:
