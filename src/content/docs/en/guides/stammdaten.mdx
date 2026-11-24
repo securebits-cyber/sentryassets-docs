@@ -56,6 +56,17 @@ The category **Unassigned** is special: new devices from agents and network scan
 
 The standard categories come with recommended fields such as purchase date, warranty, firmware version or licence type. **Add recommended fields** above the tree creates the missing ones; existing fields stay as they are.
 
+The standard category **UPS** for uninterruptible power supplies (key `usv`, top level, device class **Network**) has these fields:
+
+- **Purchase date**, **Warranty until**, **Firmware version** and **IP address**
+- **Apparent power (VA)** and **Real power (W)**
+- **Topology:** **Online (VFI)**, **Line-interactive (VI)** or **Offline (VFD)**
+- **Runtime (minutes)**
+- **Battery last replaced** and **Battery replacement due**
+- **Number of outlets**
+
+New installations have the category from the start, existing ones get it with the update. If you already created a category of your own with the key `usv`, it keeps its name and fields. It gets these fields when you choose **Add recommended fields** above the tree under **Master data › Categories**.
+
 ### Fields of your own
 
 Every category can have fields of its own, such as the IMEI of mobile devices or the end of warranty of laptops. They appear in the asset form and in the profile under **Category fields**.
