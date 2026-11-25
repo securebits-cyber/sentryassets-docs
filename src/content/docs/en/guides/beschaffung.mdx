@@ -99,7 +99,7 @@ Not everything of an approved request is ordered at once: one part can be delive
 
 </Steps>
 
-With everything ticked in full, the whole request is ordered as before. Order less, and an [order](#orders-without-a-request) of its own is created with a number of its own, such as `BE-0005`. It takes the subject, location, supplier, cost center, price basis and the approved unit prices. Change its supplier and offer with **Edit** if needed; its positions stay as they were ordered. The toast after creating it offers **Undo**: the partial order is then cancelled and deleted.
+With everything ticked in full, the whole request is ordered as before. Order less, and an [order](#orders-without-a-request) of its own is created with a number of its own, such as `BE-0005`. It takes the subject, location, supplier, cost center, price basis and the approved unit prices. Change its supplier and offer with **Edit** if needed. Of its positions you change only the **Quantity**; item, kind and unit price stay as approved. The toast after creating it offers **Undo**: the partial order is then cancelled and deleted.
 
 The request's page then shows the card **Orders** with every partial order and its status, and below each position how much is ordered, such as **1 of 4 ordered**. **Create partial order** in the card orders a further part; only what is still open is offered. The partial order names the request under **For request**, with a link back.
 
@@ -107,7 +107,8 @@ How a request with partial orders behaves:
 
 - **The status follows the orders:** **Approved** while anything is open; **Ordered** once everything is ordered; **Received** once every partial order not cancelled is received. The request then offers no steps of its own.
 - **Receipt per partial order:** each partial order has its own [receipt](#booking-a-receipt-into-stock) and books its consumables itself. Devices as assets (from Pro) are created on the partial order too.
-- **Cancelled:** a cancelled partial order frees its quantities again. It can be resumed only while they are still open.
+- **Correcting the quantity:** until a partial order is received, **Edit** changes the **Quantity** of its positions, up to what the request still has open; the field names the most that is possible. Order less, and the request goes back to **Approved**; once nothing is open any more, it is **Ordered**.
+- **Cancelled:** a cancelled partial order frees its quantities again. It can be resumed only while they are still open. If another order has taken part of them, lower the **Quantity** first and then resume the order.
 - **What was approved stays:** positions, supplier, offer and price of the request no longer change; department, location and requester still do.
 - **Costs:** the [cost report](/en/guides/kostenstellen/) counts the partial orders, not the request itself, so nothing counts twice.
 - **Rights:** as for ordering: the right to change procurement; with [rights per location](/en/pro/standortrechte/) (from Pro) write access at the request's location.
@@ -157,7 +158,7 @@ stateDiagram-v2
 
 - **Cancel order** ends an order, **Resume order** brings it back to **Ordered**.
 - **Mark as received** records the [receipt](#booking-a-receipt-into-stock); **Take back receipt** takes it back.
-- Until the receipt you can change the content freely. Once the order is received or cancelled, positions, supplier, offer and price stay as they were; you can still change **Department**, **Location** and **Ordered by**.
+- Until the receipt you can change the content freely, on a cancelled order too, for instance to correct the quantity before you resume it. Once the order is received, positions, supplier, offer and price stay as they were; you can still change **Department**, **Location** and **Ordered by**.
 - An order can be **deleted** only once it is cancelled. The audit log keeps a record of it.
 
 ### Print, PDF and e-mail
@@ -424,6 +425,8 @@ Allowed are **PNG** and **JPEG** of at most **512 KB** and **4096 × 4096 pixels
 
 - **“This step is not possible from the current status.”** The change is not part of the flow, such as from **Requested** straight to **Ordered**. Record the approval first.
 - **“An ordered request cannot be deleted.”** Withdraw it instead, or take back the order. Cancel an order first with **Cancel order**; then it can be deleted.
+- **“No more than is open can be ordered. Another order has taken the quantity meanwhile.”** The **Quantity** of a partial order is above what the request still has open for this position. Enter at most the value the field names.
+- **“Only the quantity of a partial order's positions can be changed.”** Item, kind and unit price of a partial order come from the approved request. If you need something else, cancel the partial order and record an order of its own or a new request.
 - **“Linking is possible once the request is approved.”** Assets and consumables can be assigned only to an approved request.
 - **“This receipt was booked already. Correct a wrong booking in the consumables with a counter-booking.”** The receipt was taken back and recorded again; the first bookings still stand. Record the receipt without the tick **Book … in** and correct the stock in the consumables.
 - **“No more than was ordered can be booked in.”** The **Quantity** of a position is above the quantity ordered. Book in at most what was ordered; book an over-delivery in the consumables as a separate **Receipt**.

@@ -99,7 +99,7 @@ Nicht alles aus einem freigegebenen Antrag wird auf einmal bestellt: Ein Teil is
 
 </Steps>
 
-Bleibt alles ausgewählt und in voller Menge, wird der ganze Antrag bestellt wie bisher. Bestellen Sie weniger, entsteht eine eigene [Bestellung](#bestellungen-ohne-antrag) mit eigener Nummer, etwa `BE-0005`. Sie übernimmt Betreff, Standort, Lieferant, Kostenstelle, Preisbasis und die freigegebenen Einzelpreise. Den Lieferanten und das Angebot ändern Sie dort bei Bedarf mit **Bearbeiten**; ihre Positionen bleiben, wie sie bestellt wurden. Der Toast nach dem Anlegen bietet **Rückgängig**: Die Teilbestellung wird dann storniert und gelöscht.
+Bleibt alles ausgewählt und in voller Menge, wird der ganze Antrag bestellt wie bisher. Bestellen Sie weniger, entsteht eine eigene [Bestellung](#bestellungen-ohne-antrag) mit eigener Nummer, etwa `BE-0005`. Sie übernimmt Betreff, Standort, Lieferant, Kostenstelle, Preisbasis und die freigegebenen Einzelpreise. Den Lieferanten und das Angebot ändern Sie dort bei Bedarf mit **Bearbeiten**. An ihren Positionen ändern Sie nur die **Anzahl**; Bezeichnung, Art und Einzelpreis bleiben, wie sie freigegeben wurden. Der Toast nach dem Anlegen bietet **Rückgängig**: Die Teilbestellung wird dann storniert und gelöscht.
 
 Die Seite des Antrags zeigt danach die Karte **Bestellungen** mit allen Teilbestellungen und ihrem Status, und unter jeder Position, wie viel bestellt ist, etwa **1 von 4 bestellt**. **Teilbestellung anlegen** in der Karte bestellt einen weiteren Teil; angeboten wird nur, was noch offen ist. Die Teilbestellung nennt unter **Zum Antrag** die Nummer des Antrags mit Link zurück.
 
@@ -107,7 +107,8 @@ So verhält sich ein Antrag mit Teilbestellungen:
 
 - **Der Status folgt den Bestellungen:** **Freigegeben**, solange etwas offen ist; **Bestellt**, sobald alles bestellt ist; **Im Inventar aufgenommen**, sobald jede nicht stornierte Teilbestellung aufgenommen ist. Eigene Schritte bietet der Antrag dann nicht mehr an.
 - **Wareneingang je Teilbestellung:** Jede Teilbestellung hat ihren eigenen [Wareneingang](#wareneingang-einbuchen) und bucht ihr Verbrauchsmaterial selbst ein. Geräte als Assets (ab Pro) legen Sie ebenfalls an der Teilbestellung an.
-- **Storniert:** Eine stornierte Teilbestellung gibt ihre Mengen wieder frei. Fortsetzen lässt sie sich nur, solange diese Mengen noch offen sind.
+- **Anzahl berichtigen:** Solange eine Teilbestellung nicht aufgenommen ist, ändern Sie mit **Bearbeiten** die **Anzahl** ihrer Positionen, höchstens bis zu dem, was der Antrag noch offen hat; das Feld nennt den Höchstwert. Bestellen Sie weniger, geht der Antrag zurück auf **Freigegeben**; ist danach nichts mehr offen, steht er auf **Bestellt**.
+- **Storniert:** Eine stornierte Teilbestellung gibt ihre Mengen wieder frei. Fortsetzen lässt sie sich nur, solange diese Mengen noch offen sind. Hat eine andere Bestellung einen Teil davon übernommen, senken Sie zuerst die **Anzahl** und setzen die Bestellung dann fort.
 - **Was freigegeben wurde, bleibt:** Positionen, Lieferant, Angebot und Preis des Antrags ändern sich nicht mehr; Abteilung, Standort und Antragsteller schon.
 - **Kosten:** Der [Kostenbericht](/guides/kostenstellen/) zählt die Teilbestellungen, nicht den Antrag selbst, damit nichts doppelt zählt.
 - **Rechte:** wie beim Bestellen: das Recht, die Beschaffung zu ändern; mit [Rechten je Standort](/pro/standortrechte/) (ab Pro) Schreibrecht am Standort des Antrags.
@@ -157,7 +158,7 @@ stateDiagram-v2
 
 - **Bestellung stornieren** beendet eine Bestellung, **Bestellung fortsetzen** holt sie zurück auf **Bestellt**.
 - **Als aufgenommen markieren** erfasst den [Wareneingang](#wareneingang-einbuchen); **Aufnahme zurücknehmen** nimmt ihn zurück.
-- Bis zum Eingang ändern Sie den Inhalt frei. Ist die Bestellung aufgenommen oder storniert, bleiben Positionen, Lieferant, Angebot und Preis, wie sie waren; **Abteilung**, **Standort** und **Bestellt von** können Sie weiter ändern.
+- Bis zum Eingang ändern Sie den Inhalt frei, auch an einer stornierten Bestellung, etwa um die Menge zu berichtigen, bevor Sie sie fortsetzen. Ist die Bestellung aufgenommen, bleiben Positionen, Lieferant, Angebot und Preis, wie sie waren; **Abteilung**, **Standort** und **Bestellt von** können Sie weiter ändern.
 - **Löschen** lässt sich eine Bestellung erst, wenn sie storniert ist. Im Audit-Log bleibt sie vermerkt.
 
 ### Drucken, PDF und E-Mail
@@ -424,6 +425,8 @@ Erlaubt sind **PNG** und **JPEG** mit höchstens **512 KB** und **4096 × 4096 P
 
 - **„Dieser Schritt geht vom aktuellen Status aus nicht.“** Der Wechsel ist im Ablauf nicht vorgesehen, etwa von **Beantragt** direkt zu **Bestellt**. Erfassen Sie zuerst die Freigabe.
 - **„Ein bestellter Antrag lässt sich nicht löschen.“** Ziehen Sie ihn stattdessen zurück oder nehmen Sie die Bestellung zurück. Eine Bestellung stornieren Sie zuerst mit **Bestellung stornieren**; danach lässt sie sich löschen.
+- **„Mehr als offen lässt sich nicht bestellen. Eine andere Bestellung hat die Menge inzwischen übernommen.“** Die **Anzahl** einer Teilbestellung liegt über dem, was der Antrag für diese Position noch offen hat. Tragen Sie höchstens den Wert ein, den das Feld nennt.
+- **„An den Positionen einer Teilbestellung lässt sich nur die Anzahl ändern.“** Bezeichnung, Art und Einzelpreis einer Teilbestellung kommen aus dem freigegebenen Antrag. Brauchen Sie etwas anderes, stornieren Sie die Teilbestellung und erfassen Sie eine eigene Bestellung oder einen neuen Antrag.
 - **„Verknüpfen geht erst nach der Freigabe.“** Assets und Verbrauchsmaterial lassen sich erst einem freigegebenen Antrag zuordnen.
 - **„Für diesen Eingang wurde schon gebucht. Eine falsche Buchung berichtigen Sie im Verbrauchsmaterial mit einer Gegenbuchung.“** Der Eingang wurde zurückgenommen und erneut erfasst; die ersten Buchungen stehen noch. Erfassen Sie den Eingang ohne Haken bei **… einbuchen** und berichtigen Sie den Bestand im Verbrauchsmaterial.
 - **„Mehr als bestellt lässt sich nicht einbuchen.“** Die **Menge** einer Position liegt über der bestellten Anzahl. Buchen Sie höchstens die bestellte Menge ein; eine Mehrlieferung buchen Sie im Verbrauchsmaterial als eigenen **Zugang**.
