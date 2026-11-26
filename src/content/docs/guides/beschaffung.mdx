@@ -157,7 +157,7 @@ stateDiagram-v2
 ```
 
 - **Bestellung stornieren** beendet eine Bestellung, **Bestellung fortsetzen** holt sie zurück auf **Bestellt**.
-- **Als aufgenommen markieren** erfasst den [Wareneingang](#wareneingang-einbuchen); **Aufnahme zurücknehmen** nimmt ihn zurück.
+- **Als aufgenommen markieren** erfasst den [Wareneingang](#wareneingang-einbuchen); [**Aufnahme zurücknehmen**](#aufnahme-zurücknehmen) nimmt ihn zurück und bucht eingebuchtes Verbrauchsmaterial wieder aus.
 - Bis zum Eingang ändern Sie den Inhalt frei, auch an einer stornierten Bestellung, etwa um die Menge zu berichtigen, bevor Sie sie fortsetzen. Ist die Bestellung aufgenommen, bleiben Positionen, Lieferant, Angebot und Preis, wie sie waren; **Abteilung**, **Standort** und **Bestellt von** können Sie weiter ändern.
 - **Löschen** lässt sich eine Bestellung erst, wenn sie storniert ist. Im Audit-Log bleibt sie vermerkt.
 
@@ -297,7 +297,7 @@ Ist geliefert, wählen Sie bei einem Antrag oder einer Bestellung **Als aufgenom
 Eingang und Buchungen geschehen in einem Schritt: Gelingt eine Buchung nicht, wird auch der Eingang nicht erfasst. Jede Buchung ist ein **Zugang** am gewählten Lagerort mit dem Datum der Aufnahme. Der gebuchte Artikel wird dabei mit dem Antrag oder der Bestellung verknüpft und erscheint in der Karte **Im Inventar**.
 
 - **Menge:** je Position zusammen höchstens die bestellte; weniger geht, etwa bei einer Teillieferung.
-- **Nur einmal:** Ein Antrag oder eine Bestellung bucht nur einmal ein.
+- **Nur einmal:** Ein Antrag oder eine Bestellung bucht nur einmal ein. Erst nach [**Aufnahme zurücknehmen**](#aufnahme-zurücknehmen), das die Buchungen wieder ausbucht, bucht ein neuer Eingang erneut.
 - **Herkunft:** Jede Buchung nennt den Antrag oder die Bestellung, aus dem sie kam. Im [Verbrauchsmaterial](/guides/verbrauchsmaterial/) zeigt die Spalte **Beleg** unter **Buchungen** die Nummer, etwa `BE-0003`, mit Link zurück. Diese Angabe setzt nur der Server.
 - **Rechte:** Einbuchen darf, wer Verbrauchsmaterial ändern darf. Fehlt Ihnen dieses Recht, steht im Dialog „Zum Einbuchen fehlt Ihnen das Recht, Verbrauchsmaterial zu ändern; der Eingang wird ohne Buchung erfasst.“ Mit [Rechten je Standort](/pro/standortrechte/) (ab Pro) brauchen Sie zusätzlich Schreibrecht am Lagerort.
 
@@ -336,8 +336,18 @@ So wird gezählt:
 
 Der Server prüft beim Einbuchen Rechte und Mengen wie ohne Scan.
 
-<Aside type="caution" title="Ein zurückgenommener Eingang behält seine Buchungen">
-**Aufnahme zurücknehmen** setzt nur den Status zurück. Die Buchungen bleiben stehen, denn Buchungen werden nie geändert oder gelöscht. Ein erneuter Eingang derselben Bestellung bucht deshalb nichts mehr. Eine falsche Buchung berichtigen Sie im Verbrauchsmaterial mit einer Gegenbuchung, etwa einer **Entnahme** oder einer **Inventur**.
+### Aufnahme zurücknehmen
+
+**Aufnahme zurücknehmen** setzt den Status auf **Bestellt** zurück und bucht wieder aus, was dieser Wareneingang ins Verbrauchsmaterial gebucht hat. Hat der Eingang Verbrauchsmaterial gebracht, fragt ein Dialog vorher nach.
+
+- **Gegenbuchung:** Je Artikel und Lagerort entsteht eine Buchung **Wareneingang zurückgenommen** über die eingebuchte Menge, mit derselben Nummer in der Spalte **Beleg**. Die Buchungen des Eingangs selbst bleiben stehen, denn Buchungen werden nie geändert oder gelöscht.
+- **Im Inventar:** Die ausgebuchten Artikel stehen nicht mehr in der Karte **Im Inventar**. Ein Artikel, den der Wareneingang neu angelegt hat, bleibt mit Bestand 0 bestehen, und die Position nennt ihn weiter. Angelegte oder verknüpfte Assets bleiben, wie sie sind.
+- **Ganz oder gar nicht:** Wurde inzwischen etwas entnommen und liegt an einem Lagerort weniger, als dort auszubuchen ist, wird die Rücknahme abgelehnt und nichts geändert. Der Dialog nennt die Artikel. Buchen Sie zuerst zurück, was entnommen wurde, etwa mit einem **Zugang**, und nehmen Sie die Aufnahme dann zurück.
+- **Danach:** Der nächste Eingang derselben Bestellung bucht neu ein. Nach einer Rücknahme mit Gegenbuchung gibt es im Hinweis kein **Rückgängig**: Erfassen Sie den Eingang wieder über **Als aufgenommen markieren**, damit Sie Lagerort und Menge wählen.
+- **Rechte:** Wird etwas ausgebucht, brauchen Sie dieselben Rechte wie zum Einbuchen: Verbrauchsmaterial ändern und, mit [Rechten je Standort](/pro/standortrechte/), Schreibrecht an jedem betroffenen Lagerort.
+
+<Aside type="note" title="Wareneingänge, die vor dieser Version zurückgenommen wurden">
+Früher blieben die Buchungen bei einer Rücknahme stehen. Solange aus einer solchen Bestellung noch Verbrauchsmaterial gebucht ist, lässt sie sich nicht stornieren, ihre Anzahl nicht unter das Gebuchte senken, als Teilbestellung nicht löschen, und ihr Antrag nimmt keine neue Teilbestellung an. So lösen Sie das auf: Erfassen Sie den Eingang noch einmal ohne Haken bei **… einbuchen** und wählen Sie danach **Aufnahme zurücknehmen**; dabei werden auch die alten Buchungen ausgebucht. Eine stornierte Teilbestellung setzen Sie dafür zuerst fort.
 </Aside>
 
 ## Nachbestellen
@@ -428,7 +438,8 @@ Erlaubt sind **PNG** und **JPEG** mit höchstens **512 KB** und **4096 × 4096 P
 - **„Mehr als offen lässt sich nicht bestellen. Eine andere Bestellung hat die Menge inzwischen übernommen.“** Die **Anzahl** einer Teilbestellung liegt über dem, was der Antrag für diese Position noch offen hat. Tragen Sie höchstens den Wert ein, den das Feld nennt.
 - **„An den Positionen einer Teilbestellung lässt sich nur die Anzahl ändern.“** Bezeichnung, Art und Einzelpreis einer Teilbestellung kommen aus dem freigegebenen Antrag. Brauchen Sie etwas anderes, stornieren Sie die Teilbestellung und erfassen Sie eine eigene Bestellung oder einen neuen Antrag.
 - **„Verknüpfen geht erst nach der Freigabe.“** Assets und Verbrauchsmaterial lassen sich erst einem freigegebenen Antrag zuordnen.
-- **„Für diesen Eingang wurde schon gebucht. Eine falsche Buchung berichtigen Sie im Verbrauchsmaterial mit einer Gegenbuchung.“** Der Eingang wurde zurückgenommen und erneut erfasst; die ersten Buchungen stehen noch. Erfassen Sie den Eingang ohne Haken bei **… einbuchen** und berichtigen Sie den Bestand im Verbrauchsmaterial.
+- **„Der Bestand reicht dafür nicht mehr: …“** Seit dem Wareneingang wurde von den genannten Artikeln etwas entnommen; die Rücknahme würde mehr ausbuchen, als am Lagerort liegt. Es wurde nichts geändert. Buchen Sie zuerst zurück, was entnommen wurde, siehe [Aufnahme zurücknehmen](#aufnahme-zurücknehmen).
+- **„Aus einer früheren Aufnahme ist noch Verbrauchsmaterial gebucht. …“** Der Wareneingang wurde vor dieser Version zurückgenommen, seine Buchungen stehen noch. Deshalb bucht ein neuer Eingang nichts ein, und Stornieren, Löschen, eine kleinere Menge und eine neue Teilbestellung sind gesperrt. Erfassen Sie den Eingang ohne Haken bei **… einbuchen** und wählen Sie danach **Aufnahme zurücknehmen**; dabei werden die alten Buchungen ausgebucht.
 - **„Mehr als bestellt lässt sich nicht einbuchen.“** Die **Menge** einer Position liegt über der bestellten Anzahl. Buchen Sie höchstens die bestellte Menge ein; eine Mehrlieferung buchen Sie im Verbrauchsmaterial als eigenen **Zugang**.
 - **„Diese Position ist kein Verbrauchsmaterial.“** Eingebucht werden nur Positionen der Art **Verbrauchsmaterial**, die einem Artikel zugeordnet sind. Laden Sie die Seite neu, wenn sich die Positionen inzwischen geändert haben.
 - **„Das Verbrauchsmaterial ist archiviert und nimmt nichts mehr auf.“** Der Artikel einer Position ist archiviert. Wählen Sie am Artikel **Wieder verwenden** oder lassen Sie den Haken bei dieser Position weg.
