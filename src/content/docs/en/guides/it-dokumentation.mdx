@@ -63,9 +63,23 @@ Open the object, such as a supplier or a certificate, and choose **Create page**
 
 ## Finding pages
 
-The field **Search pages by title** above the tree filters all visible pages by their title, at the central place across all areas.
+The field **Search pages** above the tree finds visible pages by their **title**, by a **tag** and by the **name of an asset** the page mentions; the name found then stands beside the page (“mentions mail01”). At the central place it searches across all areas. A click on a tag in the list shows all pages with that tag. It does not search the text itself: the content is stored encrypted.
 
 Below the areas the central view also names, in the lists **At assets** and **At locations**, the documentation written directly at an asset or a location, each with the name of the object. The search finds them by title and by that name; a click opens the **Documentation** tab of the object. You see only what your confidentiality level and rights to read allow. The lists name at most 500 entries. An area's heading leads to its own view, **All areas** from there back.
+
+## Tags
+
+Every page carries up to ten tags of at most 40 characters each. You set them when creating the page or on the page in the card **Tags**, separated by commas; “VPN” and “vpn” count as the same. Like the title, tags are stored unencrypted with the page. Do not write anything confidential there.
+
+## References between pages
+
+In the editor, **Reference** with the kind **Page of the IT documentation** inserts a reference to another page. It always shows that page's current title. The target page names all pages that refer to it under **Mentioned by**. Whoever may not see a page sees “Reference not available” instead of its title.
+
+## Contents, images and printing
+
+- **Contents:** from three sections on, a page shows its contents above the text; a click jumps to the section.
+- **Images:** upload an image (PNG or JPEG) under **Attachments** and choose **Image** in the editor. The text names the image as `![description](attachment:…)`. Images come from your document store only, never from other servers; whoever may not see the image by its confidentiality sees the description. Every display of an image is recorded as a preview in the audit log. At most 30 images are shown per page.
+- **Printing:** **Print or save as PDF** prints the page; **With subpages** adds all visible pages below it, each on a new sheet, at most 50.
 
 ## Moving pages
 
@@ -75,7 +89,7 @@ Below the areas the central view also names, in the lists **At assets** and **At
 
 Templates with required sections, the review reminder, references to assets, racks, locations and networks, and attachments work the same in every area. They are described under [Network documentation](/en/guides/netzwerk-dokumentation/). Own templates name the area they are offered in first.
 
-References exist to assets, racks, locations, networks, VLANs, zones, licences, contracts, suppliers and certificates. You see the name of a target only if you may read the target itself; otherwise it says “Reference not available”.
+References exist to assets, racks, locations, networks, VLANs, zones, licences, contracts, suppliers, certificates and other pages. You see the name of a target only if you may read the target itself; otherwise it says “Reference not available”.
 
 ### Included templates
 

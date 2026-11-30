@@ -63,9 +63,23 @@ Aus einem Bereich heraus, etwa über **Netzwerk › Dokumentation**, ist der Ber
 
 ## Seiten finden
 
-Das Feld **Seiten nach Titel suchen** über dem Baum filtert alle sichtbaren Seiten nach ihrem Titel, in der zentralen Ansicht über alle Bereiche.
+Das Feld **Seiten suchen** über dem Baum findet sichtbare Seiten nach ihrem **Titel**, nach einem **Schlagwort** und nach dem **Namen eines Assets**, das die Seite erwähnt; der gefundene Name steht dann neben der Seite („erwähnt mail01“). In der zentralen Ansicht sucht es über alle Bereiche. Ein Klick auf ein Schlagwort in der Liste zeigt alle Seiten mit diesem Schlagwort. Im Text selbst sucht das Feld nicht: Der Inhalt liegt verschlüsselt.
 
 Unter den Bereichen nennt die zentrale Ansicht in den Listen **An Assets** und **An Standorten** auch die Dokumentationen, die direkt an einem Asset oder Standort geschrieben wurden, jeweils mit dem Namen des Objekts. Die Suche findet sie nach Titel und nach diesem Namen; ein Klick öffnet den Reiter **Dokumentation** des Objekts. Sie sehen nur, was Sie nach Vertraulichkeit und Leserecht sehen dürfen. Die Listen nennen höchstens 500 Einträge. Die Überschrift eines Bereichs führt zu dessen eigener Ansicht, **Alle Bereiche** von dort zurück.
+
+## Schlagworte
+
+Jede Seite trägt bis zu zehn Schlagworte mit je höchstens 40 Zeichen. Sie vergeben sie beim Anlegen oder an der Seite in der Karte **Schlagworte**, mit Komma getrennt; „VPN“ und „vpn“ gelten als dasselbe. Schlagworte stehen wie der Titel unverschlüsselt an der Seite. Schreiben Sie dort nichts Vertrauliches hinein.
+
+## Verweise zwischen Seiten
+
+Im Editor fügt **Verweis** mit der Art **Seite der IT-Dokumentation** einen Verweis auf eine andere Seite ein. Er zeigt immer deren aktuellen Titel. Die Zielseite nennt unter **Erwähnt von** alle Seiten, die auf sie verweisen. Wer eine Seite nicht sehen darf, sieht statt des Titels „Verweis nicht verfügbar“.
+
+## Inhalt, Bilder und Druck
+
+- **Inhalt:** Ab drei Abschnitten zeigt eine Seite über dem Text ihr Inhaltsverzeichnis; ein Klick springt zum Abschnitt.
+- **Bilder:** Laden Sie ein Bild (PNG oder JPEG) unter **Anhänge** hoch und wählen Sie im Editor **Bild**. Der Text nennt das Bild als `![Beschreibung](attachment:…)`. Bilder kommen nur aus Ihrer Dokumentablage, nie von fremden Servern; wer das Bild nach seiner Vertraulichkeit nicht sehen darf, sieht die Beschreibung. Jede Anzeige eines Bildes steht als Vorschau im Audit-Log. Je Seite werden höchstens 30 Bilder gezeigt.
+- **Druck:** **Drucken oder als PDF** druckt die Seite; **Mit Unterseiten** nimmt alle sichtbaren Seiten darunter dazu, jede auf einem neuen Blatt, höchstens 50.
 
 ## Seiten verschieben
 
@@ -75,7 +89,7 @@ Unter den Bereichen nennt die zentrale Ansicht in den Listen **An Assets** und *
 
 Vorlagen mit Pflichtabschnitten, die Wiedervorlage zur Prüfung, Verweise auf Assets, Racks, Standorte und Netze sowie Anhänge funktionieren in jedem Bereich gleich. Sie sind unter [Netzwerk-Dokumentation](/guides/netzwerk-dokumentation/) beschrieben. Eigene Vorlagen nennen den Bereich, in dem sie zuerst angeboten werden.
 
-Verweise gibt es auf Assets, Racks, Standorte, Netze, VLANs, Zonen, Lizenzen, Verträge, Lieferanten und Zertifikate. Den Namen eines Ziels sehen Sie nur, wenn Sie das Ziel selbst lesen dürfen; sonst steht dort „Verweis nicht verfügbar“.
+Verweise gibt es auf Assets, Racks, Standorte, Netze, VLANs, Zonen, Lizenzen, Verträge, Lieferanten, Zertifikate und andere Seiten. Den Namen eines Ziels sehen Sie nur, wenn Sie das Ziel selbst lesen dürfen; sonst steht dort „Verweis nicht verfügbar“.
 
 ### Mitgelieferte Vorlagen
 
