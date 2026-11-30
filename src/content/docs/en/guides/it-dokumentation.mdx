@@ -28,7 +28,8 @@ Every page belongs to an **area**. The areas are fixed and follow the menu:
 | **Compliance** | Policies, concepts and evidence for information security and data protection |
 
 - **IT documentation › All pages** shows all areas one below the other. This is the central place.
-- **Network › Documentation** shows the same tree, filtered to the network area. A page you create there is at the central place too; there are no copies.
+- **Documentation** in every area of the menu (IT estate, employees, network, compliance) shows the same tree, filtered to that area. A page you create there is at the central place too; there are no copies.
+- **At the objects:** assets, locations, racks, networks, licences, contracts, suppliers and certificates show the pages that mention them in the card **IT documentation**.
 
 Below an area you organise freely with pages and subpages, up to six levels deep, such as “General › Emergency manual › Restarting the mail server”.
 
@@ -56,9 +57,15 @@ Below an area you organise freely with pages and subpages, up to six levels deep
 
 From within an area, such as **Network › Documentation**, the area is already filled in.
 
+### Creating a page about an object
+
+Open the object, such as a supplier or a certificate, and choose **Create page** in the card **IT documentation**. The new page starts in the matching area and names the object as a reference right below its title. It therefore shows in the object's card at once. For locations the card is on the **Documentation** tab.
+
 ## Finding pages
 
-The field **Search pages by title** above the tree filters all visible pages by their title, at the central place across all areas. An area's heading leads to its own view, **All areas** from there back.
+The field **Search pages by title** above the tree filters all visible pages by their title, at the central place across all areas.
+
+Below the areas the central view also names, in the lists **At assets** and **At locations**, the documentation written directly at an asset or a location, each with the name of the object. The search finds them by title and by that name; a click opens the **Documentation** tab of the object. You see only what your confidentiality level and rights to read allow. The lists name at most 500 entries. An area's heading leads to its own view, **All areas** from there back.
 
 ## Moving pages
 
@@ -66,7 +73,21 @@ The field **Search pages by title** above the tree filters all visible pages by 
 
 ## Templates, review and references
 
-Templates with required sections, the review reminder, references to assets, racks, locations and networks, and attachments work the same in every area. They are described under [Network documentation](/en/guides/netzwerk-dokumentation/); the included templates belong to the network area, own templates name the area they are offered in first.
+Templates with required sections, the review reminder, references to assets, racks, locations and networks, and attachments work the same in every area. They are described under [Network documentation](/en/guides/netzwerk-dokumentation/). Own templates name the area they are offered in first.
+
+References exist to assets, racks, locations, networks, VLANs, zones, licences, contracts, suppliers and certificates. You see the name of a target only if you may read the target itself; otherwise it says “Reference not available”.
+
+### Included templates
+
+| Area | Templates |
+|---|---|
+| **General** | Operating manual, emergency manual, backup concept |
+| **IT estate** | Runbook of a system, installation guide, patch and change management, administration concept |
+| **Network** | Network plan, segmentation and zones, firewall rule set, WLAN, VPN and remote access, internet connections, naming and addressing convention, DNS and DHCP, emergency runbook |
+| **Employees** | A person joins, a person leaves |
+| **Compliance** | Information security policy, policy |
+
+Every template comes in German and English; per section it names the module of the IT-Grundschutz-Kompendium it helps to prove.
 
 <Aside type="tip">
 Documentation for a single device or location is still written right there, on the **Documentation** tab of the asset or location.
