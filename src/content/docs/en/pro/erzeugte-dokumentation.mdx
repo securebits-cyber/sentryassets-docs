@@ -1,0 +1,61 @@
+---
+title: Generated sections
+description: With Pro, SentryAssets writes sections of the IT documentation from the inventory, shows when they are out of date and refreshes them without changing your own text.
+head:
+  - tag: title
+    content: 'Generated sections: documentation from the inventory | SentryAssets Docs'
+sidebar:
+  label: Generated sections
+  order: 8
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> This feature is part of the Pro edition and above. The [IT documentation](/en/guides/it-dokumentation/) itself is part of every edition.
+
+Much of what a documentation says the inventory already knows. With Pro, SentryAssets writes such parts into a page as **generated sections** and tells you when the inventory says something else by now.
+
+## What can be generated
+
+| Section | Content |
+|---|---|
+| **System profile** | Master data of an asset, its relations to other assets and its contracts |
+| **Location profile** | Details of a location, its buildings, floors and rooms and the assets there |
+| **Network overview** | Zones, VLANs and networks from the [network plan](/en/guides/netzplan/) |
+| **Contracts and licences with deadlines** | all contracts with their end and notice period, all licences with an expiry date |
+| **Service providers and support in an emergency** | service providers with support phone, e-mail and customer number, and the maintenance and support contracts |
+
+## Adding a section
+
+<Steps>
+
+1. Open a page of the IT documentation. Beside the text is the card **Generated sections**.
+
+2. Choose **Add section** and what is to be generated. For a profile, search for the asset or the location.
+
+3. The section is written at the end of the page and saved as a new version. Move it in the editor to where it should stand.
+
+</Steps>
+
+A generated section stands between two quoted lines. The first says what it is and when it was written; both carry a mark by which SentryAssets recognises the section. Leave these two lines in place. What you write before and after stays untouched.
+
+<Aside type="caution">
+Changes inside a generated section are lost when it is refreshed. Write your own notes below the section.
+</Aside>
+
+## Keeping it current
+
+When the page is opened, SentryAssets checks every generated section against the inventory:
+
+- **Current:** the section says what the inventory says.
+- **Out of date:** something changed in the inventory. **Refresh** writes all sections that are out of date anew, in a new version of the page.
+- **Cannot be generated:** the object no longer exists, or you may not read it. The section stays as it is.
+
+A page has at most ten generated sections, a table in one at most 200 rows.
+
+## Rights
+
+- A section holds only what the person who adds or refreshes it may read in the inventory.
+- Whoever may read the page reads the section too. Choose the confidentiality of the page to fit its content.
+- Assets, locations, contracts and suppliers stand in the section as references: only those who may read the object itself see its name.
+- Adding and refreshing is for whoever may edit pages.
