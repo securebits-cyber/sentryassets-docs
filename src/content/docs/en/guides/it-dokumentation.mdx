@@ -1,0 +1,73 @@
+---
+title: IT documentation
+description: A wiki for the whole of IT – operating manual, guides, network plans and emergency procedures in one place, organised by areas and reachable from each of them.
+head:
+  - tag: title
+    content: IT documentation as a wiki | SentryAssets Docs
+sidebar:
+  label: IT documentation
+  order: 12
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+The **IT documentation** is your organisation's wiki: one tree of pages for everything that should be written down – operating manual, installation guides, network plans, procedures for joining and leaving, policies and emergency procedures. It is part of the Community edition.
+
+Each page is a [documentation](/en/guides/dokumentation/) in Markdown with diagrams (Mermaid), versions, confidentiality, encryption and a record of every access in the audit log.
+
+## One place, several ways in
+
+Every page belongs to an **area**. The areas are fixed and follow the menu:
+
+| Area | What for |
+|---|---|
+| **General** | Operating manual, emergency procedures and whatever belongs to no other area |
+| **IT estate** | Installation guides, runbooks and operating concepts for systems and software |
+| **Network** | Network plans, WLAN, VPN and emergency procedures, see [Network documentation](/en/guides/netzwerk-dokumentation/) |
+| **Employees** | Guides for joining, changing and leaving, handing out and taking back |
+| **Compliance** | Policies, concepts and evidence for information security and data protection |
+
+- **IT documentation › All pages** shows all areas one below the other. This is the central place.
+- **Network › Documentation** shows the same tree, filtered to the network area. A page you create there is at the central place too; there are no copies.
+
+Below an area you organise freely with pages and subpages, up to six levels deep, such as “General › Emergency manual › Restarting the mail server”.
+
+## Requirements
+
+- Reading needs the right to read documents. You do not see pages whose confidentiality is above your level; their subpages then appear one level up.
+- Creating, editing, moving, marking as reviewed and deleting pages is for whoever may write documents and is **bound to no location**: **Administrator**, **Information security** or **Editor** (see [Roles and rights](/en/reference/rollen/)).
+- Own templates are created by **Administrator** and **Information security** (right “Manage own templates of the IT documentation”).
+
+## Creating a page
+
+<Steps>
+
+1. Open **IT documentation › All pages** and choose **Create page**.
+
+2. Enter the **Title** and choose the **Area**. If you choose a **Parent page** instead, the new page takes its area.
+
+3. Choose a **Template** if you like. The templates of the chosen area come first; without a template the page starts with its title only.
+
+4. Set the **Confidentiality** and how often the page is reviewed (**Review every … months**, 12 by default) and confirm with **Create page**.
+
+5. Choose **Edit** and write your text. Saving creates a new version.
+
+</Steps>
+
+From within an area, such as **Network › Documentation**, the area is already filled in.
+
+## Finding pages
+
+The field **Search pages by title** above the tree filters all visible pages by their title, at the central place across all areas. An area's heading leads to its own view, **All areas** from there back.
+
+## Moving pages
+
+**Move** on a page changes the parent page, the position and, at the top level, the area. Subpages always go along: a subtree lies in one area as a whole. Moved below a page of another area, the page takes that area.
+
+## Templates, review and references
+
+Templates with required sections, the review reminder, references to assets, racks, locations and networks, and attachments work the same in every area. They are described under [Network documentation](/en/guides/netzwerk-dokumentation/); the included templates belong to the network area, own templates name the area they are offered in first.
+
+<Aside type="tip">
+Documentation for a single device or location is still written right there, on the **Documentation** tab of the asset or location.
+</Aside>

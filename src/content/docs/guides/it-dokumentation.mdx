@@ -1,0 +1,73 @@
+---
+title: IT-Dokumentation
+description: Ein Wiki für die ganze IT – Betriebshandbuch, Anleitungen, Netzpläne und Notfallabläufe an einem Ort, gegliedert nach Bereichen und aus jedem Bereich erreichbar.
+head:
+  - tag: title
+    content: IT-Dokumentation als Wiki | SentryAssets Docs
+sidebar:
+  label: IT-Dokumentation
+  order: 12
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Die **IT-Dokumentation** ist das Wiki Ihrer Organisation: ein Seitenbaum für alles, was aufgeschrieben gehört – Betriebshandbuch, Installationsanleitungen, Netzpläne, Abläufe für Ein- und Austritt, Richtlinien und Notfallabläufe. Sie gehört zur Community-Edition.
+
+Jede Seite ist eine [Dokumentation](/guides/dokumentation/) in Markdown mit Diagrammen (Mermaid), Versionen, Vertraulichkeit, Verschlüsselung und Protokoll jedes Abrufs im Audit-Log.
+
+## Ein Ort, mehrere Einstiege
+
+Jede Seite gehört zu einem **Bereich**. Die Bereiche sind fest und folgen dem Menü:
+
+| Bereich | Wofür |
+|---|---|
+| **Allgemein** | Betriebshandbuch, Notfallabläufe und alles, was zu keinem anderen Bereich gehört |
+| **IT-Bestand** | Installationsanleitungen, Runbooks und Betriebskonzepte zu Systemen und Software |
+| **Netzwerk** | Netzpläne, WLAN, VPN und Notfallabläufe, siehe [Netzwerk-Dokumentation](/guides/netzwerk-dokumentation/) |
+| **Mitarbeitende** | Anleitungen für Eintritt, Wechsel und Austritt, Ausgabe und Rücknahme |
+| **Compliance** | Richtlinien, Konzepte und Nachweise zu Informationssicherheit und Datenschutz |
+
+- **IT-Dokumentation › Alle Seiten** zeigt alle Bereiche untereinander. Das ist der zentrale Ort.
+- **Netzwerk › Dokumentation** zeigt denselben Baum, gefiltert auf den Bereich Netzwerk. Eine Seite, die Sie dort anlegen, steht auch am zentralen Ort; es gibt keine Kopien.
+
+Unter einem Bereich gliedern Sie frei mit Seiten und Unterseiten, bis sechs Ebenen tief, etwa „Allgemein › Notfallhandbuch › Wiederanlauf Mailserver“.
+
+## Voraussetzungen
+
+- Lesen genügt das Recht, Dokumente zu lesen. Seiten, deren Vertraulichkeit über Ihrer Stufe liegt, sehen Sie nicht; ihre Unterseiten erscheinen dann eine Ebene höher.
+- Seiten anlegen, bearbeiten, verschieben, als geprüft markieren und löschen darf, wer Dokumente schreiben darf und **an keinen Standort gebunden** ist: **Administrator**, **Informationssicherheit** oder **Bearbeitung** (siehe [Rollen und Rechte](/reference/rollen/)).
+- Eigene Vorlagen legen **Administrator** und **Informationssicherheit** an (Recht „Eigene Vorlagen der IT-Dokumentation verwalten“).
+
+## Seite anlegen
+
+<Steps>
+
+1. Öffnen Sie **IT-Dokumentation › Alle Seiten** und wählen Sie **Seite anlegen**.
+
+2. Tragen Sie den **Titel** ein und wählen Sie den **Bereich**. Wählen Sie stattdessen eine **Übergeordnete Seite**, übernimmt die neue Seite deren Bereich.
+
+3. Wählen Sie bei Bedarf eine **Vorlage**. Die Vorlagen des gewählten Bereichs stehen oben; ohne Vorlage beginnt die Seite nur mit ihrem Titel.
+
+4. Legen Sie **Vertraulichkeit** und den Abstand der Prüfung fest (**Prüfen alle … Monate**, Standard 12) und bestätigen Sie mit **Seite anlegen**.
+
+5. Wählen Sie **Bearbeiten** und schreiben Sie Ihren Text. Speichern legt eine neue Version an.
+
+</Steps>
+
+Aus einem Bereich heraus, etwa über **Netzwerk › Dokumentation**, ist der Bereich schon vorbelegt.
+
+## Seiten finden
+
+Das Feld **Seiten nach Titel suchen** über dem Baum filtert alle sichtbaren Seiten nach ihrem Titel, in der zentralen Ansicht über alle Bereiche. Die Überschrift eines Bereichs führt zu dessen eigener Ansicht, **Alle Bereiche** von dort zurück.
+
+## Seiten verschieben
+
+**Verschieben** an einer Seite ändert die übergeordnete Seite, die Position und, auf oberster Ebene, den Bereich. Unterseiten wechseln immer mit: Ein Teilbaum liegt ganz in einem Bereich. Unter eine Seite eines anderen Bereichs verschoben, übernimmt die Seite deren Bereich.
+
+## Vorlagen, Prüfung und Verweise
+
+Vorlagen mit Pflichtabschnitten, die Wiedervorlage zur Prüfung, Verweise auf Assets, Racks, Standorte und Netze sowie Anhänge funktionieren in jedem Bereich gleich. Sie sind unter [Netzwerk-Dokumentation](/guides/netzwerk-dokumentation/) beschrieben; die mitgelieferten Vorlagen gehören zum Bereich Netzwerk, eigene Vorlagen nennen den Bereich, in dem sie zuerst angeboten werden.
+
+<Aside type="tip">
+Dokumentation zu einem einzelnen Gerät oder Standort schreiben Sie weiterhin direkt dort, im Reiter **Dokumentation** des Assets oder Standorts.
+</Aside>

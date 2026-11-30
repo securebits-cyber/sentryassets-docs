@@ -72,6 +72,7 @@ export default defineConfig({
 							{ icon: 'i-ph:coins-duotone', slug: 'guides/kostenstellen' },
 							{ icon: 'i-ph:squares-four-duotone', slug: 'guides/uebersicht' },
 							{ icon: 'i-ph:envelope-simple-duotone', slug: 'guides/benachrichtigungen' },
+							{ icon: 'i-ph:book-open-text-duotone', slug: 'guides/it-dokumentation' },
 							{ icon: 'i-ph:graph-duotone', slug: 'guides/netzwerk-dokumentation' },
 							{ icon: 'i-ph:tree-structure-duotone', slug: 'guides/netzplan' },
 							{ icon: 'i-ph:hard-drives-duotone', slug: 'guides/racks' },
