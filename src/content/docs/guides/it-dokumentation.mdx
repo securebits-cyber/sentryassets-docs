@@ -78,7 +78,7 @@ Im Editor fügt **Verweis** mit der Art **Seite der IT-Dokumentation** einen Ver
 ## Inhalt, Bilder und Druck
 
 - **Inhalt:** Ab drei Abschnitten zeigt eine Seite über dem Text ihr Inhaltsverzeichnis; ein Klick springt zum Abschnitt.
-- **Bilder:** Laden Sie ein Bild (PNG oder JPEG) unter **Anhänge** hoch und wählen Sie im Editor **Bild**. Der Text nennt das Bild als `![Beschreibung](attachment:…)`. Eine Seite zeigt nur Bilder, die ihre eigenen Anhänge sind, nie Bilder von fremden Servern oder aus anderen Dokumenten; wer den Anhang nach seiner Vertraulichkeit nicht sehen darf, sieht die Beschreibung. Jeder Abruf eines Bildes steht als Vorschau im Audit-Log. Je Seite werden höchstens 30 Bilder gezeigt, und nur Bilder bis 4 096 Pixel Breite und Höhe.
+- **Bilder:** Wählen Sie im Editor **Bild**. Der Dialog bietet die Bilder (PNG oder JPEG) unter den Anhängen der Seite an und nimmt mit **Neues Bild hochladen** ein neues an: Es wird Anhang der Seite, eingestuft wie die Seite, und steht sofort im Text. Der Text nennt das Bild als `![Beschreibung](attachment:…)`. Eine Seite zeigt nur Bilder, die ihre eigenen Anhänge sind, nie Bilder von fremden Servern oder aus anderen Dokumenten; wer den Anhang nach seiner Vertraulichkeit nicht sehen darf, sieht die Beschreibung. Jeder Abruf eines Bildes steht als Vorschau im Audit-Log. Je Seite werden höchstens 30 Bilder gezeigt, und nur Bilder bis 4 096 Pixel Breite und Höhe.
 - **Druck:** **Drucken oder als PDF** druckt die Seite; **Mit Unterseiten** nimmt alle sichtbaren Seiten darunter dazu, jede auf einem neuen Blatt, höchstens 50.
 
 ## Seiten verschieben
@@ -89,7 +89,9 @@ Im Editor fügt **Verweis** mit der Art **Seite der IT-Dokumentation** einen Ver
 
 Vorlagen mit Pflichtabschnitten, die Wiedervorlage zur Prüfung, Verweise auf Assets, Racks, Standorte und Netze sowie Anhänge funktionieren in jedem Bereich gleich. Sie sind unter [Netzwerk-Dokumentation](/guides/netzwerk-dokumentation/) beschrieben. Eigene Vorlagen nennen den Bereich, in dem sie zuerst angeboten werden.
 
-Verweise gibt es auf Assets, Racks, Standorte, Netze, VLANs, Zonen, Lizenzen, Verträge, Lieferanten, Zertifikate und andere Seiten. Den Namen eines Ziels sehen Sie nur, wenn Sie das Ziel selbst lesen dürfen; sonst steht dort „Verweis nicht verfügbar“.
+Verweise gibt es auf Assets, Racks, Standorte, Netze, VLANs, Zonen, Lizenzen, Verträge, Lieferanten, Zertifikate, Personen und andere Seiten. Den Namen eines Ziels sehen Sie nur, wenn Sie das Ziel selbst lesen dürfen; sonst steht dort „Verweis nicht verfügbar“.
+
+Ein Verweis auf eine Person schreibt keinen Namen in den Text, sondern nur den Verweis. Wird die Person gelöscht, bleibt ihr Name in keiner Fassung einer Seite zurück. Die Seite einer Person nennt die Seiten, die auf sie verweisen. Auf erfasste Software lässt sich nicht verweisen; nennen Sie stattdessen die Lizenz oder das Asset.
 
 ### Mitgelieferte Vorlagen
 
