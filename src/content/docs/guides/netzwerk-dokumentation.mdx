@@ -15,7 +15,7 @@ Unter **Netzwerk › Dokumentation** beschreiben Sie Ihr Netz auf Seiten, die zu
 
 Jede Seite ist eine [Dokumentation](/guides/dokumentation/) in Markdown: mit Diagrammen (Mermaid), Versionen, Vertraulichkeit, Verschlüsselung und Protokoll jedes Abrufs im Audit-Log. Seiten erscheinen deshalb auch in der Liste der Dokumente.
 
-Die Netzwerk-Dokumentation gehört zur Community-Edition. In der Gruppe **Netzwerk** finden Sie außerdem die [Racks](/guides/racks/) und die Abhängigkeiten (ab Pro).
+Die Netzwerk-Dokumentation ist der Bereich **Netzwerk** der [IT-Dokumentation](/guides/it-dokumentation/): Dieselben Seiten finden Sie auch unter **IT-Dokumentation › Alle Seiten**. Sie gehört zur Community-Edition. In der Gruppe **Netzwerk** finden Sie außerdem die [Racks](/guides/racks/) und die Abhängigkeiten (ab Pro).
 
 <img src="/screens/netzwerk-dokumentation-de.webp" alt="Die Netzwerk-Dokumentation mit den Seiten Netzplan, Netzsegmentierung, WLAN, Fernzugang und Notfall-Runbook und dem Zugang zu den Vorlagen; Beispieldaten." width="1192" height="853" loading="lazy" decoding="async" />
 
@@ -23,7 +23,7 @@ Die Netzwerk-Dokumentation gehört zur Community-Edition. In der Gruppe **Netzwe
 
 - Lesen genügt das Recht, Dokumente zu lesen. Seiten, deren Vertraulichkeit über Ihrer Stufe liegt, sehen Sie nicht; ihre Unterseiten erscheinen dann eine Ebene höher.
 - Seiten anlegen, bearbeiten, verschieben, als geprüft markieren und löschen darf, wer Dokumente schreiben darf und **an keinen Standort gebunden** ist: **Administrator**, **Informationssicherheit** oder **Bearbeitung** (siehe [Rollen und Rechte](/reference/rollen/)). Das gilt auch auf dem Weg über **Dokumente**.
-- Eigene Vorlagen legen **Administrator** und **Informationssicherheit** an (Recht „Eigene Vorlagen der Netzwerk-Dokumentation verwalten“).
+- Eigene Vorlagen legen **Administrator** und **Informationssicherheit** an (Recht „Eigene Vorlagen der IT-Dokumentation verwalten“).
 
 ## Seite aus einer Vorlage anlegen
 
@@ -67,18 +67,41 @@ Eigene Vorlagen legen Sie mit **Vorlage anlegen** an oder mit **Als eigene Vorla
 - **Verweis** im Editor fügt einen Verweis auf ein Asset, ein Rack, einen Standort, ein Netz, ein VLAN oder eine Zone ein. In der Ansicht steht er mit dem aktuellen Namen und führt zum Objekt; ist das Objekt gelöscht oder für Sie nicht sichtbar, steht dort „Verweis nicht verfügbar“. Assets, Racks und Netze nennen auf ihrer Seite die Seiten, die sie erwähnen.
 - **Diagramm aus Topologie** fügt die aktuelle [Topologie](/guides/netzplan/#topologie) als Mermaid-Diagramm ein, das Sie weiter bearbeiten.
 - Sieht eine Zeile wie ein Passwort, ein Schlüssel oder ein Community-String aus, weist der Editor vor dem Speichern darauf hin.
-- **Drucken oder als PDF** öffnet eine Druckansicht der Seite, etwa für den Notfallordner.
+- **Drucken oder als PDF** öffnet eine Druckansicht der Seite, etwa für den Notfallordner. Am Ende stehen die Titel der Anhänge, die Sie sehen dürfen; die Dateien selbst drucken Sie aus dem jeweiligen Dokument.
+
+## Anhänge
+
+Dateien, die zu einer Seite gehören, hängen Sie an die Seite an: exportierte alte Konfigurationen einer Firewall, PDFs des Providers, Messprotokolle oder Fotos. Die Karte **Anhänge** unter **Unterseiten** listet sie mit Art, Vertraulichkeit, Datum und Größe. Der Titel führt zum Dokument, der Pfeil lädt die neueste Version herunter.
+
+<Steps>
+
+1. Öffnen Sie die Seite und wählen Sie in der Karte **Anhänge** die Aktion **Dokument hochladen**.
+
+2. Tragen Sie den **Titel** ein, wählen Sie **Art** und **Vertraulichkeit** und die **Datei**. Vorgeschlagen wird die Vertraulichkeit der Seite; liegt sie über Ihrer Stufe, die höchste, die Sie vergeben dürfen.
+
+3. Bestätigen Sie mit **Speichern**. Das Dokument ist gleich an die Seite angehängt und steht auch unter **Inventar › Dokumente**.
+
+</Steps>
+
+- **Vorhandenes zuordnen** hängt ein Dokument an, das schon hochgeladen ist: Suchen Sie es nach seinem Titel und wählen Sie **Anhängen**. Dasselbe Dokument kann an mehreren Seiten und zugleich an Assets, Standorten, Lieferanten, Lizenzen oder Verträgen hängen; gespeichert ist es nur einmal.
+- **Anhang entfernen** löst nur die Zuordnung, ohne Rückfrage und mit **Rückgängig** in der Meldung. Das Dokument bleibt unter **Dokumente**.
+- Anhänge sind [Dokumente](/guides/dokumente/) wie alle anderen: geprüft auf Schadsoftware, verschlüsselt, mit Versionen, Aufbewahrungsfrist und Protokoll jedes Abrufs. Jede Person sieht nur die Anhänge bis zu ihrer Stufe der Vertraulichkeit; ein vertraulicher Anhang an einer internen Seite bleibt für alle anderen verborgen.
+- Auf der Seite des Dokuments steht die Seite unter **Verknüpft mit**, für alle, die die Seite sehen dürfen.
+- Anhängen und entfernen darf, wer Seiten bearbeiten darf. Der **Datenschutz** lädt eigene Nachweise weiterhin nur ohne Zuordnung hoch.
+- Der Text einer Seite (Art „Dokumentation“) lässt sich nicht als Anhang zuordnen. Verweisen Sie stattdessen im Text auf die andere Seite oder legen Sie sie als Unterseite an.
+- Pflichtabschnitte und Prüfung richten sich nur nach dem Text der Seite, nicht nach ihren Anhängen.
 
 ## Prüfen, verschieben, löschen
 
 - **Als geprüft markieren** hält fest, dass die Seite noch stimmt, und setzt die nächste Prüfung. Ist sie überschritten, zeigen Seite und Baum **Prüfung fällig**, und wer Seiten bearbeiten darf, findet sie in der Glocke und in der E-Mail-Benachrichtigung (Kategorie Dokumente).
 - **Verschieben** setzt die Seite unter eine andere Seite oder auf die oberste Ebene, an den Anfang oder ans Ende. Seiten lassen sich höchstens sechs Ebenen tief schachteln, und keine Seite unter eine ihrer eigenen Unterseiten.
 - **Unterseite anlegen** legt eine Seite direkt unter der geöffneten an.
-- **Löschen** entfernt die Seite mit allen Versionen und lässt sich nicht rückgängig machen. Eine Seite mit Unterseiten lässt sich nicht löschen, auch nicht über **Dokumente**; löschen oder verschieben Sie zuerst die Unterseiten. Läuft für das Dokument eine Aufbewahrungsfrist, bleibt es bis dahin.
+- **Löschen** entfernt die Seite mit allen Versionen und lässt sich nicht rückgängig machen. Eine Seite mit Unterseiten lässt sich nicht löschen, auch nicht über **Dokumente**; löschen oder verschieben Sie zuerst die Unterseiten. Läuft für das Dokument eine Aufbewahrungsfrist, bleibt es bis dahin. Angehängte Dokumente werden nicht mitgelöscht: Sie bleiben unter **Dokumente**, nur die Zuordnung zur Seite entfällt.
 
 ## Grenzen
 
 - Höchstens 2 000 Seiten je Organisation und sechs Ebenen.
 - Eine Version ist höchstens 1 MiB groß (wie jede Dokumentation).
 - Höchstens 200 eigene Vorlagen mit je bis zu 30 Abschnitten.
+- Höchstens 200 Anhänge je Seite; für jede Datei gelten die Grenzen und erlaubten Dateitypen der [Dokumente](/guides/dokumente/).
 - Tragen Sie keine Passwörter, Schlüssel oder Community-Strings in Seiten ein. Dafür sind die verschlüsselten Zugangsdaten der jeweiligen Funktion da.

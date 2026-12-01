@@ -1,0 +1,77 @@
+---
+title: Erzeugte Abschnitte
+description: Mit Pro schreibt SentryAssets Abschnitte der IT-Dokumentation aus dem Bestand, zeigt, wenn sie veraltet sind, und aktualisiert sie, ohne Ihren eigenen Text zu verändern.
+head:
+  - tag: title
+    content: 'Erzeugte Abschnitte: Dokumentation aus dem Bestand | SentryAssets Docs'
+sidebar:
+  label: Erzeugte Abschnitte
+  order: 8
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition.
+
+Vieles, was in einer Dokumentation steht, weiß der Bestand schon. Mit Pro schreibt SentryAssets solche Teile als **erzeugte Abschnitte** in eine Seite und sagt Ihnen, wenn der Bestand inzwischen etwas anderes sagt.
+
+## Was sich erzeugen lässt
+
+| Abschnitt | Inhalt |
+|---|---|
+| **Systemsteckbrief** | Stammdaten eines Assets, seine Beziehungen zu anderen Assets und seine Verträge |
+| **Standortsteckbrief** | Angaben zu einem Standort, seine Gebäude, Etagen und Räume und die Assets dort |
+| **Netzwerkübersicht** | Zonen, VLANs und Netze aus dem [Netzplan](/guides/netzplan/) |
+| **Verträge und Lizenzen mit Fristen** | alle Verträge mit Ende und Kündigungsfrist, alle Lizenzen mit Ablaufdatum |
+| **Dienstleister und Support im Notfall** | Dienstleister mit Support-Telefon, E-Mail und Kundennummer, dazu die Wartungs- und Supportverträge |
+
+## Abschnitt hinzufügen
+
+<Steps>
+
+1. Öffnen Sie eine Seite der IT-Dokumentation. Neben dem Text steht die Karte **Erzeugte Abschnitte**.
+
+2. Wählen Sie **Abschnitt hinzufügen** und was erzeugt werden soll. Für einen Steckbrief suchen Sie das Asset oder den Standort.
+
+3. Der Abschnitt wird ans Ende der Seite geschrieben und als neue Fassung gespeichert. Verschieben Sie ihn im Editor an die Stelle, an der er stehen soll.
+
+</Steps>
+
+Ein erzeugter Abschnitt steht zwischen zwei Zitatzeilen. Die erste nennt, was er ist und von wann er stammt; beide tragen ein Kennzeichen, an dem SentryAssets den Abschnitt wiedererkennt. Lassen Sie diese beiden Zeilen stehen. Was Sie davor und danach schreiben, bleibt unberührt.
+
+<Aside type="caution">
+Änderungen innerhalb eines erzeugten Abschnitts gehen beim Aktualisieren verloren. Schreiben Sie eigene Anmerkungen unter den Abschnitt.
+</Aside>
+
+## Aktuell halten
+
+Beim Öffnen der Seite prüft SentryAssets jeden erzeugten Abschnitt gegen den Bestand:
+
+- **Aktuell:** Der Abschnitt sagt, was der Bestand sagt.
+- **Veraltet:** Im Bestand hat sich etwas geändert. **Aktualisieren** schreibt alle veralteten Abschnitte neu, in einer neuen Fassung der Seite.
+- **Nicht erzeugbar:** Das Objekt gibt es nicht mehr, oder Sie dürfen es nicht lesen. Der Abschnitt bleibt, wie er ist.
+
+Eine Seite hat höchstens zehn erzeugte Abschnitte, eine Tabelle darin höchstens 200 Zeilen.
+
+### Tägliche Prüfung und Aufgabe
+
+Sie müssen nicht jede Seite öffnen, um zu erfahren, ob sie noch stimmt. Einmal am Tag prüft SentryAssets jede Seite mit erzeugten Abschnitten. Sind Abschnitte veraltet, erscheint unter **Aufgaben** der Eintrag **Seiten der IT-Dokumentation mit veralteten Abschnitten**, für alle, die Seiten bearbeiten dürfen. Er führt auf die Liste **Erzeugte Abschnitte**: alle Seiten mit erzeugten Abschnitten, die Sie sehen dürfen, die veralteten zuerst, mit dem Zeitpunkt der letzten Prüfung.
+
+### Automatisch aktualisieren
+
+Setzen Sie in der Karte **Erzeugte Abschnitte** den Haken **Täglich automatisch aktualisieren**, schreibt die tägliche Prüfung veraltete Abschnitte dieser Seite selbst neu. Das geschieht in Ihrem Namen und mit Ihren Rechten von diesem Tag; jede Änderung ist eine neue Fassung der Seite und steht mit Ihrem Namen im Audit-Log. Ohne den Haken entsteht nie eine Fassung von selbst.
+
+<Aside>
+Die Prüfung läuft im Namen der Person, die zuletzt einen Abschnitt hinzugefügt oder aktualisiert oder den Haken gesetzt hat. Kann sich dieses Konto nicht mehr anmelden oder darf es die Seite nicht mehr ändern, ruht die Prüfung; Karte und Liste zeigen das an. Sie läuft weiter, sobald jemand mit Schreibrecht die Abschnitte aktualisiert oder den Haken neu setzt. Der Haken gilt für die Person, die ihn gesetzt hat: Fügt jemand anderes von Hand einen Abschnitt in die Seite ein, entfernt einen oder lässt die Abschnitte neu schreiben, geht er aus und muss neu gesetzt werden.
+</Aside>
+
+## Abschnitt entfernen
+
+Der Papierkorb neben einem Abschnitt in der Karte **Erzeugte Abschnitte** nimmt ihn samt seinen beiden Kennzeichenzeilen aus der Seite, auch einen, der nicht mehr erzeugbar ist. Ihr Text davor und danach bleibt. Die Seite bekommt dabei eine neue Fassung; die vorige finden Sie unter **Versionen** und können sie von dort wiederherstellen.
+
+## Rechte
+
+- Ein Abschnitt enthält nur, was die Person im Bestand lesen darf, die ihn hinzufügt oder aktualisiert.
+- Wer die Seite lesen darf, liest auch den Abschnitt. Wählen Sie die Vertraulichkeit der Seite passend zu ihrem Inhalt.
+- Assets, Standorte, Verträge und Lieferanten stehen als Verweise im Abschnitt: Ihren Namen sieht nur, wer das Objekt selbst lesen darf.
+- Hinzufügen und Aktualisieren darf, wer Seiten bearbeiten darf.

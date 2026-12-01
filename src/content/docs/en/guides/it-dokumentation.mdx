@@ -1,0 +1,121 @@
+---
+title: IT documentation
+description: A wiki for the whole of IT – operating manual, guides, network plans and emergency procedures in one place, organised by areas and reachable from each of them.
+head:
+  - tag: title
+    content: IT documentation as a wiki | SentryAssets Docs
+sidebar:
+  label: IT documentation
+  order: 12
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+The **IT documentation** is your organisation's wiki: one tree of pages for everything that should be written down – operating manual, installation guides, network plans, procedures for joining and leaving, policies and emergency procedures. It is part of the Community edition.
+
+Each page is a [documentation](/en/guides/dokumentation/) in Markdown with diagrams (Mermaid), versions, confidentiality, encryption and a record of every access in the audit log.
+
+## One place, several ways in
+
+Every page belongs to an **area**. The areas are fixed and follow the menu:
+
+| Area | What for |
+|---|---|
+| **General** | Operating manual, emergency procedures and whatever belongs to no other area |
+| **IT estate** | Installation guides, runbooks and operating concepts for systems and software |
+| **Network** | Network plans, WLAN, VPN and emergency procedures, see [Network documentation](/en/guides/netzwerk-dokumentation/) |
+| **Employees** | Guides for joining, changing and leaving, handing out and taking back |
+| **Compliance** | Policies, concepts and evidence for information security and data protection |
+
+- **IT documentation › All pages** is the central place. On the left stands the **tree** of all five areas, the empty ones too, with the number of their pages; it stays while you read a page and marks it. The arrow folds an area, the **+** creates a page in that area. On the right stands the chosen page or the start with the figures **Pages**, **Review due** and **Incomplete**, the pages concerned and **Recently changed**.
+- **Documentation** in every area of the menu (IT estate, employees, network, compliance) shows the same tree, filtered to that area. A page you create there is at the central place too; there are no copies.
+- **At the objects:** assets, locations, racks, networks, licences, contracts, suppliers and certificates show the pages that mention them in the card **IT documentation**.
+
+Below an area you organise freely with pages and subpages, up to six levels deep, such as “General › Emergency manual › Restarting the mail server”.
+
+## Requirements
+
+- Reading needs the right to read documents. You do not see pages whose confidentiality is above your level; their subpages then appear one level up.
+- Creating, editing, moving, marking as reviewed and deleting pages is for whoever may write documents and is **bound to no location**: **Administrator**, **Information security** or **Editor** (see [Roles and rights](/en/reference/rollen/)).
+- Own templates are created by **Administrator** and **Information security** (right “Manage own templates of the IT documentation”).
+
+## Creating a page
+
+<Steps>
+
+1. Open **IT documentation › All pages** and choose **Create page**.
+
+2. Enter the **Title** and choose the **Area**. If you choose a **Parent page** instead, the new page takes its area.
+
+3. Choose a **Template** if you like. The templates of the chosen area come first; without a template the page starts with its title only.
+
+4. Set the **Confidentiality** and how often the page is reviewed (**Review every … months**, 12 by default) and confirm with **Create page**.
+
+5. Choose **Edit** and write your text. Saving creates a new version.
+
+</Steps>
+
+From within an area, such as **Network › Documentation**, the area is already filled in.
+
+### Creating a page about an object
+
+Open the object, such as a supplier or a certificate, and choose **Create page** in the card **IT documentation**. The new page starts in the matching area and names the object as a reference right below its title. It therefore shows in the object's card at once. For locations the card is on the **Documentation** tab.
+
+## Finding pages
+
+The field **Search pages** above the tree finds visible pages of all areas by their **title**, by a **tag** and by the **name of an asset** the page mentions. The results stand in the tree, each with its area and why it was found (“Network · mentions mail01”). A click on a tag in the list shows all pages with that tag. It does not search the text itself: the content is stored encrypted.
+
+On the start the central view also names, in the lists **At assets** and **At locations**, the documentation written directly at an asset or a location, each with the name of the object. The search finds them by title and by that name; a click opens the **Documentation** tab of the object. You see only what your confidentiality level and rights to read allow. The lists name at most 500 entries. An area's heading leads to its own view, **All areas** from there back.
+
+## Tags
+
+Every page carries up to ten tags of at most 40 characters each. You set them when creating the page or on the page in the card **Tags**, separated by commas; “VPN” and “vpn” count as the same. Beneath the field SentryAssets suggests **existing tags**, the most used first and narrowed as you type; a click takes the tag. So the same thing is called the same everywhere. Only tags of pages you may see are suggested. Like the title, tags are stored unencrypted with the page. Do not write anything confidential there.
+
+## References between pages
+
+In the editor, **Reference** with the kind **Page of the IT documentation** inserts a reference to another page. It always shows that page's current title. The target page names all pages that refer to it under **Mentioned by**. Whoever may not see a page sees “Reference not available” instead of its title.
+
+## Contents, images and printing
+
+- **Contents:** from three sections on, a page shows its contents above the text; a click jumps to the section.
+- **Images:** upload an image (PNG or JPEG) under **Attachments** and choose **Image** in the editor. The text names the image as `![description](attachment:…)`. A page shows only images that are its own attachments, never images from other servers or other documents; whoever may not see the attachment by its confidentiality sees the description. Every retrieval of an image is recorded as a preview in the audit log. At most 30 images are shown per page, and only images up to 4,096 pixels wide and high.
+- **Printing:** **Print or save as PDF** prints the page; **With subpages** adds all visible pages below it, each on a new sheet, at most 50.
+
+## Moving pages
+
+**Move** on a page changes the parent page, the position and, at the top level, the area. Subpages always go along: a subtree lies in one area as a whole. Moved below a page of another area, the page takes that area.
+
+## Templates, review and references
+
+Templates with required sections, the review reminder, references to assets, racks, locations and networks, and attachments work the same in every area. They are described under [Network documentation](/en/guides/netzwerk-dokumentation/). Own templates name the area they are offered in first.
+
+References exist to assets, racks, locations, networks, VLANs, zones, licences, contracts, suppliers, certificates and other pages. You see the name of a target only if you may read the target itself; otherwise it says “Reference not available”.
+
+### Included templates
+
+| Area | Templates |
+|---|---|
+| **General** | Operating manual, emergency manual, backup concept |
+| **IT estate** | Runbook of a system, installation guide, patch and change management, administration concept |
+| **Network** | Network plan, segmentation and zones, firewall rule set, WLAN, VPN and remote access, internet connections, naming and addressing convention, DNS and DHCP, emergency runbook |
+| **Employees** | A person joins, a person leaves |
+| **Compliance** | Information security policy, policy |
+
+Every template comes in German and English; per section it names the module of the IT-Grundschutz-Kompendium it helps to prove.
+
+### Templates of the add-ons
+
+Licensed add-ons bring further templates to the area **Compliance**. They describe procedures and concepts as a written document and refer to the places in the add-on where the individual cases are kept.
+
+| Add-on | Templates |
+|---|---|
+| **[ISMS](/en/pro/isms/)** | Security concept (BSI Standard 200-2), awareness and training concept (ORP.3) |
+| **[NIS2](/en/pro/nis2/)** | Reporting process for security incidents (§ 32 BSIG), supply chain security (§ 30 BSIG) |
+| **[Data protection](/en/pro/datenschutz-add-on/)** | Deletion concept, procedure for personal data breaches (Art. 33 GDPR) |
+| **[Medical technology](/en/pro/medizintechnik/)** | Briefing concept for medical devices, procedure for incidents with medical devices |
+
+When the license of an add-on ends, its templates are no longer offered. Pages you created with them stay, with their required sections.
+
+<Aside type="tip">
+Documentation for a single device or location is still written right there, on the **Documentation** tab of the asset or location.
+</Aside>

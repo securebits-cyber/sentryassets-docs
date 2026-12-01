@@ -1,0 +1,121 @@
+---
+title: IT-Dokumentation
+description: Ein Wiki für die ganze IT – Betriebshandbuch, Anleitungen, Netzpläne und Notfallabläufe an einem Ort, gegliedert nach Bereichen und aus jedem Bereich erreichbar.
+head:
+  - tag: title
+    content: IT-Dokumentation als Wiki | SentryAssets Docs
+sidebar:
+  label: IT-Dokumentation
+  order: 12
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Die **IT-Dokumentation** ist das Wiki Ihrer Organisation: ein Seitenbaum für alles, was aufgeschrieben gehört – Betriebshandbuch, Installationsanleitungen, Netzpläne, Abläufe für Ein- und Austritt, Richtlinien und Notfallabläufe. Sie gehört zur Community-Edition.
+
+Jede Seite ist eine [Dokumentation](/guides/dokumentation/) in Markdown mit Diagrammen (Mermaid), Versionen, Vertraulichkeit, Verschlüsselung und Protokoll jedes Abrufs im Audit-Log.
+
+## Ein Ort, mehrere Einstiege
+
+Jede Seite gehört zu einem **Bereich**. Die Bereiche sind fest und folgen dem Menü:
+
+| Bereich | Wofür |
+|---|---|
+| **Allgemein** | Betriebshandbuch, Notfallabläufe und alles, was zu keinem anderen Bereich gehört |
+| **IT-Bestand** | Installationsanleitungen, Runbooks und Betriebskonzepte zu Systemen und Software |
+| **Netzwerk** | Netzpläne, WLAN, VPN und Notfallabläufe, siehe [Netzwerk-Dokumentation](/guides/netzwerk-dokumentation/) |
+| **Mitarbeitende** | Anleitungen für Eintritt, Wechsel und Austritt, Ausgabe und Rücknahme |
+| **Compliance** | Richtlinien, Konzepte und Nachweise zu Informationssicherheit und Datenschutz |
+
+- **IT-Dokumentation › Alle Seiten** ist der zentrale Ort. Links steht der **Baum** aller fünf Bereiche, auch der leeren, mit der Zahl ihrer Seiten; er bleibt stehen, während Sie eine Seite lesen, und markiert sie. Der Pfeil klappt einen Bereich zu, das **+** legt eine Seite in diesem Bereich an. Rechts steht die gewählte Seite oder der Start mit den Kennzahlen **Seiten**, **Prüfung fällig** und **Unvollständig**, den betroffenen Seiten und **Zuletzt geändert**.
+- **Dokumentation** in jedem Bereich des Menüs (IT-Bestand, Mitarbeitende, Netzwerk, Compliance) zeigt denselben Baum, gefiltert auf diesen Bereich. Eine Seite, die Sie dort anlegen, steht auch am zentralen Ort; es gibt keine Kopien.
+- **An den Objekten:** Assets, Standorte, Racks, Netze, Lizenzen, Verträge, Lieferanten und Zertifikate zeigen in der Karte **IT-Dokumentation** die Seiten, die sie erwähnen.
+
+Unter einem Bereich gliedern Sie frei mit Seiten und Unterseiten, bis sechs Ebenen tief, etwa „Allgemein › Notfallhandbuch › Wiederanlauf Mailserver“.
+
+## Voraussetzungen
+
+- Lesen genügt das Recht, Dokumente zu lesen. Seiten, deren Vertraulichkeit über Ihrer Stufe liegt, sehen Sie nicht; ihre Unterseiten erscheinen dann eine Ebene höher.
+- Seiten anlegen, bearbeiten, verschieben, als geprüft markieren und löschen darf, wer Dokumente schreiben darf und **an keinen Standort gebunden** ist: **Administrator**, **Informationssicherheit** oder **Bearbeitung** (siehe [Rollen und Rechte](/reference/rollen/)).
+- Eigene Vorlagen legen **Administrator** und **Informationssicherheit** an (Recht „Eigene Vorlagen der IT-Dokumentation verwalten“).
+
+## Seite anlegen
+
+<Steps>
+
+1. Öffnen Sie **IT-Dokumentation › Alle Seiten** und wählen Sie **Seite anlegen**.
+
+2. Tragen Sie den **Titel** ein und wählen Sie den **Bereich**. Wählen Sie stattdessen eine **Übergeordnete Seite**, übernimmt die neue Seite deren Bereich.
+
+3. Wählen Sie bei Bedarf eine **Vorlage**. Die Vorlagen des gewählten Bereichs stehen oben; ohne Vorlage beginnt die Seite nur mit ihrem Titel.
+
+4. Legen Sie **Vertraulichkeit** und den Abstand der Prüfung fest (**Prüfen alle … Monate**, Standard 12) und bestätigen Sie mit **Seite anlegen**.
+
+5. Wählen Sie **Bearbeiten** und schreiben Sie Ihren Text. Speichern legt eine neue Version an.
+
+</Steps>
+
+Aus einem Bereich heraus, etwa über **Netzwerk › Dokumentation**, ist der Bereich schon vorbelegt.
+
+### Seite zu einem Objekt anlegen
+
+Öffnen Sie das Objekt, etwa einen Lieferanten oder ein Zertifikat, und wählen Sie in der Karte **IT-Dokumentation** den Knopf **Seite anlegen**. Die neue Seite beginnt im passenden Bereich und nennt das Objekt gleich unter dem Titel als Verweis. Sie erscheint deshalb sofort in der Karte des Objekts. Bei Standorten finden Sie die Karte im Reiter **Dokumentation**.
+
+## Seiten finden
+
+Das Feld **Seiten suchen** über dem Baum findet sichtbare Seiten aller Bereiche nach ihrem **Titel**, nach einem **Schlagwort** und nach dem **Namen eines Assets**, das die Seite erwähnt. Die Treffer stehen im Baum, jeweils mit ihrem Bereich und dem Grund des Treffers („Netzwerk · erwähnt mail01“). Ein Klick auf ein Schlagwort in der Liste zeigt alle Seiten mit diesem Schlagwort. Im Text selbst sucht das Feld nicht: Der Inhalt liegt verschlüsselt.
+
+Auf dem Start nennt die zentrale Ansicht in den Listen **An Assets** und **An Standorten** auch die Dokumentationen, die direkt an einem Asset oder Standort geschrieben wurden, jeweils mit dem Namen des Objekts. Die Suche findet sie nach Titel und nach diesem Namen; ein Klick öffnet den Reiter **Dokumentation** des Objekts. Sie sehen nur, was Sie nach Vertraulichkeit und Leserecht sehen dürfen. Die Listen nennen höchstens 500 Einträge. Die Überschrift eines Bereichs führt zu dessen eigener Ansicht, **Alle Bereiche** von dort zurück.
+
+## Schlagworte
+
+Jede Seite trägt bis zu zehn Schlagworte mit je höchstens 40 Zeichen. Sie vergeben sie beim Anlegen oder an der Seite in der Karte **Schlagworte**, mit Komma getrennt; „VPN“ und „vpn“ gelten als dasselbe. Unter dem Feld schlägt SentryAssets **vorhandene Schlagworte** vor, die häufigsten zuerst und beim Tippen passend eingegrenzt; ein Klick übernimmt das Schlagwort. So heißt dasselbe überall gleich. Vorgeschlagen werden nur Schlagworte von Seiten, die Sie sehen dürfen. Schlagworte stehen wie der Titel unverschlüsselt an der Seite. Schreiben Sie dort nichts Vertrauliches hinein.
+
+## Verweise zwischen Seiten
+
+Im Editor fügt **Verweis** mit der Art **Seite der IT-Dokumentation** einen Verweis auf eine andere Seite ein. Er zeigt immer deren aktuellen Titel. Die Zielseite nennt unter **Erwähnt von** alle Seiten, die auf sie verweisen. Wer eine Seite nicht sehen darf, sieht statt des Titels „Verweis nicht verfügbar“.
+
+## Inhalt, Bilder und Druck
+
+- **Inhalt:** Ab drei Abschnitten zeigt eine Seite über dem Text ihr Inhaltsverzeichnis; ein Klick springt zum Abschnitt.
+- **Bilder:** Laden Sie ein Bild (PNG oder JPEG) unter **Anhänge** hoch und wählen Sie im Editor **Bild**. Der Text nennt das Bild als `![Beschreibung](attachment:…)`. Eine Seite zeigt nur Bilder, die ihre eigenen Anhänge sind, nie Bilder von fremden Servern oder aus anderen Dokumenten; wer den Anhang nach seiner Vertraulichkeit nicht sehen darf, sieht die Beschreibung. Jeder Abruf eines Bildes steht als Vorschau im Audit-Log. Je Seite werden höchstens 30 Bilder gezeigt, und nur Bilder bis 4 096 Pixel Breite und Höhe.
+- **Druck:** **Drucken oder als PDF** druckt die Seite; **Mit Unterseiten** nimmt alle sichtbaren Seiten darunter dazu, jede auf einem neuen Blatt, höchstens 50.
+
+## Seiten verschieben
+
+**Verschieben** an einer Seite ändert die übergeordnete Seite, die Position und, auf oberster Ebene, den Bereich. Unterseiten wechseln immer mit: Ein Teilbaum liegt ganz in einem Bereich. Unter eine Seite eines anderen Bereichs verschoben, übernimmt die Seite deren Bereich.
+
+## Vorlagen, Prüfung und Verweise
+
+Vorlagen mit Pflichtabschnitten, die Wiedervorlage zur Prüfung, Verweise auf Assets, Racks, Standorte und Netze sowie Anhänge funktionieren in jedem Bereich gleich. Sie sind unter [Netzwerk-Dokumentation](/guides/netzwerk-dokumentation/) beschrieben. Eigene Vorlagen nennen den Bereich, in dem sie zuerst angeboten werden.
+
+Verweise gibt es auf Assets, Racks, Standorte, Netze, VLANs, Zonen, Lizenzen, Verträge, Lieferanten, Zertifikate und andere Seiten. Den Namen eines Ziels sehen Sie nur, wenn Sie das Ziel selbst lesen dürfen; sonst steht dort „Verweis nicht verfügbar“.
+
+### Mitgelieferte Vorlagen
+
+| Bereich | Vorlagen |
+|---|---|
+| **Allgemein** | Betriebshandbuch, Notfallhandbuch, Datensicherungskonzept |
+| **IT-Bestand** | Betriebsanleitung eines Systems, Installationsanleitung, Patch- und Änderungsmanagement, Administrationskonzept |
+| **Netzwerk** | Netzplan, Segmentierung und Zonen, Firewall-Regelwerk, WLAN, VPN und Fernzugang, Internetanschlüsse, Namens- und Adresskonvention, DNS und DHCP, Notfall-Runbook |
+| **Mitarbeitende** | Eintritt einer Person, Austritt einer Person |
+| **Compliance** | Leitlinie zur Informationssicherheit, Richtlinie |
+
+Jede Vorlage gibt es auf Deutsch und Englisch; sie nennt je Abschnitt den Baustein des IT-Grundschutz-Kompendiums, den er belegen hilft.
+
+### Vorlagen der Add-ons
+
+Lizenzierte Add-ons bringen weitere Vorlagen in den Bereich **Compliance** mit. Sie beschreiben Verfahren und Konzepte als Schriftstück und verweisen auf die Stellen im Add-on, an denen die einzelnen Vorgänge geführt werden.
+
+| Add-on | Vorlagen |
+|---|---|
+| **[ISMS](/pro/isms/)** | Sicherheitskonzept (BSI-Standard 200-2), Sensibilisierungs- und Schulungskonzept (ORP.3) |
+| **[NIS2](/pro/nis2/)** | Meldeprozess für Sicherheitsvorfälle (§ 32 BSIG), Sicherheit der Lieferkette (§ 30 BSIG) |
+| **[Datenschutz](/pro/datenschutz-add-on/)** | Löschkonzept, Verfahren bei Datenschutzverletzungen (Art. 33 DSGVO) |
+| **[Medizintechnik](/pro/medizintechnik/)** | Einweisungskonzept Medizinprodukte, Verfahren bei Vorkommnissen mit Medizinprodukten |
+
+Endet die Lizenz eines Add-ons, werden seine Vorlagen nicht mehr angeboten. Seiten, die Sie damit angelegt haben, bleiben mit ihren Pflichtabschnitten erhalten.
+
+<Aside type="tip">
+Dokumentation zu einem einzelnen Gerät oder Standort schreiben Sie weiterhin direkt dort, im Reiter **Dokumentation** des Assets oder Standorts.
+</Aside>

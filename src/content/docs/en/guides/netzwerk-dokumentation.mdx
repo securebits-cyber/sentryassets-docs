@@ -15,7 +15,7 @@ Under **Network › Documentation** you describe your network on pages that belo
 
 Each page is a [documentation](/en/guides/dokumentation/) in Markdown: with diagrams (Mermaid), versions, confidentiality, encryption and a record of every read in the audit log. Pages therefore also appear in the list of documents.
 
-The network documentation is part of the Community edition. The **Network** group also holds the [racks](/en/guides/racks/) and the dependencies (from Pro).
+The network documentation is the **Network** area of the [IT documentation](/en/guides/it-dokumentation/): you find the same pages under **IT documentation › All pages**. It is part of the Community edition. The **Network** group also holds the [racks](/en/guides/racks/) and the dependencies (from Pro).
 
 <img src="/screens/netzwerk-dokumentation-en.webp" alt="The network documentation with pages for the network plan, segmentation, Wi-Fi, remote access and the emergency runbook, and access to the templates; sample data." width="1192" height="853" loading="lazy" decoding="async" />
 
@@ -23,7 +23,7 @@ The network documentation is part of the Community edition. The **Network** grou
 
 - Reading needs the right to read documents. Pages whose confidentiality is above your level stay hidden; their subpages then appear one level up.
 - Creating, editing, moving, marking as reviewed and deleting pages needs the right to write documents and **no location binding**: **Administrator**, **Information security** or **Editing** (see [Roles and rights](/en/reference/rollen/)). This holds through **Documents** as well.
-- Own templates are created by **Administrator** and **Information security** (right “Manage own templates of the network documentation”).
+- Own templates are created by **Administrator** and **Information security** (right “Manage own templates of the IT documentation”).
 
 ## Create a page from a template
 
@@ -67,18 +67,41 @@ Create own templates with **Create template**, or with **Copy as own template** 
 - **Reference** in the editor inserts a reference to an asset, a rack, a location, a network, a VLAN or a zone. In the view it shows the current name and leads to the object; where the object is deleted or hidden from you, it reads “Reference not available”. Assets, racks and networks name on their page the pages that mention them.
 - **Diagram from topology** inserts the current [topology](/en/guides/netzplan/#topology) as a Mermaid diagram for you to edit further.
 - Where a line looks like a password, key or community string, the editor says so before saving.
-- **Print or save as PDF** opens a print view of the page, such as for the emergency binder.
+- **Print or save as PDF** opens a print view of the page, such as for the emergency binder. At its end it names the attachments you may see; print the files themselves from their documents.
+
+## Attachments
+
+Files that belong to a page are attached to it: exported old configurations of a firewall, PDFs from the provider, measurement reports or photos. The card **Attachments** below **Subpages** lists them with kind, confidentiality, date and size. The title leads to the document, the arrow downloads its newest version.
+
+<Steps>
+
+1. Open the page and choose **Upload document** in the card **Attachments**.
+
+2. Enter the **Title**, choose **Kind** and **Confidentiality** and the **File**. The confidentiality of the page is proposed; where it is above your level, the highest you may set.
+
+3. Confirm with **Save**. The document is attached to the page at once and is also listed under **Inventory › Documents**.
+
+</Steps>
+
+- **Assign existing** attaches a document that has already been uploaded: search for it by its title and choose **Attach**. The same document can be attached to several pages and, at the same time, to assets, locations, suppliers, licences or contracts; it is stored only once.
+- **Remove attachment** removes only the assignment, without a confirmation and with **Undo** in the message. The document stays under **Documents**.
+- Attachments are [documents](/en/guides/dokumente/) like any other: checked for malware, encrypted, with versions, a retention period and a record of every retrieval. Each person sees attachments only up to their level of confidentiality; a confidential attachment on an internal page stays hidden from everyone else.
+- On the document's page, the page is named under **Linked with**, for everyone who may see the page.
+- Who may edit pages may attach and remove. **Data protection** still uploads own evidence without any assignment.
+- The text of a page (kind “Documentation”) cannot be assigned as an attachment. Refer to the other page in the text instead, or create it as a subpage.
+- Required sections and the review go by the text of the page only, not by its attachments.
 
 ## Review, move, delete
 
 - **Mark as reviewed** records that the page is still right and sets the next review. Once it is past, page and tree show **Review due**, and who may edit pages finds them in the bell and in the e-mail notification (category documents).
 - **Move** puts the page below another page or at the top level, at the start or at the end. Pages nest at most six levels deep, and no page goes below one of its own subpages.
 - **Create subpage** creates a page directly below the open one.
-- **Delete** removes the page with all its versions and cannot be undone. A page with subpages cannot be deleted, not through **Documents** either; delete or move its subpages first. If a retention period runs for the document, it stays until then.
+- **Delete** removes the page with all its versions and cannot be undone. A page with subpages cannot be deleted, not through **Documents** either; delete or move its subpages first. If a retention period runs for the document, it stays until then. Attached documents are not deleted with it: they stay under **Documents**, only their assignment to the page goes.
 
 ## Limits
 
 - At most 2,000 pages per organisation and six levels.
 - A version is at most 1 MiB (as any documentation).
 - At most 200 own templates with up to 30 sections each.
+- At most 200 attachments per page; each file is subject to the limits and permitted file types of [documents](/en/guides/dokumente/).
 - Do not enter passwords, keys or community strings on pages. The encrypted credentials of each function are there for that.

@@ -41,7 +41,7 @@ When stock falls below its minimum, the item shows on the overview as a task and
 
 ### Bookings and voucher
 
-Bookings are never changed or deleted. Correct a wrong booking with a counter-booking. The **Bookings** table shows the date, location, quantity and the stock after each booking. The **Voucher** column names the request or order whose receipt the booking came from, such as `BE-0003`, with a link to it; for bookings made by hand it stays empty.
+Bookings are never changed or deleted. Correct a wrong booking with a counter-booking. The **Bookings** table shows the date, location, quantity and the stock after each booking. The **Voucher** column names the request or order whose receipt the booking came from, such as `BE-0003`, with a link to it; for bookings made by hand it stays empty. When such a receipt is [taken back](/en/guides/beschaffung/#taking-a-receipt-back), SentryAssets books the quantity out again itself: the booking is called **Receipt taken back** and names the same voucher.
 
 Only roles that may read personal field values see the reason and the person who received something; the others see “given”. These roles can also remove a reason, for instance because it names a person.
 
