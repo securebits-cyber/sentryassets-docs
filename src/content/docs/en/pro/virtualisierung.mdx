@@ -70,7 +70,8 @@ If the test reports "The hypervisor's certificate is not trusted or does not mat
 - VMs match assets by the MAC addresses the hypervisor gave them.
 - A match by name alone, a host or an asset that is no VM is only offered.
 - The order is up to you: once you create or link a host's asset, its machines already taken over run on it ("runs on"); machines taken over later get the relation when they are created.
-- **Nothing reaches the inventory by itself:** machines and hosts become assets in bulk with a proposed category; differing details such as vCPU, memory, operating system or the host after a move are taken over field by field.
+- **No asset is created by itself:** machines and hosts become assets in bulk with a proposed category; differing details such as vCPU, memory or operating system are taken over field by field.
+- **The host is entered at the asset by itself:** for every machine that counts as linked, SentryAssets enters the name of its host into the category field for host or cluster of the asset, at the latest five minutes after the reconciliation, also after a move to another host. A value entered by hand is replaced, and the change is in the audit log. This applies to machines you linked and to those that match exactly one asset of the device class of virtual machines by their MAC address. Guests an agent reports for its Hyper-V host get the host only once you have confirmed the link. If the asset has an agent of its own, that agent keeps operating system, vCPU and memory ([Agents](/en/guides/agents/)).
 
 <Aside>
 On a Hyper-V host the agent reports at most 1,000 guests with name, ID, state, vCPU, memory, MAC addresses and BIOS GUID.
