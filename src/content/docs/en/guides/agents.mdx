@@ -27,6 +27,8 @@ The agent collects inventory and health of a device and reports them to your ser
 
 The agent never collects file contents, browser histories, keyboard or screen data, connections or processes.
 
+**What the agent fills in at the asset:** the agent keeps host name, manufacturer, model, serial number and MAC address with every inventory. Where the category of the asset has the fields for the operating system, vCPU or memory in gigabytes, as the virtual machine does, SentryAssets also enters there what the agent last reported, at the latest five minutes after the inventory. A value entered by hand is replaced; the dialog **Edit asset** says so at these fields. A value the agent does not report leaves the field as it is. Every change is in the audit log with the agent as its actor. In categories of your own, fields with the keys `operating_system` (text), `vcpu` and `ram_gb` (number) get the same values.
+
 **Platforms:** Linux (x86-64, ARM64) with systemd and Windows (x86-64) as a service. An agent for macOS is planned.
 
 **Security state:** On Windows the agent reads it through fixed WMI queries and the registry, on Linux from files only (dm-crypt, EFI variables, enabled services, the configuration of unattended-upgrades and dnf-automatic). It starts no program for this and reads no keys, rules, findings or update names. You see it on the asset's **Health** tab if you may see agents; a state older than three days no longer counts. The collector is called `security` and is on by default.
@@ -176,6 +178,7 @@ Notes:
 
 - **"Server not reachable":** the message names host and port. Check DNS, routes, firewalls and, if set, the device's proxy. TLS inspection by a proxy breaks mTLS on purpose; exempt the agent host there.
 - **Clock:** certificates need a correct clock. The agent detects a deviation and reports it.
+- **"Untrusted existing folder" on Windows:** the installation command stops when `C:\ProgramData\SentryAssets` already exists and belongs neither to `SYSTEM` nor to the administrators nor to yourself. So no local user can create the folder beforehand to get at the agent's keys. Check with `(Get-Acl C:\ProgramData\SentryAssets).Owner` whom the folder belongs to. If it is an account you do not trust, find out first where the folder comes from.
 - **Enrolling again:** stop the service first (`sudo systemctl stop sentryassets-agent`) and start it again afterwards. The command from the rollout dialog does that itself.
 - **Service does not start, "access denied":** see the following section.
 

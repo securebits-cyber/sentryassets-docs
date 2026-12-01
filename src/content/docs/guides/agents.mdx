@@ -27,6 +27,8 @@ Der Agent erfasst Inventar und Zustand eines Geräts und meldet sie an Ihren Ser
 
 Dateiinhalte, Browserverläufe, Tastatur- oder Bildschirmdaten, Verbindungen und Prozesse erfasst der Agent nie.
 
+**Was der Agent am Asset einträgt:** Hostname, Hersteller, Modell, Seriennummer und MAC-Adresse pflegt der Agent mit jedem Inventar. Hat die Kategorie des Assets die Felder **Betriebssystem**, **vCPU** oder **Arbeitsspeicher (GB)**, wie die virtuelle Maschine, trägt SentryAssets dort ebenfalls ein, was der Agent zuletzt gemeldet hat, spätestens fünf Minuten nach dem Inventar. Ein von Hand eingetragener Wert wird dabei ersetzt; der Dialog **Asset bearbeiten** sagt das an diesen Feldern. Meldet der Agent einen Wert nicht, bleibt das Feld, wie es ist. Jede Änderung steht mit dem Agent als Urheber im Audit-Log. In eigenen Kategorien erhalten Felder mit den Schlüsseln `operating_system` (Text), `vcpu` und `ram_gb` (Zahl) dieselben Werte.
+
 **Plattformen:** Linux (x86-64, ARM64) mit systemd und Windows (x86-64) als Dienst. Ein Agent für macOS ist geplant.
 
 **Sicherheitszustand:** Unter Windows liest der Agent ihn über feste WMI-Abfragen und die Registry, unter Linux nur aus Dateien (dm-crypt, EFI-Variablen, aktivierte Dienste, Konfiguration von unattended-upgrades und dnf-automatic). Er startet dafür kein Programm und liest keine Schlüssel, Regeln, Funde oder Namen von Updates. Sie sehen ihn in der Registerkarte **Zustand** des Assets, sofern Sie Agents sehen dürfen; ein Stand älter als drei Tage zählt nicht mehr. Der Sammler heißt `security` und ist standardmäßig aktiv.
@@ -178,6 +180,7 @@ Hinweise dazu:
 
 - **„Server nicht erreichbar“:** Die Meldung nennt Host und Port. Prüfen Sie DNS, Routen, Firewalls und, falls gesetzt, den Proxy des Geräts. Eine TLS-Inspektion durch einen Proxy bricht mTLS bewusst; nehmen Sie den Agent-Host dort aus.
 - **Uhrzeit:** Zertifikate brauchen eine korrekte Uhr. Der Agent erkennt eine Abweichung und meldet sie.
+- **„Untrusted existing folder“ unter Windows:** Der Installationsbefehl bricht ab, wenn `C:\ProgramData\SentryAssets` schon besteht und weder `SYSTEM` noch den Administratoren noch Ihnen selbst gehört. So kann kein lokaler Benutzer den Ordner vorab anlegen, um an die Schlüssel des Agents zu kommen. Prüfen Sie mit `(Get-Acl C:\ProgramData\SentryAssets).Owner`, wem der Ordner gehört. Ist es ein Konto, dem Sie nicht vertrauen, klären Sie zuerst, woher der Ordner stammt.
 - **Neu registrieren:** den Dienst vorher anhalten (`sudo systemctl stop sentryassets-agent`), danach neu starten. Der Befehl aus dem Rollout-Dialog tut das selbst.
 - **Dienst startet nicht, „Zugriff verweigert“:** siehe den folgenden Abschnitt.
 
