@@ -78,7 +78,7 @@ In the editor, **Reference** with the kind **Page of the IT documentation** inse
 ## Contents, images and printing
 
 - **Contents:** from three sections on, a page shows its contents above the text; a click jumps to the section.
-- **Images:** upload an image (PNG or JPEG) under **Attachments** and choose **Image** in the editor. The text names the image as `![description](attachment:…)`. A page shows only images that are its own attachments, never images from other servers or other documents; whoever may not see the attachment by its confidentiality sees the description. Every retrieval of an image is recorded as a preview in the audit log. At most 30 images are shown per page, and only images up to 4,096 pixels wide and high.
+- **Images:** choose **Image** in the editor. The dialog offers the images (PNG or JPEG) among the attachments of the page and takes a new one with **Upload a new image**: it becomes an attachment of the page, classified like the page, and stands in the text at once. The text names the image as `![description](attachment:…)`. A page shows only images that are its own attachments, never images from other servers or other documents; whoever may not see the attachment by its confidentiality sees the description. Every retrieval of an image is recorded as a preview in the audit log. At most 30 images are shown per page, and only images up to 4,096 pixels wide and high.
 - **Printing:** **Print or save as PDF** prints the page; **With subpages** adds all visible pages below it, each on a new sheet, at most 50.
 
 ## Moving pages
@@ -89,7 +89,9 @@ In the editor, **Reference** with the kind **Page of the IT documentation** inse
 
 Templates with required sections, the review reminder, references to assets, racks, locations and networks, and attachments work the same in every area. They are described under [Network documentation](/en/guides/netzwerk-dokumentation/). Own templates name the area they are offered in first.
 
-References exist to assets, racks, locations, networks, VLANs, zones, licences, contracts, suppliers, certificates and other pages. You see the name of a target only if you may read the target itself; otherwise it says “Reference not available”.
+References exist to assets, racks, locations, networks, VLANs, zones, licences, contracts, suppliers, certificates, persons and other pages. You see the name of a target only if you may read the target itself; otherwise it says “Reference not available”.
+
+A reference to a person writes no name into the text, only the reference. If the person is deleted, their name remains in no version of a page. The page of a person lists the pages that refer to them. Recorded software cannot be referred to; name the licence or the asset instead.
 
 ### Included templates
 
