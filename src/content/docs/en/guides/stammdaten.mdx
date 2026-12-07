@@ -67,6 +67,17 @@ The standard category **UPS** for uninterruptible power supplies (key `usv`, top
 
 New installations have the category from the start, existing ones get it with the update. If you already created a category of your own with the key `usv`, it keeps its name and fields. It gets these fields when you choose **Add recommended fields** above the tree under **Master data › Categories**.
 
+The standard category **SIM cards** (key `sim-card`, top level, device class **Mobile devices**) has these fields:
+
+- **ICCID (card number)**
+- **Phone number** and **User**, both personal
+- **Mobile provider** and **Plan**
+- **Card type:** **Nano-SIM**, **Micro-SIM**, **Mini-SIM** or **eSIM**
+- **Data allowance (GB)** and **Roaming enabled**
+- **Activated on** and **Contract runs until**
+
+Existing installations get it with the update as well, where the key `sim-card` is free. PIN and PUK are no fields of the category: they are stored encrypted at the card itself, see [PIN and PUK of a SIM card](/en/guides/assets/#pin-and-puk-of-a-sim-card). SentryAssets still refuses a field of your own named like “PIN” or “PUK”.
+
 ### Fields of your own
 
 Every category can have fields of its own, such as the IMEI of mobile devices or the end of warranty of laptops. They appear in the asset form and in the profile under **Category fields**.

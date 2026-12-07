@@ -67,6 +67,17 @@ Die Standardkategorie **USV** für unterbrechungsfreie Stromversorgungen (Schlü
 
 Neue Installationen haben die Kategorie von Anfang an, bestehende bekommen sie mit dem Update. Haben Sie schon eine eigene Kategorie mit dem Schlüssel `usv` angelegt, bleibt sie mit Namen und Feldern unverändert. Ihre Felder bekommt sie, wenn Sie unter **Stammdaten › Kategorien** über dem Baum **Empfohlene Felder ergänzen** wählen.
 
+Die Standardkategorie **SIM-Karten** (Schlüssel `sim-card`, oberste Ebene, Geräteklasse **Mobilgeräte**) hat diese Felder:
+
+- **ICCID (Kartennummer)**
+- **Rufnummer** und **Nutzer/in**, beide personenbezogen
+- **Mobilfunkanbieter** und **Tarif**
+- **Kartenart:** **Nano-SIM**, **Micro-SIM**, **Mini-SIM** oder **eSIM**
+- **Datenvolumen (GB)** und **Roaming freigeschaltet**
+- **Aktiviert am** und **Vertrag läuft bis**
+
+Auch sie kommt bei bestehenden Installationen mit dem Update, wenn der Schlüssel `sim-card` frei ist. PIN und PUK sind keine Felder der Kategorie: Sie stehen verschlüsselt an der Karte selbst, siehe [PIN und PUK einer SIM-Karte](/guides/assets/#pin-und-puk-einer-sim-karte). Ein eigenes Feld mit einem Namen wie „PIN“ oder „PUK“ lehnt SentryAssets weiterhin ab.
+
 ### Eigene Felder
 
 Jede Kategorie kann eigene Felder haben, etwa die IMEI bei Mobilgeräten oder das Ende der Garantie bei Laptops. Sie erscheinen im Asset-Formular und im Steckbrief unter **Kategoriefelder**.
