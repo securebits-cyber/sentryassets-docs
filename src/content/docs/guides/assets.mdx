@@ -122,12 +122,18 @@ Unter **Beziehungen** wählen Sie **Beziehung hinzufügen**, dann unter **Dieses
 
 Ein Foto hilft, das Gerät vor Ort wiederzuerkennen. Wählen Sie auf der Karte **Bild** die Schaltfläche **Bild hochladen**. Das Bild wird vor dem Hochladen verkleinert; Aufnahmeort und andere Metadaten werden entfernt. Erlaubt sind JPEG oder PNG bis 2 MB und höchstens 4096 Pixel je Seite. **Bild ersetzen** und **Bild entfernen** stehen daneben.
 
+### SIM-Karte einem Gerät zuordnen
+
+Ein Asset der Kategorie **SIM-Karten** zeigt in der Übersicht die Karte **Eingesetzt in**. Suchen Sie dort unter **Gerät suchen** nach dem Gerät und wählen Sie es aus. Die Karte nennt danach das Gerät als Link; **Lösen** hebt die Zuordnung auf.
+
+Die Zuordnung ist die Beziehung „ist Teil von“: Am Gerät steht die SIM-Karte im Reiter **Beziehungen** als „umfasst“, und sie erscheint unter **Abhängigkeiten**.
+
 ### PIN und PUK einer SIM-Karte
 
 Ein Asset der Kategorie **SIM-Karten** zeigt in der Übersicht die Karte **PIN und PUK**. Andere Assets haben sie nicht.
 
-1. Wählen Sie bei **PIN** oder **PUK** die Schaltfläche **Hinterlegen**.
-2. Geben Sie den Code ein: die PIN mit 4 bis 8 Ziffern, die PUK mit genau 8 Ziffern.
+1. Wählen Sie bei **PIN**, **PUK**, **PIN2** oder **PUK2** die Schaltfläche **Hinterlegen**.
+2. Geben Sie den Code ein: PIN und PIN2 mit 4 bis 8 Ziffern, PUK und PUK2 mit genau 8 Ziffern.
 3. Wählen Sie **Speichern**. Die Karte zeigt danach nur, dass ein Code hinterlegt ist.
 
 **Anzeigen** holt einen Code für 30 Sekunden auf den Bildschirm, mit **Kopieren** daneben; **Verbergen** nimmt ihn sofort wieder weg. **Ändern** ersetzt ihn, **Entfernen** löscht ihn nach einer Nachfrage.
@@ -274,7 +280,7 @@ SentryAssets lehnt das Löschen ab, solange noch etwas das Asset braucht:
 - CSV-Export: höchstens 10 000 Assets.
 - GLPI-Import: Datei bis 700 kB, höchstens 1 000 Zeilen und 100 Spalten, höchstens 200 verschiedene Typen, Status oder Standorte; je Import höchstens 500 neue Standorte, insgesamt höchstens 2 000.
 - Bild: JPEG oder PNG bis 2 MB, höchstens 4096 Pixel je Seite; ein Bild je Asset.
-- PIN und PUK: je SIM-Karte eine PIN (4 bis 8 Ziffern) und eine PUK (8 Ziffern); höchstens 10 Anzeigen je Minute und Person.
+- PIN und PUK: je SIM-Karte eine PIN und eine PIN2 (4 bis 8 Ziffern) sowie eine PUK und eine PUK2 (8 Ziffern); höchstens 10 Anzeigen je Minute und Person.
 
 ## Ergebnis prüfen
 

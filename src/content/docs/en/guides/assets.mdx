@@ -122,12 +122,18 @@ Under **Relations**, choose **Add relation**, then the kind under **This asset �
 
 A photo helps to recognise the device on site. On the **Picture** card, choose **Upload picture**. The picture is shrunk before the upload; where it was taken and other metadata are removed. JPEG or PNG up to 2 MB and at most 4096 pixels per side are allowed. **Replace picture** and **Remove picture** are next to it.
 
+### Assigning a SIM card to a device
+
+An asset of the category **SIM cards** shows the card **Inserted in** in its overview. Search for the device under **Search for a device** and pick it. The card then names the device as a link; **Release** ends the assignment.
+
+The assignment is the relation “is part of”: the device lists the SIM card in its **Relations** tab as “contains”, and it appears under **Dependencies**.
+
 ### PIN and PUK of a SIM card
 
 An asset of the category **SIM cards** shows the card **PIN and PUK** in its overview. Other assets do not have it.
 
-1. At **PIN** or **PUK**, choose **Store**.
-2. Enter the code: a PIN of 4 to 8 digits, a PUK of exactly 8 digits.
+1. At **PIN**, **PUK**, **PIN2** or **PUK2**, choose **Store**.
+2. Enter the code: PIN and PIN2 of 4 to 8 digits, PUK and PUK2 of exactly 8 digits.
 3. Choose **Save**. The card then shows only that a code is stored.
 
 **Show** brings a code to the screen for 30 seconds, with **Copy** next to it; **Hide** takes it away at once. **Change** replaces it, **Remove** deletes it after a confirmation.
@@ -274,7 +280,7 @@ SentryAssets refuses to delete while something still needs the asset:
 - CSV export: at most 10,000 assets.
 - GLPI import: file up to 700 kB, at most 1,000 rows and 100 columns, at most 200 different types, statuses or locations; at most 500 new locations per import and 2,000 in all.
 - Picture: JPEG or PNG up to 2 MB, at most 4096 pixels per side; one picture per asset.
-- PIN and PUK: one PIN (4 to 8 digits) and one PUK (8 digits) per SIM card; at most 10 displays per minute and person.
+- PIN and PUK: one PIN and one PIN2 (4 to 8 digits) and one PUK and one PUK2 (8 digits) per SIM card; at most 10 displays per minute and person.
 
 ## Check the result
 
