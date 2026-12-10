@@ -107,7 +107,7 @@ With OIDC, SentryAssets signs people in through your identity provider (OpenID C
 
 </Steps>
 
-- **No matching group:** the sign-in is refused.
+- **No matching group:** the sign-in is refused. The audit log entry says how many groups the provider sent, see [Troubleshooting](/en/reference/fehlerbehebung/).
 - **Trial sign-in failed:** the entry “OIDC: test failed” under **Settings › Audit log** names the reason, see [Troubleshooting](/en/reference/fehlerbehebung/).
 - **Several groups:** the first role in the order administrator, information security, editor, data protection, auditor, read only applies (see [Roles and permissions](/en/reference/rollen/)).
 - **Custom roles:** with Pro, groups can also be mapped to [custom roles](/en/pro/rollen-anpassen/); the choice offers them after the fixed roles.
