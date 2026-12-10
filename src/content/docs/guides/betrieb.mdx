@@ -28,7 +28,7 @@ Einzelheiten stehen unter [Rechte](#rechte). Mit [anpassbaren Rollen](/pro/rolle
 
 ## Systemzustand
 
-Der **Systemzustand** zeigt auf einer Seite, ob die Bestandteile der Installation antworten, ob Aufträge liegen bleiben, wann Zertifikate ablaufen und wann zuletzt gesichert wurde. Öffnen Sie ihn nach einem Update, nach einer Störung oder einfach regelmäßig. **Neu prüfen** fragt den Zustand sofort neu ab; die Fußzeile nennt die Version von SentryAssets und den Zeitpunkt der Prüfung.
+Der **Systemzustand** zeigt auf einer Seite, ob die Bestandteile der Installation antworten, ob Aufträge liegen bleiben, wann Zertifikate ablaufen und wann zuletzt gesichert wurde. Öffnen Sie ihn nach einem Update, nach einer Störung oder einfach regelmäßig. **Neu prüfen** fragt den Zustand sofort neu ab; die Fußzeile nennt den Zeitpunkt der Prüfung. Welche Version läuft, steht oben auf der Karte **Version** und für alle Angemeldeten unten in der Seitenleiste.
 
 Jede Zeile trägt eine Marke: **In Ordnung**, **Ruhig**, **Prüfen**, **Nicht erreichbar**, **Aus**, **Abgelaufen**, **Unterbrochen** oder **Fehlgeschlagen**.
 
@@ -36,6 +36,7 @@ Jede Zeile trägt eine Marke: **In Ordnung**, **Ruhig**, **Prüfen**, **Nicht er
 
 | Karte | Inhalt |
 |---|---|
+| **Version** | **Installiert** und, sobald Sie die [Update-Prüfung](#version-und-update-prüfung) einschalten, **Neueste Version** und **Zuletzt geprüft** |
 | **Dienste** | **Datenbank** mit Version und Größe, **Valkey (Sitzungen)**, **Worker (Aufträge)** mit der Warteschlange, **Virenscanner** und **Instanzen** |
 | **Zertifikate der Agents** | **Root-CA**, **Issuing-CA** und **Zertifikat des Agent-Endpunkts** mit dem Datum, bis zu dem sie gelten |
 | **Speicher** | Zahl der **Dokumente** und der belegte Platz aller Fassungen |
@@ -51,6 +52,28 @@ Jede Zeile trägt eine Marke: **In Ordnung**, **Ruhig**, **Prüfen**, **Nicht er
 - **Root-CA** steht auf **Prüfen:** Sie gilt zehn Jahre ab der Einrichtung; die Seite warnt ein Jahr vorher. Mit `pki rotate` lässt sie sich nicht erneuern.
 - **Audit-Log** steht auf **Unterbrochen:** Die Hash-Kette ist ab dem genannten Eintrag nicht mehr intakt, siehe [Hash-Kette prüfen](#hash-kette-prüfen).
 - **Sicherung** steht auf **Prüfen** oder **Fehlgeschlagen:** Es gibt noch keine Sicherung, die letzte ist älter als zwei Tage, oder eine spätere ist gescheitert. Sichern Sie wie unter [Sicherung und Umzug](/guides/sicherung/) beschrieben. Bewahren Sie den Master-Schlüssel (`secrets/master_key`) getrennt von den Sicherungen auf.
+
+### Version und Update-Prüfung
+
+Unten in der Seitenleiste, unter **Hilfe** und **Fehler melden**, steht für alle Angemeldeten die Version, die läuft. Ob es eine neuere gibt, weiß die Installation erst, wenn Sie die **Update-Prüfung** einschalten: Eine neue Installation fragt niemanden.
+
+1. Öffnen Sie **Einstellungen › Systemzustand** (oder **Auf Updates prüfen** unten in der Seitenleiste).
+2. Lesen Sie auf der Karte **Version**, was die Prüfung sendet, und wählen Sie **Update-Prüfung einschalten**.
+
+Eingeschaltet fragt der Job-Worker sofort und danach einmal täglich die Adresse `https://sentry-assets.de/releases/v1/latest.json` ab. Die Anfrage enthält nichts über Ihre Installation: keine Version, keine Kennung, kein Cookie. Der Hersteller sieht dabei wie bei jedem Abruf die Adresse, von der die Anfrage kommt.
+
+| Anzeige | Bedeutung |
+|---|---|
+| **Aktuell** | Es läuft die neueste veröffentlichte Version. In der Seitenleiste steht **Aktuell** neben der Version. |
+| **Update verfügbar** | Der Hersteller hat eine neuere Version veröffentlicht. Die Seitenleiste zeigt **Update verfügbar: v…** und führt zur Karte; dort steht der Link zur [Anleitung zum Aktualisieren](/guides/installation/#aktualisieren). Legen Sie vorher eine Sicherung an. |
+| **Unbekannt** | Noch keine Antwort. Scheitert ein Versuch, steht das unter **Zuletzt geprüft**, und der Worker versucht es nach drei Stunden erneut. |
+| **Aus** | Die Prüfung ist nicht eingeschaltet oder auf dem Server ausgeschlossen. |
+
+- Den Hinweis in der Seitenleiste und die Karte sieht nur die Administration. Alle anderen sehen nur die Version.
+- Der Worker braucht eine ausgehende Verbindung zu `sentry-assets.de` auf Port 443 (HTTPS). Einen ausgehenden HTTP-Proxy benutzt er dafür nicht. Ohne Weg ins Internet bleibt die Anzeige auf **Unbekannt**; schalten Sie die Prüfung dann wieder aus.
+- **Update-Prüfung ausschalten** auf derselben Karte beendet die Abfragen. Ein- und Ausschalten stehen im Audit-Log.
+- Wer die Prüfung auf dem Server ausschließen möchte, setzt `SA_UPDATE_CHECK=false` in der `.env` und startet mit `docker compose up -d` neu. Die Karte bietet dann keinen Schalter an.
+- SentryAssets aktualisiert sich nie selbst. Der Hinweis führt nur zur Anleitung.
 
 ## Audit-Log
 
@@ -212,7 +235,7 @@ Die Regeln gelten für die ganze Organisation. In der **Übersicht** erscheinen 
 | Datenschutz, Prüfung | – | ansehen, exportieren, Kette prüfen | – | – |
 | Bearbeitung, Lesend | – | – | – | – |
 
-- Den **Systemzustand** sieht nur die Administration; dieses Recht lässt sich keiner anderen Rolle geben.
+- Den **Systemzustand** sieht nur die Administration; dieses Recht lässt sich keiner anderen Rolle geben. Dasselbe gilt für das Ein- und Ausschalten der **Update-Prüfung**.
 - Audit-Log und Status-Tokens sind **weitreichende** Rechte: Das Audit-Log legt die Spur aller Handlungen offen, ein Status-Token lässt ein Fremdsystem bis zu einem Jahr herein. Mit [anpassbaren Rollen](/pro/rollen-anpassen/#weitreichende-rechte) fragt die Seite nach, bevor Sie sie einer anderen Rolle geben.
 - Die Aufgaben aus den Lifecycle-Regeln sieht jede Rolle, die das Inventar lesen darf, gezählt über die Assets, die sie sehen darf.
 
@@ -228,6 +251,7 @@ Eine Übersicht aller Rollen steht unter [Rollen](/reference/rollen/).
 ## Fehlerbehebung
 
 - **„Nur für die Administration“** auf dem Systemzustand: Ihre Rolle ist nicht **Administrator**.
+- **Neueste Version** bleibt **Unbekannt:** Der Worker erreicht `sentry-assets.de` nicht, siehe [Version und Update-Prüfung](#version-und-update-prüfung).
 - **„Bitte warten Sie eine Minute bis zur nächsten Prüfung.“** Sie haben die Kette gerade mehrfach prüfen lassen.
 - **„Die letzte Prüfung liegt weniger als 15 Minuten zurück; eine neue ist danach möglich.“** Die letzte Prüfung gilt weiter.
 - **„Zu viele Exporte in kurzer Zeit. Bitte versuchen Sie es in einer Minute erneut.“** oder **„Gerade läuft ein anderer Export.“** Warten Sie kurz und exportieren Sie erneut.

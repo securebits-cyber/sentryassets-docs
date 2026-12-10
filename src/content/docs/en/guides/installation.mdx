@@ -121,6 +121,8 @@ docker compose up -d
 
 The last line before `migrate` creates database roles that a newer version brings and leaves existing ones and their passwords alone.
 
+Whether a newer version is available is shown to the administration in the sidebar once the [update check](/en/guides/betrieb/#version-and-update-check) is switched on.
+
 Make a backup first (**Settings › Backup** or `docker compose run --rm backup create`). Notes on single versions are in the changelog (`CHANGELOG.md`). For updates without downtime see [High availability](/en/pro/hochverfuegbarkeit/).
 
 ## Troubleshooting

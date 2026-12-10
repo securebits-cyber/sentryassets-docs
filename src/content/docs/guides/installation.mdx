@@ -121,6 +121,8 @@ docker compose up -d
 
 Die Zeile vor `migrate` legt Datenbankrollen an, die eine neuere Version mitbringt; vorhandene Rollen und ihre Passwörter bleiben unverändert.
 
+Ob eine neuere Version verfügbar ist, zeigt die Seitenleiste der Administration, sobald die [Update-Prüfung](/guides/betrieb/#version-und-update-prüfung) eingeschaltet ist.
+
 Vorher eine Sicherung anlegen (**Einstellungen › Sicherung** oder `docker compose run --rm backup create`). Hinweise zu einzelnen Versionen stehen im Änderungsprotokoll (`CHANGELOG.md`). Für Updates ohne Ausfall siehe [Hochverfügbarkeit](/pro/hochverfuegbarkeit/).
 
 ## Fehlerbehebung
