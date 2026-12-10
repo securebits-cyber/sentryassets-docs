@@ -39,9 +39,9 @@ Procurement is part of the Community edition. Pro adds the [reorder proposal](#r
    - **Item** and **Kind** (**Device or asset**, **Consumable**, **Service** or **Other**);
    - for the kind **Consumable**, optionally the item under **Consumable** (see [Positions with consumables](#positions-with-consumables));
    - **Article number** and **Item description**;
-   - **Quantity** and **Unit price**.
+   - **Quantity**, **Unit price** and, if the offer names one, the position's **Discount (%)**.
 
-   The page works out the **Total** per position and for the whole request as you type.
+   If a discount applies to the whole order, choose **As a percentage** or **As an amount** under **Discount on the total** below the positions and enter it, see [Discounts](#discounts). The page works out the **Total** per position and for the whole request as you type.
 
 5. Under **Costs**, choose the **Supplier**, enter the **Offer** (its number or name) and set under **Amount is** whether the amounts are **gross** or **net**. The **VAT rate** comes from the settings, see [VAT](/en/guides/einrichtung/#vat). Both apply to all positions. The total shows net and gross in the request, the list, the PDF and the e-mail.
 
@@ -50,6 +50,15 @@ Procurement is part of the Community edition. Pro adds the [reorder proposal](#r
 </Steps>
 
 A request has 1 to 100 positions; the quantity per position is between 1 and 100,000, and the total is at most one billion euros. If a supplier is missing from the list, create it right there, provided you may create suppliers.
+
+### Discounts
+
+Enter discounts as the offer states them; the unit prices stay those of the offer.
+
+- **Discount of a position:** in per cent, from 0.01 to 100. The position's total is quantity times unit price, less the discount.
+- **Discount on the total:** applies after the discounts of the positions, **As a percentage** or **As an amount** in euros, never both. An amount must not be higher than the sum of the positions.
+
+Amounts are counted to the cent, half a cent is rounded up. With a discount, the form shows the **Sum of the positions**, the **Discount** and the **Total** below the positions. The request, the printed form, the PDF and the e-mail name the discounts as well; the table shows the column **Discount** only when a position has one. Net and gross, the list, the [cost report](/en/guides/kostenstellen/) and the spending over time count the total after all discounts.
 
 ### Numbers
 
@@ -99,7 +108,7 @@ Not everything of an approved request is ordered at once: one part can be delive
 
 </Steps>
 
-With everything ticked in full, the whole request is ordered as before. Order less, and an [order](#orders-without-a-request) of its own is created with a number of its own, such as `BE-0005`. It takes the subject, location, supplier, cost center, price basis and the approved unit prices. Change its supplier and offer with **Edit** if needed. Of its positions you change only the **Quantity**; item, kind and unit price stay as approved. The toast after creating it offers **Undo**: the partial order is then cancelled and deleted.
+With everything ticked in full, the whole request is ordered as before. Order less, and an [order](#orders-without-a-request) of its own is created with a number of its own, such as `BE-0005`. It takes the subject, location, supplier, cost center, price basis, the approved unit prices and the [discounts](#discounts): each position's discount and a percentage on the total as they are, an amount on the total in proportion to what the partial order orders of the sum of the positions. Together the shares make up the amount, to within a few cents. Change its supplier and offer with **Edit** if needed. Of its positions you change only the **Quantity**; item, kind, unit price and the position's discount stay as approved. The toast after creating it offers **Undo**: the partial order is then cancelled and deleted.
 
 The request's page then shows the card **Orders** with every partial order and its status, and below each position how much is ordered, such as **1 of 4 ordered**. **Create partial order** in the card orders a further part; only what is still open is offered. The partial order names the request under **For request**, with a link back.
 
@@ -195,7 +204,7 @@ The status **Approved** records the management's decision. It is not a technical
 
 The approval applies to the content the management saw.
 
-- **Approved:** if you change the item, kind, quantity, description, supplier, offer, price or the positions, the request goes back to **Requested** and needs a new approval. The link to the signed copy is removed, because that copy approved the earlier content.
+- **Approved:** if you change the item, kind, quantity, description, supplier, offer, price, a discount or the positions, the request goes back to **Requested** and needs a new approval. The link to the signed copy is removed, because that copy approved the earlier content.
 - **Ordered, Taken into the inventory, Rejected or Withdrawn:** content and price no longer change. You can still change **Department**, **Location** and **Requested by**.
 
 If two people edit the same request at the same time, the server accepts only the first change; the second gets the message “The request was changed meanwhile. Please reload the page.”
@@ -405,7 +414,7 @@ What counts is the last change of status, not the last edit: a change to the dep
 
 The signed copy shows only to people whose confidentiality level allows the document; others see the note “A document above your confidentiality level”. With [rights per location](/en/pro/standortrechte/) (from Pro), a request with a location needs write access at that location, a move at both; a person bound to locations writes no request without a location.
 
-The audit log records adding, changing, status changes and deleting with number, status and the names of changed fields, plus the number of positions, total quantity and total price. Free text such as item, description, requester, offer and reason for rejection appears there only as “changed”, because it may name people.
+The audit log records adding, changing, status changes and deleting with number, status and the names of changed fields, plus the number of positions, total quantity and the total price of the positions after their discounts; on creation, a discount on the total is recorded with its value. Free text such as item, description, requester, offer and reason for rejection appears there only as “changed”, because it may name people.
 
 ## Logo of the organisation for the printed form
 
@@ -437,6 +446,8 @@ Allowed are **PNG** and **JPEG** of at most **512 KB** and **4096 × 4096 pixels
 - **“An ordered request cannot be deleted.”** Withdraw it instead, or take back the order. Cancel an order first with **Cancel order**; then it can be deleted.
 - **“No more than is open can be ordered. Another order has taken the quantity meanwhile.”** The **Quantity** of a partial order is above what the request still has open for this position. Enter at most the value the field names.
 - **“Only the quantity of a partial order's positions can be changed.”** Item, kind and unit price of a partial order come from the approved request. If you need something else, cancel the partial order and record an order of its own or a new request.
+- **“The discount is higher than the sum of the positions.”** A discount as an amount must not exceed the sum of the positions after their discounts. In a partial order this can happen after a lower **Quantity**; then lower its discount as well.
+- **“Please enter a discount between 0.01 and 100 %.”** A discount in per cent has at most two decimals, such as `7.5`. No discount: leave the field empty or choose **No discount**.
 - **“Linking is possible once the request is approved.”** Assets and consumables can be assigned only to an approved request.
 - **“The stock no longer covers it: …”** Since the receipt, something of the items named was taken out; taking back would book out more than the storage location holds. Nothing was changed. First book back what was taken out, see [Taking a receipt back](#taking-a-receipt-back).
 - **“Consumables of an earlier receipt are still booked. …”** The receipt was taken back before this version and its bookings still stand. A new receipt therefore books nothing in, and cancelling, deleting, a lower quantity and a new partial order are blocked. Record the receipt without the tick **Book … in**, then choose **Take back receipt**; that books the old bookings out.
