@@ -41,6 +41,7 @@ The report is **not sent**; it is saved as a JSON file you pass on yourself. Ses
 | Problem | Cause and solution |
 |---|---|
 | OIDC sign-in is refused | No group of the account matches the mapping, or the claim is not called `groups`. Check the mapping under **Settings › Sign-in**. |
+| Trial sign-in with OIDC fails | The entry “OIDC: test failed” under **Settings › Audit log** names the reason. `provider request or token validation failed`: the provider did not redeem the code or the ID token was not accepted; often a wrong client secret, an encrypted ID token (authentik: clear **Encryption Key**), a signature with HS256 (authentik: choose a **Signing Key**) or clocks more than a minute apart. The exact cause is in the log: `docker compose logs api`, line `oidc code exchange failed`. `provider did not confirm a fresh sign-in`: the provider reused an existing session; sign out there and test again. If the entry holds a role or `role: null`, the sign-in worked but the mapping does not yield an administrator. |
 | Identity provider not reachable | Local accounts go on signing in. To switch off the stored OIDC configuration: `docker compose run --rm cli admin disable-oidc` |
 | Local account locked, password or authenticator lost | **Settings › Users › Reset access** and pass on the new setup link; without the web UI `docker compose run --rm cli admin reset-totp --username <name>` or `admin unlock` |
 | Session ends unexpectedly | Every session ends after 30 minutes idle or 12 hours. A deactivated account loses its session at the next renewal. |
