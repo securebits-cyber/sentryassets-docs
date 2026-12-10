@@ -28,7 +28,7 @@ Details are under [Rights](#rights). With [custom roles](/en/pro/rollen-anpassen
 
 ## System health
 
-**System health** shows on one page whether the parts of the installation answer, whether jobs are piling up, when certificates expire and when the last backup ran. Open it after an update, after a disruption or simply now and then. **Check again** queries the state at once; the footer names the version of SentryAssets and the time of the check.
+**System health** shows on one page whether the parts of the installation answer, whether jobs are piling up, when certificates expire and when the last backup ran. Open it after an update, after a disruption or simply now and then. **Check again** queries the state at once; the footer names the time of the check. Which version runs is at the top on the card **Version** and, for everyone signed in, at the bottom of the sidebar.
 
 Each line carries a badge: **OK**, **Quiet**, **Check**, **Unreachable**, **Off**, **Expired**, **Broken** or **Failed**.
 
@@ -36,6 +36,7 @@ Each line carries a badge: **OK**, **Quiet**, **Check**, **Unreachable**, **Off*
 
 | Card | Content |
 |---|---|
+| **Version** | **Installed** and, once you switch on the [update check](#version-and-update-check), **Newest version** and **Last checked** |
 | **Services** | **Database** with version and size, **Valkey (sessions)**, **Worker (jobs)** with the queue, **Malware scanner** and **Instances** |
 | **Certificates of the agents** | **Root CA**, **Issuing CA** and **Agent endpoint certificate** with the date they are valid until |
 | **Storage** | Number of **Documents** and the space used by all versions |
@@ -51,6 +52,28 @@ Each line carries a badge: **OK**, **Quiet**, **Check**, **Unreachable**, **Off*
 - **Root CA** shows **Check:** it lasts ten years from setup; the page warns a year ahead. It cannot be renewed with `pki rotate`.
 - **Audit log** shows **Broken:** the hash chain is no longer intact from the entry named, see [Checking the hash chain](#checking-the-hash-chain).
 - **Backup** shows **Check** or **Failed:** there is no backup yet, the last is more than two days old, or a later one failed. Back up as described under [Backup and migration](/en/guides/sicherung/). Keep the master key (`secrets/master_key`) apart from the backups.
+
+### Version and update check
+
+At the bottom of the sidebar, below **Help** and **Report issue**, everyone signed in reads the version that runs. Whether a newer one exists is known to the installation only once you switch on the **update check**: a new installation asks nobody.
+
+1. Open **Settings › System health** (or **Check for updates** at the bottom of the sidebar).
+2. Read on the card **Version** what the check sends, and choose **Switch on update check**.
+
+Switched on, the job worker asks the address `https://sentry-assets.de/releases/v1/latest.json` at once and once a day after that. The request holds nothing about your installation: no version, no identifier, no cookie. As with any request, the vendor sees the address it comes from.
+
+| Shown | Meaning |
+|---|---|
+| **Up to date** | The newest published version runs. The sidebar shows **Up to date** next to the version. |
+| **Update available** | The vendor has published a newer version. The sidebar shows **Update available: v…** and leads to the card, which links to the [guide to updating](/en/guides/installation/#updating). Create a backup first. |
+| **Unknown** | No answer yet. If an attempt fails, **Last checked** says so, and the worker tries again after three hours. |
+| **Off** | The check is not switched on, or it is ruled out on the server. |
+
+- Only the administration sees the notice in the sidebar and the card. Everyone else sees the version only.
+- The worker needs an outgoing connection to `sentry-assets.de` on port 443 (HTTPS). It does not use an outgoing HTTP proxy for this. Without a way to the internet the card stays on **Unknown**; switch the check off again in that case.
+- **Switch off update check** on the same card ends the requests. Switching on and off is written to the audit log.
+- To rule the check out on the server, set `SA_UPDATE_CHECK=false` in the `.env` and restart with `docker compose up -d`. The card then offers no switch.
+- SentryAssets never updates itself. The notice only leads to the guide.
 
 ## Audit log
 
@@ -212,7 +235,7 @@ The rules apply to the whole organisation. The **Overview** then shows tasks suc
 | Data protection, Auditor | – | view, export, check chain | – | – |
 | Editor, Read only | – | – | – | – |
 
-- **System health** is seen by the administration only; this permission cannot be given to any other role.
+- **System health** is seen by the administration only; this permission cannot be given to any other role. The same holds for switching the **update check** on and off.
 - The audit log and status tokens are **far-reaching** permissions: the audit log reveals the trail of everyone's actions, and a status token lets a foreign system in for up to a year. With [custom roles](/en/pro/rollen-anpassen/#far-reaching-permissions), the page asks before you give them to another role.
 - The tasks from the lifecycle rules are seen by every role that may read the inventory, counted over the assets it may see.
 
@@ -228,6 +251,7 @@ An overview of all roles is under [Roles](/en/reference/rollen/).
 ## Troubleshooting
 
 - **“For the administration only”** on system health: your role is not **Administrator**.
+- **Newest version** stays **Unknown:** the worker cannot reach `sentry-assets.de`, see [Version and update check](#version-and-update-check).
 - **“Please wait a minute before the next check.”** You have just had the chain checked several times.
 - **“The last check finished less than 15 minutes ago; a new one is possible after that.”** The last check still stands.
 - **“Too many exports in a short time. Please try again in a minute.”** or **“Another export is running.”** Wait a moment and export again.
