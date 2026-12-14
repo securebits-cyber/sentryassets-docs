@@ -39,9 +39,9 @@ Die Beschaffung gehört zur Community-Edition. Ab Pro kommen der [Bestellvorschl
    - **Bezeichnung** und **Art** (**Gerät oder Asset**, **Verbrauchsmaterial**, **Dienstleistung** oder **Sonstiges**);
    - bei der Art **Verbrauchsmaterial** optional den Artikel unter **Verbrauchsmaterial** (siehe [Positionen mit Verbrauchsmaterial](#positionen-mit-verbrauchsmaterial));
    - **Artikelnummer** und **Artikelbeschreibung**;
-   - **Anzahl** und **Einzelpreis**.
+   - **Anzahl**, **Einzelpreis** und, wenn das Angebot einen nennt, den **Rabatt (%)** der Position.
 
-   Den **Gesamtpreis** je Position und für den ganzen Antrag rechnet die Seite schon beim Tippen.
+   Gilt ein Rabatt für den ganzen Auftrag, wählen Sie unter den Positionen bei **Rabatt auf den Gesamtpreis** **In Prozent** oder **Als Betrag** und tragen ihn ein, siehe [Rabatte](#rabatte). Den **Gesamtpreis** je Position und für den ganzen Antrag rechnet die Seite schon beim Tippen.
 
 5. Wählen Sie unter **Kosten** den **Lieferant**, tragen Sie das **Angebot** ein (Nummer oder Bezeichnung) und legen Sie unter **Betrag ist** fest, ob die Beträge **brutto** oder **netto** gelten. Der **Steuersatz** kommt aus den Einstellungen, siehe [Mehrwertsteuer](/guides/einrichtung/#mehrwertsteuer). Beides gilt für alle Positionen. Die Summe steht netto und brutto im Antrag, in der Liste, im PDF und in der E-Mail.
 
@@ -50,6 +50,15 @@ Die Beschaffung gehört zur Community-Edition. Ab Pro kommen der [Bestellvorschl
 </Steps>
 
 Ein Antrag hat 1 bis 100 Positionen; die Anzahl liegt je Position zwischen 1 und 100 000, der Gesamtpreis bei höchstens 1 Milliarde Euro. Fehlt ein Lieferant in der Auswahl, legen Sie ihn dort direkt an, sofern Sie Lieferanten anlegen dürfen.
+
+### Rabatte
+
+Rabatte tragen Sie so ein, wie das Angebot sie nennt; die Einzelpreise bleiben die des Angebots.
+
+- **Rabatt einer Position:** in Prozent, von 0,01 bis 100. Der Gesamtpreis der Position ist Anzahl mal Einzelpreis, abzüglich des Rabatts.
+- **Rabatt auf den Gesamtpreis:** gilt nach den Rabatten der Positionen, **In Prozent** oder **Als Betrag** in Euro, nie beides. Ein Betrag darf nicht höher sein als die Summe der Positionen.
+
+Gerechnet wird auf den Cent genau, halbe Cent werden aufgerundet. Mit einem Rabatt zeigt das Formular unter den Positionen die **Summe der Positionen**, den **Rabatt** und den **Gesamtpreis**. Antrag, Druckvorlage, PDF und E-Mail nennen die Rabatte ebenso; die Spalte **Rabatt** erscheint in der Tabelle nur, wenn eine Position einen hat. Netto und brutto, die Liste, der [Kostenbericht](/guides/kostenstellen/) und die Ausgaben über die Zeit gehen vom Gesamtpreis nach allen Rabatten aus.
 
 ### Nummern
 
@@ -99,7 +108,7 @@ Nicht alles aus einem freigegebenen Antrag wird auf einmal bestellt: Ein Teil is
 
 </Steps>
 
-Bleibt alles ausgewählt und in voller Menge, wird der ganze Antrag bestellt wie bisher. Bestellen Sie weniger, entsteht eine eigene [Bestellung](#bestellungen-ohne-antrag) mit eigener Nummer, etwa `BE-0005`. Sie übernimmt Betreff, Standort, Lieferant, Kostenstelle, Preisbasis und die freigegebenen Einzelpreise. Den Lieferanten und das Angebot ändern Sie dort bei Bedarf mit **Bearbeiten**. An ihren Positionen ändern Sie nur die **Anzahl**; Bezeichnung, Art und Einzelpreis bleiben, wie sie freigegeben wurden. Der Toast nach dem Anlegen bietet **Rückgängig**: Die Teilbestellung wird dann storniert und gelöscht.
+Bleibt alles ausgewählt und in voller Menge, wird der ganze Antrag bestellt wie bisher. Bestellen Sie weniger, entsteht eine eigene [Bestellung](#bestellungen-ohne-antrag) mit eigener Nummer, etwa `BE-0005`. Sie übernimmt Betreff, Standort, Lieferant, Kostenstelle, Preisbasis, die freigegebenen Einzelpreise und die [Rabatte](#rabatte): den Rabatt jeder Position und einen Rabatt in Prozent auf den Gesamtpreis unverändert, einen Rabatt als Betrag anteilig nach dem, was die Teilbestellung von der Summe der Positionen bestellt. Zusammen ergeben die Anteile den Betrag, auf wenige Cent genau. Den Rabatt auf den Gesamtpreis einer Teilbestellung ändern Sie nicht selbst: Ändern Sie ihre **Anzahl**, rechnet SentryAssets den Anteil beim Speichern neu. Den Lieferanten und das Angebot ändern Sie dort bei Bedarf mit **Bearbeiten**. An ihren Positionen ändern Sie nur die **Anzahl**; Bezeichnung, Art, Einzelpreis und Rabatt der Position bleiben, wie sie freigegeben wurden. Der Toast nach dem Anlegen bietet **Rückgängig**: Die Teilbestellung wird dann storniert und gelöscht.
 
 Die Seite des Antrags zeigt danach die Karte **Bestellungen** mit allen Teilbestellungen und ihrem Status, und unter jeder Position, wie viel bestellt ist, etwa **1 von 4 bestellt**. **Teilbestellung anlegen** in der Karte bestellt einen weiteren Teil; angeboten wird nur, was noch offen ist. Die Teilbestellung nennt unter **Zum Antrag** die Nummer des Antrags mit Link zurück.
 
@@ -195,7 +204,7 @@ Der Status **Freigegeben** hält die Entscheidung der Geschäftsleitung fest. Er
 
 Die Freigabe gilt für den Inhalt, den die Geschäftsleitung gesehen hat.
 
-- **Freigegeben:** Ändern Sie Bezeichnung, Art, Anzahl, Beschreibung, Lieferant, Angebot, Preis oder die Positionen, geht der Antrag zurück auf **Beantragt** und braucht eine neue Freigabe. Die Verknüpfung zum unterschriebenen Exemplar wird dabei gelöst, weil es den alten Stand freigab.
+- **Freigegeben:** Ändern Sie Bezeichnung, Art, Anzahl, Beschreibung, Lieferant, Angebot, Preis, einen Rabatt oder die Positionen, geht der Antrag zurück auf **Beantragt** und braucht eine neue Freigabe. Die Verknüpfung zum unterschriebenen Exemplar wird dabei gelöst, weil es den alten Stand freigab.
 - **Bestellt, Im Inventar aufgenommen, Abgelehnt oder Zurückgezogen:** Inhalt und Preis ändern sich nicht mehr. **Abteilung**, **Standort** und **Antragsteller** können Sie weiter ändern.
 
 Bearbeiten zwei Personen denselben Antrag gleichzeitig, nimmt der Server nur die erste Änderung an; die zweite erhält die Meldung „Der Antrag wurde inzwischen geändert. Bitte laden Sie die Seite neu.“
@@ -405,7 +414,7 @@ Maßgeblich ist der letzte Statuswechsel, nicht die letzte Bearbeitung: Eine Än
 
 Das unterschriebene Exemplar sehen nur Personen, deren Vertraulichkeitsstufe das Dokument erlaubt; andere sehen den Hinweis „Ein Dokument über Ihrer Vertraulichkeitsstufe“. Mit [Rechten je Standort](/pro/standortrechte/) (ab Pro) braucht ein Antrag mit Standort Schreibrecht an diesem Standort, ein Umzug an beiden; eine an Standorte gebundene Person schreibt keinen Antrag ohne Standort.
 
-Im Audit-Log stehen Anlegen, Ändern, Statuswechsel und Löschen mit Nummer, Status und den Namen geänderter Felder, dazu Zahl der Positionen, Gesamtmenge und Gesamtpreis. Freitexte wie Bezeichnung, Beschreibung, Antragsteller, Angebot und Ablehnungsgrund erscheinen dort nur als „geändert“, weil sie Personen nennen können.
+Im Audit-Log stehen Anlegen, Ändern, Statuswechsel und Löschen mit Nummer, Status und den Namen geänderter Felder, dazu Zahl der Positionen, Gesamtmenge und Gesamtpreis der Positionen nach ihren Rabatten; beim Anlegen steht ein Rabatt auf den Gesamtpreis mit seinem Wert dabei. Freitexte wie Bezeichnung, Beschreibung, Antragsteller, Angebot und Ablehnungsgrund erscheinen dort nur als „geändert“, weil sie Personen nennen können.
 
 ## Logo der Organisation für die Druckvorlage
 
@@ -437,6 +446,8 @@ Erlaubt sind **PNG** und **JPEG** mit höchstens **512 KB** und **4096 × 4096 P
 - **„Ein bestellter Antrag lässt sich nicht löschen.“** Ziehen Sie ihn stattdessen zurück oder nehmen Sie die Bestellung zurück. Eine Bestellung stornieren Sie zuerst mit **Bestellung stornieren**; danach lässt sie sich löschen.
 - **„Mehr als offen lässt sich nicht bestellen. Eine andere Bestellung hat die Menge inzwischen übernommen.“** Die **Anzahl** einer Teilbestellung liegt über dem, was der Antrag für diese Position noch offen hat. Tragen Sie höchstens den Wert ein, den das Feld nennt.
 - **„An den Positionen einer Teilbestellung lässt sich nur die Anzahl ändern.“** Bezeichnung, Art und Einzelpreis einer Teilbestellung kommen aus dem freigegebenen Antrag. Brauchen Sie etwas anderes, stornieren Sie die Teilbestellung und erfassen Sie eine eigene Bestellung oder einen neuen Antrag.
+- **„Der Rabatt ist höher als die Summe der Positionen.“** Ein Rabatt als Betrag darf die Summe der Positionen nach ihren Rabatten nicht übersteigen. Senken Sie den Rabatt oder prüfen Sie die Preise.
+- **„Bitte einen Rabatt zwischen 0,01 und 100 % eingeben.“** Ein Rabatt in Prozent hat höchstens zwei Nachkommastellen, etwa `7,5`. Kein Rabatt: Feld leer lassen oder **Kein Rabatt** wählen.
 - **„Verknüpfen geht erst nach der Freigabe.“** Assets und Verbrauchsmaterial lassen sich erst einem freigegebenen Antrag zuordnen.
 - **„Der Bestand reicht dafür nicht mehr: …“** Seit dem Wareneingang wurde von den genannten Artikeln etwas entnommen; die Rücknahme würde mehr ausbuchen, als am Lagerort liegt. Es wurde nichts geändert. Buchen Sie zuerst zurück, was entnommen wurde, siehe [Aufnahme zurücknehmen](#aufnahme-zurücknehmen).
 - **„Aus einer früheren Aufnahme ist noch Verbrauchsmaterial gebucht. …“** Der Wareneingang wurde vor dieser Version zurückgenommen, seine Buchungen stehen noch. Deshalb bucht ein neuer Eingang nichts ein, und Stornieren, Löschen, eine kleinere Menge und eine neue Teilbestellung sind gesperrt. Erfassen Sie den Eingang ohne Haken bei **… einbuchen** und wählen Sie danach **Aufnahme zurücknehmen**; dabei werden die alten Buchungen ausgebucht.
