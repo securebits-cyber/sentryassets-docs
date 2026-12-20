@@ -22,7 +22,7 @@ Unter **Einstellungen › Sicherung** erledigen Sie alles ohne Konsole. Die Seit
 - **Jetzt sichern** legt sofort eine Sicherung an.
 - **Zeitplan:** einmal am Tag zur gewählten Uhrzeit, dazu die Zahl der geplanten Sicherungen, die bleiben (1 bis 90). Ältere geplante entfernt der Dienst nach jeder neuen; Sicherungen von Hand, per Befehl und Sicherheitskopien bleiben, bis Sie sie entfernen. Empfehlung: täglich um 2 Uhr, 14 Sicherungen.
 - **Prüfen** liest eine Datei vollständig und entschlüsselt sie, ohne etwas zu ändern. Nur geprüfte Sicherungen lassen sich wiederherstellen.
-- **Herunterladen** speichert eine Datei auf Ihrem Rechner, etwa für die Ablage außer Haus. Die Seite listet jedes Herunterladen; die Glocke meldet es allen Administratorinnen und Administratoren sieben Tage lang.
+- **Herunterladen** speichert eine Datei auf Ihrem Rechner, etwa für die Ablage außer Haus. Die Seite listet jedes Herunterladen; die Glocke meldet es allen Administratoren sieben Tage lang.
 - **Wiederherstellen** ersetzt alle Daten durch den Stand der Sicherung, siehe unten.
 
 Zeitplan, Herunterladen und Wiederherstellen verlangen eine frische Bestätigung der Anmeldung (TOTP oder erneute Anmeldung beim Identitätsanbieter). Die Arbeit macht der Dienst `backup-runner`, der mit `docker compose up -d` startet; meldet er sich nicht, sagt die Seite das. Die Glocke warnt, wenn keine, eine alte oder eine fehlgeschlagene Sicherung vorliegt; die Meldungen lassen sich unter **Profil** als E-Mail abonnieren (Kategorie „Sicherung der Installation“).
