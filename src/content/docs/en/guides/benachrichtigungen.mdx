@@ -146,7 +146,7 @@ The recipient is always the address of the person's own account.
 - **Local accounts:** the administration enters the address when creating the account under **Settings › Users** as **Email (optional)**, or later with **Change** in the **Email** column, also for its own account (see [Managing users](/en/guides/einrichtung/#managing-users)).
 - **OIDC accounts:** SentryAssets takes the `email` claim at every sign-in, but only if the provider reports the address as confirmed (`email_verified` is `true`). An unconfirmed address is not stored at all; otherwise anyone able to enter someone else's address at the provider would receive that account's notifications. An address over 320 characters is dropped, not shortened.
 
-Without a confirmed address nothing is sent; the profile then says “Your account has no confirmed e-mail address.”
+Without a confirmed address nothing is sent; the profile then names the reason and who resolves it: the administration for local accounts, IT at the identity provider for OIDC accounts. For authentik see [Reporting addresses as confirmed](#authentik-reporting-addresses-as-confirmed).
 
 ### Declaring a provider's addresses confirmed
 
@@ -167,6 +167,35 @@ The switch applies from each person's next sign-in; switched off, the address is
 <Aside type="caution" title="Only for providers with maintained addresses">
 Do not switch the option on if users can enter their own address at the provider. Someone could then enter another person's address and redirect that account's notifications to it.
 </Aside>
+
+### authentik: reporting addresses as confirmed
+
+Since version 2025.10, authentik explicitly reports every address as unconfirmed (`email_verified` is `false`) unless you change this. The switch in SentryAssets does not help then, because it only stands in for a missing claim. If your IT maintains the addresses in authentik and users cannot change them there, change it in authentik:
+
+<Steps>
+
+1. Open **Customization › Property Mappings**, click **New Property Mapping** and choose **Scope Mapping**.
+
+2. Enter a name and set **Scope name** to `email`. Under **Expression**, enter:
+
+   ```python
+   return {
+       "email": request.user.email,
+       "email_verified": True,
+   }
+   ```
+
+3. Open the OAuth2/OIDC provider of SentryAssets and, under **Scopes**, replace the default mapping for `email` with the new one. The two must not be assigned together.
+
+4. Sign out of SentryAssets and in again. The profile now shows your address. For everyone else it arrives with their next sign-in.
+
+</Steps>
+
+<Aside type="caution" title="The mapping confirms every address">
+If users can change their own address in authentik, have authentik verify the addresses by e-mail. The [authentik documentation](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/verify-email-address/) explains how.
+</Aside>
+
+If the address is still missing, check that it is entered for the user in authentik and that **Include claims in id_token** is switched on at the provider.
 
 ## Following the sending
 
@@ -194,6 +223,6 @@ The audit log records saving the settings (without the password, only that it ch
 - **“Sign-in refused”:** check user name and password; some providers require a separate app password.
 - **“For another server, port, user or encryption, enter the password again.”** Enter the password again and save.
 - **“Without a master key no password can be stored.”** Set up the installation's master key, or use a server without sign-in.
-- **“Your account has no confirmed e-mail address.”** For a local account the address is missing. Under OIDC the provider does not report it as confirmed; check the provider's configuration or the switch [Addresses of this provider count as confirmed](#declaring-a-providers-addresses-confirmed). Then sign in once more.
+- **“Your account has no confirmed e-mail address.”** For a local account the address is missing. Under OIDC the provider does not report it as confirmed; check the provider's configuration or the switch [Addresses of this provider count as confirmed](#declaring-a-providers-addresses-confirmed); with authentik, [change the mapping](#authentik-reporting-addresses-as-confirmed). Then sign in once more.
 - **“Too many test mails. Please try again later.”** Wait until the next hour.
 - **No mails arrive although subscribed:** check **Sending switched on**, the failures under **Sending**, and whether the chosen category has open tasks. With **At once**, a mail only comes when something new is added after subscribing.
