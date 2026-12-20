@@ -146,7 +146,7 @@ Empfänger ist immer die Adresse des eigenen Kontos.
 - **Lokale Konten:** Die Administration trägt die Adresse beim Anlegen unter **Einstellungen › Benutzer** als **E-Mail (optional)** ein oder später mit **Ändern** in der Spalte **E-Mail**, auch am eigenen Konto (siehe [Benutzer verwalten](/guides/einrichtung/#benutzer-verwalten)).
 - **OIDC-Konten:** SentryAssets übernimmt den Claim `email` bei jeder Anmeldung, aber nur, wenn der Anbieter die Adresse als bestätigt meldet (`email_verified` ist `true`). Eine unbestätigte Adresse wird gar nicht gespeichert; sonst erhielte, wer beim Anbieter eine fremde Adresse eintragen kann, die Benachrichtigungen dieses Kontos. Eine Adresse über 320 Zeichen wird verworfen, nicht gekürzt.
 
-Ohne bestätigte Adresse wird nichts gesendet; das Profil sagt dann „Ihr Konto hat keine bestätigte E-Mail-Adresse.“
+Ohne bestätigte Adresse wird nichts gesendet; das Profil nennt dann den Grund und wer ihn behebt: bei lokalen Konten die Administration, bei OIDC-Konten die IT beim Identitätsanbieter. Für authentik siehe [Adressen als bestätigt melden](#authentik-adressen-als-bestätigt-melden).
 
 ### Adressen eines Anbieters als bestätigt erklären
 
@@ -167,6 +167,35 @@ Der Schalter gilt ab der nächsten Anmeldung jeder Person; ausgeschaltet wird di
 <Aside type="caution" title="Nur für Anbieter mit gepflegten Adressen">
 Schalten Sie die Option nicht ein, wenn Nutzer beim Anbieter ihre Adresse selbst eintragen können. Dann könnte jemand eine fremde Adresse eintragen und die Benachrichtigungen dieses Kontos dorthin lenken.
 </Aside>
+
+### authentik: Adressen als bestätigt melden
+
+Seit Version 2025.10 meldet authentik jede Adresse ausdrücklich als unbestätigt (`email_verified` ist `false`), sofern Sie das nicht ändern. Der Schalter in SentryAssets hilft dann nicht, denn er ersetzt nur einen fehlenden Claim. Pflegt Ihre IT die Adressen in authentik selbst und können Nutzer sie dort nicht ändern, stellen Sie es in authentik um:
+
+<Steps>
+
+1. Öffnen Sie **Customization › Property Mappings**, klicken Sie auf **New Property Mapping** und wählen Sie **Scope Mapping**.
+
+2. Vergeben Sie einen Namen und setzen Sie **Scope name** auf `email`. Tragen Sie unter **Expression** ein:
+
+   ```python
+   return {
+       "email": request.user.email,
+       "email_verified": True,
+   }
+   ```
+
+3. Öffnen Sie den OAuth2/OIDC-Provider von SentryAssets und ersetzen Sie unter **Scopes** das Standard-Mapping für `email` durch das neue. Beide zusammen dürfen nicht zugewiesen sein.
+
+4. Melden Sie sich in SentryAssets ab und neu an. Das Profil zeigt jetzt Ihre Adresse. Bei allen anderen Personen kommt sie mit deren nächster Anmeldung.
+
+</Steps>
+
+<Aside type="caution" title="Das Mapping bestätigt alle Adressen">
+Können Nutzer ihre Adresse in authentik selbst ändern, lassen Sie authentik die Adressen per E-Mail prüfen. Die Anleitung steht in der [Dokumentation von authentik](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/verify-email-address/) (englisch).
+</Aside>
+
+Fehlt die Adresse weiterhin, prüfen Sie, ob sie beim Benutzer in authentik eingetragen ist und ob am Provider **Include claims in id_token** eingeschaltet ist.
 
 ## Versand verfolgen
 
@@ -194,6 +223,6 @@ Das Audit-Log hält Speichern der Einstellungen (ohne Passwort, nur dass es sich
 - **„Anmeldung abgelehnt“:** Prüfen Sie Benutzername und Passwort; manche Anbieter verlangen ein eigenes App-Passwort.
 - **„Für einen anderen Server, Port, Benutzer oder eine andere Verschlüsselung geben Sie das Passwort erneut ein.“** Tragen Sie das Passwort erneut ein und speichern Sie.
 - **„Ohne Hauptschlüssel kann kein Passwort gespeichert werden.“** Richten Sie den Hauptschlüssel der Installation ein oder nutzen Sie einen Server ohne Anmeldung.
-- **„Ihr Konto hat keine bestätigte E-Mail-Adresse.“** Bei einem lokalen Konto fehlt die Adresse. Bei OIDC meldet der Anbieter sie nicht als bestätigt; prüfen Sie die Konfiguration beim Anbieter oder den Schalter [Adressen dieses Anbieters gelten als bestätigt](#adressen-eines-anbieters-als-bestätigt-erklären). Danach einmal neu anmelden.
+- **„Ihr Konto hat keine bestätigte E-Mail-Adresse.“** Bei einem lokalen Konto fehlt die Adresse. Bei OIDC meldet der Anbieter sie nicht als bestätigt; prüfen Sie die Konfiguration beim Anbieter oder den Schalter [Adressen dieses Anbieters gelten als bestätigt](#adressen-eines-anbieters-als-bestätigt-erklären); bei authentik [ändern Sie das Mapping](#authentik-adressen-als-bestätigt-melden). Danach einmal neu anmelden.
 - **„Zu viele Testmails. Bitte versuchen Sie es später erneut.“** Warten Sie bis zur nächsten Stunde.
 - **Es kommen keine Mails, obwohl abonniert:** Prüfen Sie **Versand eingeschaltet**, die Fehler unter **Versand** und ob es zur gewählten Kategorie offene Aufgaben gibt. Bei **Sofort** kommt erst eine Mail, wenn nach dem Abonnieren etwas Neues dazukommt.
