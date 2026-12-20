@@ -37,10 +37,10 @@ SentryAssets liest das Active Directory nur, per LDAPS mit einem gewöhnlichen D
 
 4. **Firewall öffnen:** vom SentryAssets-Server zum Domänencontroller TCP 636 (bzw. 3269). Eingehend auf dem SentryAssets-Server ist nichts nötig.
 
-5. **Nur für Personen (Pro):** die **Gruppen** festlegen, deren Mitglieder gelesen werden, etwa eine Gruppe „Mitarbeitende“. Ihren Distinguished Name zeigt **Active Directory-Benutzer und -Computer** mit **Ansicht › Erweiterte Features** im Reiter **Attribut-Editor** unter `distinguishedName`, oder:
+5. **Nur für Personen (Pro):** die **Gruppen** festlegen, deren Mitglieder gelesen werden, etwa eine Gruppe „Mitarbeiter“. Ihren Distinguished Name zeigt **Active Directory-Benutzer und -Computer** mit **Ansicht › Erweiterte Features** im Reiter **Attribut-Editor** unter `distinguishedName`, oder:
 
    ```powershell
-   Get-ADGroup Mitarbeitende | Select-Object DistinguishedName
+   Get-ADGroup Mitarbeiter | Select-Object DistinguishedName
    ```
 
 </Steps>

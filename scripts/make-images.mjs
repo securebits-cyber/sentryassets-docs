@@ -30,7 +30,7 @@ function card({ title, line }) {
 	<rect width="1200" height="630" fill="url(#glow)"/>
 	<!-- librsvg starts each tspan anew without the tracking; dx closes the gaps. -->
 	<text x="96" y="300" font-family="Roboto" font-weight="700" font-size="112" fill="${TEXT}"><tspan letter-spacing="-4.5" fill="${BRAND}">sentry</tspan><tspan dx="-8" letter-spacing="-4.5">assets</tspan><tspan dx="-11" fill="${BRAND}">.</tspan></text>
-	<text x="100" y="352" font-family="Roboto Mono" font-size="22" letter-spacing="7" fill="${MUTED}">ASSET MANAGEMENT</text>
+	<text x="100" y="352" font-family="Roboto Mono" font-size="22" letter-spacing="7" fill="${MUTED}">ASSET &amp; ISMS MANAGEMENT</text>
 	<text x="96" y="460" font-family="Roboto" font-weight="700" font-size="52" letter-spacing="-1" fill="${TEXT}">${title}</text>
 	<text x="96" y="512" font-family="Roboto" font-size="30" fill="${MUTED}">${line}</text>
 	<text x="96" y="580" font-family="Roboto Mono" font-size="24" fill="${BRAND}">docs.sentry-assets.de</text>

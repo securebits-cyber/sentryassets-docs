@@ -1,5 +1,5 @@
 ---
-// Wordmark "sentryassets." with the line ASSET MANAGEMENT below (design system of the
+// Wordmark "sentryassets." with the line ASSET & ISMS MANAGEMENT below (design system of the
 // app): Roboto Bold, tracking -0.04em, "sentry" and the dot in signal blue, "assets" in
 // the text colour, the line below in Roboto Mono.
 //
@@ -15,7 +15,7 @@ const href = locale ? `/${locale}/` : '/';
 		><span class="sa-brand">sentry</span>assets<span class="sa-brand" aria-hidden="true">.</span
 		></span
 	>
-	<span class="sa-tagline" aria-hidden="true">Asset Management</span>
+	<span class="sa-tagline" aria-hidden="true">Asset &amp; ISMS Management</span>
 </a>
 
 <style>
@@ -37,16 +37,12 @@ const href = locale ? `/${locale}/` : '/';
 		color: var(--sa-brand);
 	}
 	.sa-tagline {
-		align-self: flex-end;
 		font-family: var(--sl-font-mono);
 		font-size: 8px;
-		letter-spacing: 0.32em;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--sl-color-gray-3);
 		margin-top: 0.3em;
-		/* The tracking adds space on the right; without this the line would stand too far
-		   to the left under the wordmark. */
-		margin-right: -0.32em;
 		white-space: nowrap;
 	}
 	@media (max-width: 50rem) {
