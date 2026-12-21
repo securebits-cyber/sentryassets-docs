@@ -1,0 +1,97 @@
+---
+title: Externe Quellen
+description: Mit Pro liefert ein Skript in Ihrem Netz Abschnitte der IT-Dokumentation aus beliebigen Systemen, etwa Firewall oder VPN, mit einem Token, das nur diesen einen Abschnitt ersetzt.
+head:
+  - tag: title
+    content: 'Externe Quellen: Dokumentation aus eigenen Skripten | SentryAssets Docs'
+sidebar:
+  label: Externe Quellen
+  order: 8
+---
+
+import { Aside, Badge, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition.
+
+Regeln einer Firewall, Zugriffsrechte eines VPN oder die Konfiguration eines Switches stehen in Systemen, die SentryAssets nicht abfragt. Mit einer **externen Quelle** hält ein Skript in Ihrem Netz solche Teile der Dokumentation aktuell: Es liest das System aus und liefert das Ergebnis als Markdown an genau einen Abschnitt einer Seite. Welches System das ist, spielt keine Rolle. Die Zugangsdaten dafür bleiben bei Ihrem Skript; SentryAssets speichert sie nicht.
+
+## Quelle einrichten
+
+<Steps>
+
+1. Öffnen Sie **IT-Dokumentation › Externe Quellen** und bestätigen Sie dort Ihre Anmeldung. Von einer Seite aus führt die Karte **Externe Quellen** mit **Quelle einrichten** an dieselbe Stelle, die Seite ist dann schon gewählt.
+
+2. Wählen Sie **Quelle einrichten**, die Seite, einen Namen und den Abstand, in dem Sie Lieferungen erwarten. Das Token gilt höchstens 365 Tage.
+
+3. Kopieren Sie das **Token**. Es wird nicht noch einmal angezeigt. Speichern Sie es als `token.txt` neben Ihrem Skript, lesbar nur für das Konto, unter dem das Skript läuft.
+
+4. Lassen Sie Ihr Skript das Ergebnis als `dokumentation.md` schreiben und danach den Aufruf zum Liefern ausführen. Die Oberfläche zeigt ihn mit der Adresse Ihrer Installation, fertig zum Kopieren.
+
+</Steps>
+
+<Tabs>
+<TabItem label="Linux">
+
+```bash
+printf 'header = "Authorization: Bearer %s"' "$(cat token.txt)" |
+  curl --config - --fail --silent --show-error --request PUT \
+    --header 'Content-Type: text/markdown' \
+    --data-binary @dokumentation.md 'https://assets.example.test/api/v1/enterprise/doc-source-content'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+$token = (Get-Content -Raw token.txt).Trim()
+Invoke-RestMethod -Method Put -Uri 'https://assets.example.test/api/v1/enterprise/doc-source-content' `
+  -Headers @{ Authorization = "Bearer $token" } `
+  -ContentType 'text/markdown' -InFile dokumentation.md
+```
+
+</TabItem>
+</Tabs>
+
+Das Token kommt aus der Datei und steht nicht im Aufruf: Argumente eines Programms können andere Benutzer des Rechners in der Prozessliste lesen. Starten Sie das Skript mit dem Zeitplan Ihres Systems, unter Linux etwa mit cron oder einem systemd-Timer, unter Windows mit der Aufgabenplanung.
+
+## Was auf der Seite geschieht
+
+Der Abschnitt kommt an das Ende der Seite und steht zwischen zwei Zitatzeilen. Die erste nennt die Quelle und den Tag der letzten Änderung; beide tragen ein Kennzeichen, an dem SentryAssets den Abschnitt wiedererkennt. Sie dürfen ihn samt beiden Zeilen im Editor verschieben. Was Sie davor und danach schreiben, bleibt unberührt.
+
+Eine neue Fassung der Seite entsteht nur, wenn sich der gelieferte Inhalt geändert hat. Unter **Versionen** sehen Sie so, wann sich etwa eine Firewall-Regel geändert hat.
+
+<Aside type="caution">
+Änderungen innerhalb des gelieferten Abschnitts gehen mit der nächsten geänderten Lieferung verloren. Schreiben Sie eigene Anmerkungen daneben.
+</Aside>
+
+## Was geliefert werden darf
+
+- Markdown in UTF-8, höchstens 256 KiB, ohne HTML
+- nicht leer: Ein gescheitertes Skript leert die Dokumentation nicht
+- kein Codeblock, der offen bleibt
+- höchstens 30 Lieferungen je Token und Stunde
+
+| Antwort | Bedeutung |
+|---|---|
+| `200` | Angenommen; `changed` sagt, ob eine neue Fassung entstand |
+| `401` | Token unbekannt, erneuert, abgelaufen oder keine Lizenz |
+| `409` | Der Abschnitt fehlt auf der Seite, niemand ist mehr da, in dessen Namen gespeichert werden kann, oder die Seite wird gerade bearbeitet |
+| `413` | Inhalt oder Seite zu groß |
+| `415`, `422` | Inhalt nicht verwendbar |
+| `429` | Zu viele Anfragen; `Retry-After` nennt die Wartezeit |
+
+## Im Blick behalten
+
+Die Liste **Externe Quellen** zeigt je Quelle den Stand, die letzte Lieferung und das Ende des Tokens. Bei einer abgelehnten Lieferung steht der Grund dabei. Unter **Aufgaben** erscheint ein Eintrag, wenn eine erwartete Lieferung ausbleibt oder abgelehnt wurde oder ein Token in den nächsten 14 Tagen abläuft.
+
+**Token erneuern** beendet das alte Token sofort und zeigt ein neues. Es hilft auch, wenn die Quelle aus einem anderen Grund steht: Fehlt der Abschnitt auf der Seite, wird er wieder eingefügt, und gespeichert wird ab dann in Ihrem Namen.
+
+**Löschen** beendet das Token und nimmt den Abschnitt aus der Seite. Frühere Fassungen bleiben erhalten.
+
+## Rechte und Sicherheit
+
+- Einrichten dürfen **Administrator** und **Informationssicherheit**; die Administration kann das Recht [anders vergeben](/pro/rollen-anpassen/). Wer eine Quelle einrichtet, muss die Seite bearbeiten dürfen.
+- Gespeichert wird im Namen der Person, die die Quelle eingerichtet oder ihr Token zuletzt erneuert hat, mit deren Rechten von diesem Tag. Verliert sie ihren Zugang oder das Recht, wird nichts mehr angenommen, bis jemand das Token erneuert.
+- Das Token ersetzt nur diesen einen Abschnitt. Es liest nichts, auch nicht die Seite selbst.
+- Wer die Seite lesen darf, liest auch den Abschnitt. Wählen Sie die Vertraulichkeit der Seite passend zu ihrem Inhalt.
+- Höchstens fünf Quellen je Seite und 100 insgesamt. Im Übungsmandanten gibt es keine externen Quellen.

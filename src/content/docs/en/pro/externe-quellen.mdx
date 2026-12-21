@@ -1,0 +1,97 @@
+---
+title: External sources
+description: With Pro, a script in your network delivers sections of the IT documentation from any system, such as a firewall or VPN, with a token that replaces only this one section.
+head:
+  - tag: title
+    content: 'External sources: documentation from your own scripts | SentryAssets Docs'
+sidebar:
+  label: External sources
+  order: 8
+---
+
+import { Aside, Badge, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> This feature is part of the Pro edition and above. The [IT documentation](/en/guides/it-dokumentation/) itself is part of every edition.
+
+Rules of a firewall, access rights of a VPN or the configuration of a switch are kept in systems SentryAssets does not query. With an **external source**, a script in your network keeps such parts of the documentation current: it reads the system and delivers the result as Markdown to exactly one section of one page. Which system that is makes no difference. The credentials for it stay with your script; SentryAssets does not store them.
+
+## Set up a source
+
+<Steps>
+
+1. Open **IT documentation › External sources** and confirm your sign-in there. From a page, the card **External sources** leads to the same place with **Set up source**, with the page chosen already.
+
+2. Choose **Set up source**, the page, a name and how often you expect a delivery. The token is valid for 365 days at most.
+
+3. Copy the **token**. It is not shown again. Save it as `token.txt` next to your script, readable only by the account the script runs under.
+
+4. Have your script write the result to `dokumentation.md` and then run the call that delivers it. The interface shows it with the address of your installation, ready to copy.
+
+</Steps>
+
+<Tabs>
+<TabItem label="Linux">
+
+```bash
+printf 'header = "Authorization: Bearer %s"' "$(cat token.txt)" |
+  curl --config - --fail --silent --show-error --request PUT \
+    --header 'Content-Type: text/markdown' \
+    --data-binary @dokumentation.md 'https://assets.example.test/api/v1/enterprise/doc-source-content'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+$token = (Get-Content -Raw token.txt).Trim()
+Invoke-RestMethod -Method Put -Uri 'https://assets.example.test/api/v1/enterprise/doc-source-content' `
+  -Headers @{ Authorization = "Bearer $token" } `
+  -ContentType 'text/markdown' -InFile dokumentation.md
+```
+
+</TabItem>
+</Tabs>
+
+The token comes from the file and is not part of the call: other users of the machine can read the arguments of a program in the process list. Start the script with the scheduler of your system, on Linux for example with cron or a systemd timer, on Windows with the Task Scheduler.
+
+## What happens on the page
+
+The section goes to the end of the page and stands between two quoted lines. The first names the source and the day of the last change; both carry a mark by which SentryAssets recognises the section. You may move it in the editor together with both lines. What you write before and after it stays as it is.
+
+The page gets a new version only when the delivered content has changed. Under **Versions** you therefore see when, for example, a firewall rule changed.
+
+<Aside type="caution">
+Changes inside the delivered section are lost with the next delivery that differs. Write your own notes beside it.
+</Aside>
+
+## What may be delivered
+
+- Markdown in UTF-8, 256 KiB at most, without HTML
+- not empty: a script that failed does not empty the documentation
+- no code block left open
+- 30 deliveries per token and hour at most
+
+| Answer | Meaning |
+|---|---|
+| `200` | Taken; `changed` says whether a new version was written |
+| `401` | Token unknown, renewed, expired or no licence |
+| `409` | The section is missing from the page, there is nobody left to save it in the name of, or the page is being edited |
+| `413` | Content or page too large |
+| `415`, `422` | Content not usable |
+| `429` | Too many requests; `Retry-After` names the time to wait |
+
+## Keep an eye on it
+
+The list **External sources** shows the state, the last delivery and the end of the token for each source. For a refused delivery it says why. Under **Tasks** an entry appears when an expected delivery is missing or was refused, or when a token expires within the next 14 days.
+
+**Renew token** ends the old token at once and shows a new one. It also helps when the source stopped for another reason: if the section is missing from the page it is put back, and from then on it is saved in your name.
+
+**Delete** ends the token and takes the section out of the page. Earlier versions are kept.
+
+## Permissions and security
+
+- **Administrator** and **Information security** may set sources up; the administration can [assign the permission differently](/en/pro/rollen-anpassen/). Whoever sets up a source has to be allowed to edit the page.
+- It is saved in the name of the person who set the source up or last renewed its token, with their permissions of that day. If they lose their access or the permission, nothing is taken any more until someone renews the token.
+- The token replaces only this one section. It reads nothing, not even the page itself.
+- Whoever may read the page also reads the section. Choose the confidentiality of the page to match its content.
+- Five sources per page and 100 in total at most. There are no external sources in the practice tenant.

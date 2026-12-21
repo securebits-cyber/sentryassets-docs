@@ -19,6 +19,7 @@ Die Weboberfläche nutzt eine REST-API unter `https://<SA_UI_HOST>/api/v1/…`. 
 |---|---|---|
 | Status-Token | Zustände aus einem vorhandenen Monitoring melden | nur `POST /api/v1/status-reports`; kein Lesen, kein Ändern |
 | SCIM-Token ([Pro](/pro/scim/)) | Benutzer und Gruppen aus dem Identity Provider übertragen | Zugänge beenden und Rollen senken, nie gewähren |
+| Quellen-Token ([Pro](/pro/externe-quellen/)) | einen Abschnitt der IT-Dokumentation liefern | nur `PUT /api/v1/enterprise/doc-source-content`; ersetzt genau einen Abschnitt, kein Lesen |
 
 Alle Tokens haben 256 Bit, werden nur einmal angezeigt, nur als Hash gespeichert, laufen nach höchstens einem Jahr ab, sind widerrufbar und haben eigene Rate-Limits.
 
