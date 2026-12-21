@@ -68,8 +68,9 @@ Changes inside the delivered section are lost with the next delivery that differ
 
 - Markdown in UTF-8, 256 KiB at most, without HTML
 - not empty: a script that failed does not empty the documentation
-- no code block left open
-- 30 deliveries per token and hour at most
+- code blocks start and end at the beginning of a line, not indented in a list, and none is left open
+- 5 images and 30 references to objects at most
+- 30 deliveries per token and hour and 48 per day at most
 
 | Answer | Meaning |
 |---|---|
@@ -82,7 +83,7 @@ Changes inside the delivered section are lost with the next delivery that differ
 
 ## Keep an eye on it
 
-The list **External sources** shows the state, the last delivery and the end of the token for each source. For a refused delivery it says why. Under **Tasks** an entry appears when an expected delivery is missing or was refused, or when a token expires within the next 14 days.
+The list **External sources** shows the state, the last delivery, the end of the token and the person it is saved for, for each source. For a refused delivery it says why. Under **Tasks** an entry appears when an expected delivery is missing or was refused, or when a token expires within the next 14 days.
 
 **Renew token** ends the old token at once and shows a new one. It also helps when the source stopped for another reason: if the section is missing from the page it is put back, and from then on it is saved in your name.
 
@@ -93,5 +94,7 @@ The list **External sources** shows the state, the last delivery and the end of 
 - **Administrator** and **Information security** may set sources up; the administration can [assign the permission differently](/en/pro/rollen-anpassen/). Whoever sets up a source has to be allowed to edit the page.
 - It is saved in the name of the person who set the source up or last renewed its token, with their permissions of that day. If they lose their access or the permission, nothing is taken any more until someone renews the token.
 - The token replaces only this one section. It reads nothing, not even the page itself.
+- Whoever renames a source has to be allowed to edit the page too: the name stands above the section.
+- If the page is evidence for a requirement, a changed delivery counts like any new version: an approval of the implementation has to be given again, by someone other than the person the source saves for.
 - Whoever may read the page also reads the section. Choose the confidentiality of the page to match its content.
 - Five sources per page and 100 in total at most. There are no external sources in the practice tenant.

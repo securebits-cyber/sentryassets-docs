@@ -68,8 +68,9 @@ Eine neue Fassung der Seite entsteht nur, wenn sich der gelieferte Inhalt geänd
 
 - Markdown in UTF-8, höchstens 256 KiB, ohne HTML
 - nicht leer: Ein gescheitertes Skript leert die Dokumentation nicht
-- kein Codeblock, der offen bleibt
-- höchstens 30 Lieferungen je Token und Stunde
+- Codeblöcke beginnen und enden am Zeilenanfang, nicht eingerückt in einer Liste, und keiner bleibt offen
+- höchstens 5 Bilder und 30 Verweise auf Objekte
+- höchstens 30 Lieferungen je Token und Stunde und 48 je Tag
 
 | Antwort | Bedeutung |
 |---|---|
@@ -82,7 +83,7 @@ Eine neue Fassung der Seite entsteht nur, wenn sich der gelieferte Inhalt geänd
 
 ## Im Blick behalten
 
-Die Liste **Externe Quellen** zeigt je Quelle den Stand, die letzte Lieferung und das Ende des Tokens. Bei einer abgelehnten Lieferung steht der Grund dabei. Unter **Aufgaben** erscheint ein Eintrag, wenn eine erwartete Lieferung ausbleibt oder abgelehnt wurde oder ein Token in den nächsten 14 Tagen abläuft.
+Die Liste **Externe Quellen** zeigt je Quelle den Stand, die letzte Lieferung, das Ende des Tokens und die Person, in deren Namen gespeichert wird. Bei einer abgelehnten Lieferung steht der Grund dabei. Unter **Aufgaben** erscheint ein Eintrag, wenn eine erwartete Lieferung ausbleibt oder abgelehnt wurde oder ein Token in den nächsten 14 Tagen abläuft.
 
 **Token erneuern** beendet das alte Token sofort und zeigt ein neues. Es hilft auch, wenn die Quelle aus einem anderen Grund steht: Fehlt der Abschnitt auf der Seite, wird er wieder eingefügt, und gespeichert wird ab dann in Ihrem Namen.
 
@@ -93,5 +94,7 @@ Die Liste **Externe Quellen** zeigt je Quelle den Stand, die letzte Lieferung un
 - Einrichten dürfen **Administrator** und **Informationssicherheit**; die Administration kann das Recht [anders vergeben](/pro/rollen-anpassen/). Wer eine Quelle einrichtet, muss die Seite bearbeiten dürfen.
 - Gespeichert wird im Namen der Person, die die Quelle eingerichtet oder ihr Token zuletzt erneuert hat, mit deren Rechten von diesem Tag. Verliert sie ihren Zugang oder das Recht, wird nichts mehr angenommen, bis jemand das Token erneuert.
 - Das Token ersetzt nur diesen einen Abschnitt. Es liest nichts, auch nicht die Seite selbst.
+- Wer eine Quelle umbenennt, muss die Seite ebenfalls bearbeiten dürfen: Der Name steht über dem Abschnitt.
+- Ist die Seite Nachweis einer Anforderung, zählt eine geänderte Lieferung wie jede neue Fassung: Eine Freigabe der Umsetzung muss danach neu erteilt werden, von einer anderen Person als der, in deren Namen die Quelle speichert.
 - Wer die Seite lesen darf, liest auch den Abschnitt. Wählen Sie die Vertraulichkeit der Seite passend zu ihrem Inhalt.
 - Höchstens fünf Quellen je Seite und 100 insgesamt. Im Übungsmandanten gibt es keine externen Quellen.
