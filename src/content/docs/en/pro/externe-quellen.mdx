@@ -13,15 +13,15 @@ import { Aside, Badge, Steps, Tabs, TabItem } from '@astrojs/starlight/component
 
 <Badge text="Pro" variant="note" /> This feature is part of the Pro edition and above. The [IT documentation](/en/guides/it-dokumentation/) itself is part of every edition.
 
-Rules of a firewall, access rights of a VPN or the configuration of a switch are kept in systems SentryAssets does not query. With an **external source**, a script in your network keeps such parts of the documentation current: it reads the system and delivers the result as Markdown to exactly one section of one page. Which system that is makes no difference. The credentials for it stay with your script; SentryAssets does not store them.
+Rules of a firewall, access rights of a VPN or the configuration of a switch are kept in other systems. NetBird and Authentik [are read by SentryAssets itself](/en/pro/dienste-anbinden/); this way is for all the others. With an **external source**, a script in your network keeps such parts of the documentation current: it reads the system and delivers the result as Markdown to exactly one section of one page. Which system that is makes no difference. The credentials for it stay with your script; SentryAssets does not store them.
 
 ## Set up a source
 
 <Steps>
 
-1. Open **Settings › External sources** and confirm your sign-in there. From a page, the card **External sources** leads to the same place with **Set up source**, with the page chosen already.
+1. Open **Settings › External sources** and confirm your sign-in there. From a page, the card **External sources** leads to the same place with **Set up script**, with the page chosen already.
 
-2. Choose **Set up source**, the page, a name and how often you expect a delivery. The token is valid for 365 days at most.
+2. Choose **Set up script**, the page, a name and how often you expect a delivery. The token is valid for 365 days at most.
 
 3. Copy the **token**. It is not shown again. First create a folder for the script that only administrators and the account the script runs under may read ([this is how](#create-and-protect-the-folder)). Only then save the token there as `token.txt`.
 
@@ -85,6 +85,10 @@ Changes inside the delivered section are lost with the next delivery that differ
 | `429` | Too many requests; `Retry-After` names the time to wait |
 
 ## Example: access and networks from NetBird
+
+<Aside type="tip">
+Without a script it works with [Connect services](/en/pro/dienste-anbinden/#netbird). The script remains the way if the access token is not to be stored in SentryAssets.
+</Aside>
 
 This example documents once a week who reaches what in a VPN with [NetBird](https://netbird.io). SentryAssets does not depend on NetBird; for another system you replace only the first script ([firewall example](#example-rules-of-a-linux-firewall)).
 

@@ -13,15 +13,15 @@ import { Aside, Badge, Steps, Tabs, TabItem } from '@astrojs/starlight/component
 
 <Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition.
 
-Regeln einer Firewall, Zugriffsrechte eines VPN oder die Konfiguration eines Switches stehen in Systemen, die SentryAssets nicht abfragt. Mit einer **externen Quelle** hält ein Skript in Ihrem Netz solche Teile der Dokumentation aktuell: Es liest das System aus und liefert das Ergebnis als Markdown an genau einen Abschnitt einer Seite. Welches System das ist, spielt keine Rolle. Die Zugangsdaten dafür bleiben bei Ihrem Skript; SentryAssets speichert sie nicht.
+Regeln einer Firewall, Zugriffsrechte eines VPN oder die Konfiguration eines Switches stehen in anderen Systemen. NetBird und Authentik [liest SentryAssets selbst](/pro/dienste-anbinden/); für alle übrigen gibt es diesen Weg. Mit einer **externen Quelle** hält ein Skript in Ihrem Netz solche Teile der Dokumentation aktuell: Es liest das System aus und liefert das Ergebnis als Markdown an genau einen Abschnitt einer Seite. Welches System das ist, spielt keine Rolle. Die Zugangsdaten dafür bleiben bei Ihrem Skript; SentryAssets speichert sie nicht.
 
 ## Quelle einrichten
 
 <Steps>
 
-1. Öffnen Sie **Einstellungen › Externe Quellen** und bestätigen Sie dort Ihre Anmeldung. Von einer Seite aus führt die Karte **Externe Quellen** mit **Quelle einrichten** an dieselbe Stelle, die Seite ist dann schon gewählt.
+1. Öffnen Sie **Einstellungen › Externe Quellen** und bestätigen Sie dort Ihre Anmeldung. Von einer Seite aus führt die Karte **Externe Quellen** mit **Skript einrichten** an dieselbe Stelle, die Seite ist dann schon gewählt.
 
-2. Wählen Sie **Quelle einrichten**, die Seite, einen Namen und den Abstand, in dem Sie Lieferungen erwarten. Das Token gilt höchstens 365 Tage.
+2. Wählen Sie **Skript einrichten**, die Seite, einen Namen und den Abstand, in dem Sie Lieferungen erwarten. Das Token gilt höchstens 365 Tage.
 
 3. Kopieren Sie das **Token**. Es wird nicht noch einmal angezeigt. Legen Sie zuerst einen Ordner für das Skript an, den nur Administratoren und das Konto lesen dürfen, unter dem das Skript läuft ([so geht es](#ordner-anlegen-und-schützen)). Speichern Sie das Token erst danach dort als `token.txt`.
 
@@ -85,6 +85,10 @@ Eine neue Fassung der Seite entsteht nur, wenn sich der gelieferte Inhalt geänd
 | `429` | Zu viele Anfragen; `Retry-After` nennt die Wartezeit |
 
 ## Beispiel: Zugriffe und Netze aus NetBird
+
+<Aside type="tip">
+Ohne Skript geht es mit [Dienste anbinden](/pro/dienste-anbinden/#netbird). Das Skript bleibt der Weg, wenn das Zugriffstoken nicht in SentryAssets liegen soll.
+</Aside>
 
 Dieses Beispiel dokumentiert einmal in der Woche, wer in einem VPN mit [NetBird](https://netbird.io) was erreicht. SentryAssets setzt NetBird nicht voraus; für ein anderes System tauschen Sie nur das erste Skript aus ([Beispiel Firewall](#beispiel-regeln-einer-linux-firewall)).
 

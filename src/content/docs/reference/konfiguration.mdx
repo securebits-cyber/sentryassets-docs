@@ -56,6 +56,7 @@ Verbindungen, die SentryAssets nach außen aufbaut, gehen nur in Netze, die Sie 
 | `SA_HYPERVISOR_ALLOWED_NETWORKS` | private Netze | Proxmox VE und vCenter (Pro) |
 | `SA_SIEM_ALLOWED_NETWORKS` | private Netze | SIEM-Ziele (Pro) |
 | `SA_TICKET_ALLOWED_NETWORKS` | private Netze | Ticketsysteme (Pro) |
+| `SA_DOC_SERVICE_ALLOWED_NETWORKS` | private Netze und `public` | [angebundene Dienste](/pro/dienste-anbinden/) der IT-Dokumentation (Pro) |
 | `SA_EGRESS_DENIED_EXTRA` | leer | weitere gesperrte Adressen, etwa die LAN- und öffentliche Adresse des Hosts und `172.17.0.1/32` für `docker0` |
 
 Private Netze sind `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10` und `fc00::/7`. Ein Ziel im eigenen Netz geben Sie möglichst als einzelne Adresse frei, etwa `public,192.168.10.5/32`.
