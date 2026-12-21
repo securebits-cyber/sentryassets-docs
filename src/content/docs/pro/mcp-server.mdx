@@ -1,0 +1,110 @@
+---
+title: MCP-Server für KI-Programme
+description: Mit Pro verbinden Sie ein KI-Programm mit SentryAssets, nur lesend oder lesend und schreibend. Geschriebenes ist immer ein Vorschlag, den ein Mensch freigibt.
+head:
+  - tag: title
+    content: 'MCP-Server: KI-Programme sicher verbinden | SentryAssets Docs'
+sidebar:
+  label: MCP-Server
+  order: 9
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro.
+
+Das **Model Context Protocol** (MCP) ist ein offenes Protokoll, über das ein KI-Programm auf Ihrem Rechner andere Anwendungen nutzt. Der MCP-Server von SentryAssets lässt es Assets und Dokumentation nachschlagen und, wenn Sie das erlauben, Texte für die [IT-Dokumentation](/guides/it-dokumentation/) vorschlagen.
+
+<Aside type="caution">
+Was das KI-Programm liest, geht an dessen Anbieter. Verbinden Sie nur ein Programm, das Ihre Organisation dafür zugelassen hat, und klären Sie die Übermittlung personenbezogener Angaben mit dem Datenschutz.
+</Aside>
+
+## Einschalten
+
+Der MCP-Server ist anfangs ausgeschaltet. Die Administration schaltet ihn unter **Einstellungen › MCP-Server** ein, nachdem sie ihre Anmeldung bestätigt hat:
+
+| Schalter | Wirkung |
+|---|---|
+| MCP-Server einschalten | Berechtigte Personen können Verbindungen einrichten und nutzen. |
+| Schreiben erlauben, mit Freigabe | Verbindungen mit „Lesen und schreiben“ dürfen Texte vorschlagen. Ohne diesen Schalter lesen alle nur. |
+| Personenbezogene Angaben übermitteln | Das Programm erfährt etwa, wem ein Gerät zugewiesen ist, Telefonnummern oder IMEI, soweit die Person das selbst sieht. Namen in den Texten der Dokumentation gehen auch ohne diesen Schalter hinaus. |
+
+Ausschalten geht jederzeit und wirkt sofort auf alle Verbindungen.
+
+## Verbindung einrichten
+
+Eine Verbindung einrichten dürfen Administration, ISB und Bearbeiter; das lässt sich [je Rolle anpassen](/pro/rollen-anpassen/).
+
+<Steps>
+
+1. Öffnen Sie **Einstellungen › MCP-Server**, bestätigen Sie Ihre Anmeldung und wählen Sie **Verbindung einrichten**.
+
+2. Geben Sie der Verbindung einen Namen und wählen Sie den Zugriff: **Nur lesen** oder **Lesen und schreiben (mit Freigabe)**.
+
+3. Wählen Sie, bis zu welcher Vertraulichkeit das Programm Dokumente lesen darf. Höher eingestufte sieht es nicht, auch nicht ihren Titel.
+
+4. Kopieren Sie **Adresse** und **Token** in das KI-Programm. Das Token wird nicht noch einmal angezeigt. Manche Programme fragen nach einer Kopfzeile oder lesen eine Konfigurationsdatei; für beides zeigt SentryAssets den fertigen Eintrag.
+
+</Steps>
+
+Jede Person hat höchstens zehn Verbindungen. Ein Token gilt höchstens 365 Tage, ohne andere Angabe 90. Es endet früher, wenn das Konto gesperrt wird oder sich Passwort oder zweiter Faktor ändern, und es ruht, solange sich die Person länger als 30 Tage nicht an SentryAssets angemeldet hat.
+
+## Installation nur im Firmennetz
+
+Manche KI-Programme verbinden sich über die Rechner ihres Anbieters. Eine Installation, die nur im Firmennetz erreichbar ist, finden sie so nicht. Dafür gibt es eine Erweiterung im Format **MCPB**, die auf Ihrem Rechner läuft und die Nachrichten von dort weitergibt:
+
+<Steps>
+
+1. Laden Sie sie unter **Einstellungen › MCP-Server** mit **Erweiterung herunterladen**.
+
+2. Installieren Sie die Datei `sentryassets.mcpb` im KI-Programm, sofern es dieses Format unterstützt.
+
+3. Tragen Sie das **Token** ein. Die Adresse ist schon eingetragen. Kennt Ihr Rechner die Zertifizierungsstelle Ihrer Installation nicht, wählen Sie zusätzlich deren PEM-Datei.
+
+</Steps>
+
+Die Erweiterung verbindet sich nur mit Ihrer Installation, nur über TLS 1.3 und nur mit gültigem Zertifikat. Einen Proxy nutzt sie nicht: Der Rechner muss SentryAssets direkt erreichen.
+
+## Was das Programm kann
+
+| Zugriff | Das Programm kann |
+|---|---|
+| Nur lesen | Assets suchen und ansehen; Seiten und Dokumentationen suchen und lesen; Vorlagen ansehen |
+| Lesen und schreiben | zusätzlich neue Seiten, Dokumentationen an Assets und Änderungen daran vorschlagen und nachsehen, was daraus wurde |
+
+Es liest mit Ihren Rechten von heute, nie mit mehr. Notizen, Anhänge, Zugangsdaten, Lizenzschlüssel und PINs bekommt es nicht. Es kann nichts löschen, verschieben oder umstufen und kein Feld eines Assets ändern.
+
+## Vorschläge freigeben
+
+Ein Vorschlag ändert nichts. Er steht unter **Dokumentation › Vorschläge**, und in der Übersicht erscheint eine Aufgabe für alle, die Dokumente bearbeiten und die Seite oder das Asset sehen dürfen. Administratoren dürfen immer freigeben. Konnte das KI-Programm mehr lesen als Sie, etwa streng vertrauliche Dokumente, sehen Sie seinen Vorschlag nicht: Der Text könnte daraus stammen.
+
+<Steps>
+
+1. Öffnen Sie den Vorschlag. Bei einer Änderung zeigt **Änderungen** Zeile für Zeile, was hinzukommt und was wegfällt; bei einer neuen Seite steht dort der vollständige Text. Die **Vorschau** zeigt ihn gestaltet, lässt aber manches aus, etwa Kommentare in Diagrammen.
+
+2. Beachten Sie die Hinweise unter **Vor der Freigabe prüfen**, etwa zu Zeilen, die ein Passwort enthalten könnten, oder zu leeren Pflichtabschnitten.
+
+3. Korrigieren Sie den Text bei Bedarf unter **Text bearbeiten**.
+
+4. Wählen Sie **Freigeben und speichern** oder **Ablehnen**. Gespeichert wird in Ihrem Namen, eine Änderung als neue Fassung derselben Seite. Einen Grund für die Ablehnung sieht auch das KI-Programm.
+
+</Steps>
+
+Hat jemand die Seite inzwischen geändert, wird nicht gespeichert, sondern neu verglichen. Offene Vorschläge verfallen nach 30 Tagen; ein neuer Vorschlag derselben Person zum selben Ziel ersetzt den älteren.
+
+<Aside type="tip">
+Lesen Sie jeden Vorschlag, bevor Sie ihn freigeben: KI-Programme schreiben auch Falsches überzeugend. Frühere Fassungen bleiben erhalten.
+</Aside>
+
+## Verbindung beenden
+
+Unter **Meine Verbindungen** beendet das rote Symbol eine Verbindung sofort. Die Administration sieht dort auch die Verbindungen aller anderen und kann sie beenden. Im Audit-Log steht jeder Aufruf mit Werkzeug und Ziel, nie der Suchbegriff oder der gelesene Text.
+
+## Wenn es nicht klappt
+
+| Meldung | Ursache und Abhilfe |
+|---|---|
+| `401` | Das Token ist abgelaufen oder beendet, oder die Anmeldedaten haben sich geändert. Richten Sie die Verbindung neu ein. |
+| `403` | Der MCP-Server ist ausgeschaltet, das Token ruht oder das Recht fehlt. Melden Sie sich an SentryAssets an und prüfen Sie die Seite **MCP-Server**. |
+| `429` | Zu viele Anfragen. Erlaubt sind 120 je Verbindung und Minute. |
+| Nicht erreichbar | Das Programm verbindet sich über seinen Anbieter, oder der Rechner kennt die Zertifizierungsstelle nicht. Nutzen Sie die Erweiterung. |

@@ -1,0 +1,110 @@
+---
+title: MCP server for AI programs
+description: With Pro you connect an AI program to SentryAssets, read only or read and write. What it writes is always a proposal that a person approves.
+head:
+  - tag: title
+    content: 'MCP server: connecting AI programs safely | SentryAssets Docs'
+sidebar:
+  label: MCP server
+  order: 9
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> This feature is available from the Pro edition.
+
+The **Model Context Protocol** (MCP) is an open protocol through which an AI program on your computer uses other applications. The MCP server of SentryAssets lets it look up assets and documentation and, if you allow it, propose texts for the [IT documentation](/en/guides/it-dokumentation/).
+
+<Aside type="caution">
+What the AI program reads goes to its provider. Connect only a program your organisation has cleared for this, and clear sending personal data with data protection.
+</Aside>
+
+## Switching it on
+
+The MCP server is switched off at first. The administration switches it on under **Settings › MCP server** after confirming the sign-in:
+
+| Switch | Effect |
+|---|---|
+| Switch the MCP server on | People with the right can set up and use connections. |
+| Allow writing, with approval | Connections with “Read and write” may propose texts. Without this switch all of them only read. |
+| Send personal data | The program learns, for example, who a device is assigned to, telephone numbers or IMEI, as far as the person sees that too. Names in the texts of the documentation go out without this switch as well. |
+
+Switching off works at any time and applies to all connections at once.
+
+## Setting up a connection
+
+Administration, ISO and editors may set up a connection; this can be [changed per role](/en/pro/rollen-anpassen/).
+
+<Steps>
+
+1. Open **Settings › MCP server**, confirm your sign-in and choose **Set up connection**.
+
+2. Name the connection and choose the access: **Read only** or **Read and write (with approval)**.
+
+3. Choose up to which confidentiality the program may read documents. It does not see those with a higher classification, not even their title.
+
+4. Copy **Address** and **Token** into the AI program. The token is not shown again. Some programs ask for a header or read a configuration file; SentryAssets shows the finished entry for both.
+
+</Steps>
+
+Every person has at most ten connections. A token is valid for 365 days at most, for 90 unless you say otherwise. It ends earlier when the account is locked or its password or second factor changes, and it rests while the person has not signed in to SentryAssets for more than 30 days.
+
+## Installation inside the company network only
+
+Some AI programs connect through the computers of their provider. They do not find an installation that can only be reached inside the company network. For this there is an extension in the **MCPB** format, which runs on your computer and passes the messages on from there:
+
+<Steps>
+
+1. Download it under **Settings › MCP server** with **Download extension**.
+
+2. Install the file `sentryassets.mcpb` in the AI program if it supports this format.
+
+3. Enter the **token**. The address is already filled in. If your computer does not know the certificate authority of your installation, choose its PEM file as well.
+
+</Steps>
+
+The extension connects only to your installation, only with TLS 1.3 and only with a valid certificate. It does not use a proxy: the computer has to reach SentryAssets directly.
+
+## What the program can do
+
+| Access | The program can |
+|---|---|
+| Read only | search and view assets; search and read pages and documentation; view templates |
+| Read and write | also propose new pages, documentation at assets and changes to them, and look up what became of a proposal |
+
+It reads with your rights of the day, never with more. It does not get notes, attachments, credentials, licence keys or PINs. It cannot delete, move or reclassify anything, nor change a field of an asset.
+
+## Approving proposals
+
+A proposal changes nothing. It is listed under **Documentation › Proposals**, and the overview shows a task to everyone who may edit documents and see the page or the asset. Administrators may always approve. If the AI program could read more than you, such as strictly confidential documents, you do not see its proposal: the text could come from there.
+
+<Steps>
+
+1. Open the proposal. For a change, **Changes** shows line by line what is added and what goes; for a new page it holds the full text. **Preview** shows it laid out but leaves some things out, such as comments in diagrams.
+
+2. Mind the notes under **Check before approving**, for example about lines that may contain a password or about empty required sections.
+
+3. Correct the text under **Edit text** if needed.
+
+4. Choose **Approve and save** or **Decline**. It is saved in your name, a change as a new version of the same page. The AI program sees a reason for declining too.
+
+</Steps>
+
+If someone has changed the page in the meantime, nothing is saved and the comparison is made again. Open proposals expire after 30 days; a new proposal of the same person for the same target replaces the older one.
+
+<Aside type="tip">
+Read every proposal before you approve it: AI programs write wrong things convincingly too. Earlier versions are kept.
+</Aside>
+
+## Ending a connection
+
+Under **My connections** the red symbol ends a connection at once. The administration also sees the connections of everyone else there and can end them. The audit log holds every call with tool and target, never the search term or the text read.
+
+## If it does not work
+
+| Message | Cause and remedy |
+|---|---|
+| `401` | The token has expired or was ended, or the credentials have changed. Set the connection up again. |
+| `403` | The MCP server is switched off, the token rests or the right is missing. Sign in to SentryAssets and check the page **MCP server**. |
+| `429` | Too many requests. 120 per connection and minute are allowed. |
+| Cannot be reached | The program connects through its provider, or the computer does not know the certificate authority. Use the extension. |
