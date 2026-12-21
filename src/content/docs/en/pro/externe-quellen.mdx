@@ -81,6 +81,174 @@ Changes inside the delivered section are lost with the next delivery that differ
 | `415`, `422` | Content not usable |
 | `429` | Too many requests; `Retry-After` names the time to wait |
 
+## Example: access and networks from NetBird
+
+This example documents once a week who reaches what in a VPN with [NetBird](https://netbird.io). SentryAssets does not depend on NetBird; for another system you replace only the first script ([firewall example](#example-rules-of-a-linux-firewall)).
+
+In the area **Network**, create a page with the template **Access and networks in the VPN** and set up a source for it with an interval of one week. The last section of the template is called **Current state**; the delivery stands there without further effort. Rules show who reaches what in the network: classify the page as confidential at least.
+
+<Steps>
+
+1. In NetBird, under **Team › Service Users**, create a service user with the role **Auditor** and an access token for it. The role only reads. Save the token as `netbird-token.txt`.
+
+2. Put `netbird-token.txt`, the token of the source as `token.txt` and the two scripts for your system into one folder: on Linux `/opt/sa-doku`, on Windows `C:\ProgramData\sa-doku`.
+
+3. In `aktualisieren`, enter the address of your installation and add the language for English tables to the call of the first script: `--language en` on Linux, `-Language en` on Windows. If you run NetBird yourself, also add the address of your server: `--url https://netbird.example.test` on Linux, `-Url https://netbird.example.test` on Windows.
+
+4. Set up the schedule and start it once by hand. The first delivery then shows under **External sources**.
+
+</Steps>
+
+### Sequence
+
+First the system is read, then the result is delivered. If a step fails, the sequence ends and the page stays as it is.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```sh title="aktualisieren.sh"
+#!/bin/sh
+# Reads the system, then delivers the result. Any failure stops it before the delivery.
+set -eu
+umask 077
+cd "$(dirname "$0")"
+
+python3 netbird.py
+
+printf 'header = "Authorization: Bearer %s"' "$(cat token.txt)" |
+  curl --config - --fail --silent --show-error --max-time 120 --request PUT \
+    --header 'Content-Type: text/markdown' \
+    --data-binary @dokumentation.md 'https://assets.example.test/api/v1/enterprise/doc-source-content'
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell title="aktualisieren.ps1"
+# Reads the system, then delivers the result. Any failure stops it before the delivery.
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+
+.\netbird.ps1
+
+[Net.ServicePointManager]::SecurityProtocol = 'SystemDefault'
+$token = (Get-Content -Raw token.txt).Trim()
+Invoke-RestMethod -Method Put -Uri 'https://assets.example.test/api/v1/enterprise/doc-source-content' `
+  -Headers @{ Authorization = "Bearer $token" } `
+  -ContentType 'text/markdown' -InFile dokumentation.md -TimeoutSec 120
+```
+
+</TabItem>
+</Tabs>
+
+### Script for NetBird
+
+The script reads rules, networks with their resources and routing peers, groups, posture checks and network routes, and changes nothing. It never asks for users, setup keys or events. It takes over names of single devices only where a rule or a routing peer names the device itself. Disabled rules are in a table of their own.
+
+| System | Script | Needs |
+|---|---|---|
+| Linux | [Download netbird.py](/beispiele/netbird.py) | Python 3.9 or newer, no further packages |
+| Windows | [Download netbird.ps1](/beispiele/netbird.ps1) | Windows 11 or Windows Server 2022 or newer, because SentryAssets requires TLS 1.3; the Windows PowerShell that comes with it is enough |
+
+Read a script before you run it. Windows blocks downloaded scripts; after reading, release it with `Unblock-File netbird.ps1`.
+
+### Schedule
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```ini
+# /etc/systemd/system/sa-doku.service
+[Unit]
+Description=Deliver documentation to SentryAssets
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=sa-doku
+ExecStart=/opt/sa-doku/aktualisieren.sh
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/sa-doku
+ProtectHome=yes
+PrivateTmp=yes
+```
+
+```ini
+# /etc/systemd/system/sa-doku.timer
+[Unit]
+Description=Deliver documentation every week
+
+[Timer]
+OnCalendar=Mon 06:00
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+```bash
+sudo useradd --system --home-dir /opt/sa-doku --shell /usr/sbin/nologin sa-doku
+sudo chown -R sa-doku: /opt/sa-doku
+sudo chmod 700 /opt/sa-doku /opt/sa-doku/aktualisieren.sh
+sudo chmod 600 /opt/sa-doku/token.txt /opt/sa-doku/netbird-token.txt
+sudo systemctl daemon-reload
+sudo systemctl enable --now sa-doku.timer
+sudo systemctl start sa-doku.service
+systemctl status sa-doku.service
+```
+
+If the machine is not running on Monday at 6 a.m., systemd catches up on the run. `journalctl -u sa-doku.service` shows the messages.
+
+</TabItem>
+<TabItem label="Windows">
+
+In a PowerShell run as administrator:
+
+```powershell
+$folder = 'C:\ProgramData\sa-doku'
+icacls $folder /inheritance:r /grant '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-19:(OI)(CI)M'
+
+$action = New-ScheduledTaskAction -Execute 'powershell.exe' `
+  -Argument "-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File $folder\aktualisieren.ps1"
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 6:00
+$account = New-ScheduledTaskPrincipal -UserId 'NT AUTHORITY\LOCAL SERVICE' -LogonType ServiceAccount
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
+Register-ScheduledTask -TaskName 'SentryAssets Dokumentation' -Action $action -Trigger $trigger `
+  -Principal $account -Settings $settings
+Start-ScheduledTask -TaskName 'SentryAssets Dokumentation'
+Get-ScheduledTaskInfo -TaskName 'SentryAssets Dokumentation'
+```
+
+After that only the system, administrators and the account “Local Service”, which the task runs under, can open the folder. If other services on this machine use that account too, better take a service account of its own. `LastTaskResult` is `0` when the run succeeded.
+
+</TabItem>
+</Tabs>
+
+## Example: rules of a Linux firewall
+
+The sequence is the same, only the first script differs: it writes the rules of nftables as a code block. In `aktualisieren.sh`, call this script (`sh firewall.sh`) instead of `python3 netbird.py`.
+
+```sh title="firewall.sh"
+#!/bin/sh
+# Writes the rules of the Linux firewall (nftables) to dokumentation.md; needs root.
+set -eu
+rules="$(nft --stateless list ruleset)"
+printf '### Firewall %s\n\n```\n%s\n```\n' "$(hostname)" "$rules" > dokumentation.md
+```
+
+Only `root` may read the rules. For that, leave out the line `User=` in the service and make `root` the owner of the folder. With `--stateless` the counters are left out; otherwise every run would write a new version.
+
+## Writing scripts of your own
+
+- **Same state, same text:** sort lists and leave out timestamps and counters. Otherwise every delivery writes a new version.
+- **Stop on errors:** deliver nothing when a query fails. Half a list reads as if rules had been deleted.
+- **No secrets:** configurations of firewalls and routers often hold keys and passwords. Choose the parts that belong in the documentation instead of delivering the whole configuration.
+- **Read-only access:** give the script an account of its own in the system it reads, one that cannot change anything.
+- **Headings from `###`:** that way the text stays part of the section it stands in.
+
 ## Keep an eye on it
 
 The list **External sources** shows the state, the last delivery, the end of the token and the person it is saved for, for each source. For a refused delivery it says why. Under **Tasks** an entry appears when an expected delivery is missing or was refused, or when a token expires within the next 14 days.
