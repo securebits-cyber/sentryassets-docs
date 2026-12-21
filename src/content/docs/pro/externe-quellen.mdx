@@ -19,11 +19,11 @@ Regeln einer Firewall, Zugriffsrechte eines VPN oder die Konfiguration eines Swi
 
 <Steps>
 
-1. Öffnen Sie **IT-Dokumentation › Externe Quellen** und bestätigen Sie dort Ihre Anmeldung. Von einer Seite aus führt die Karte **Externe Quellen** mit **Quelle einrichten** an dieselbe Stelle, die Seite ist dann schon gewählt.
+1. Öffnen Sie **Einstellungen › Externe Quellen** und bestätigen Sie dort Ihre Anmeldung. Von einer Seite aus führt die Karte **Externe Quellen** mit **Quelle einrichten** an dieselbe Stelle, die Seite ist dann schon gewählt.
 
 2. Wählen Sie **Quelle einrichten**, die Seite, einen Namen und den Abstand, in dem Sie Lieferungen erwarten. Das Token gilt höchstens 365 Tage.
 
-3. Kopieren Sie das **Token**. Es wird nicht noch einmal angezeigt. Speichern Sie es als `token.txt` neben Ihrem Skript, lesbar nur für das Konto, unter dem das Skript läuft.
+3. Kopieren Sie das **Token**. Es wird nicht noch einmal angezeigt. Legen Sie zuerst einen Ordner für das Skript an, den nur Administratoren und das Konto lesen dürfen, unter dem das Skript läuft ([so geht es](#ordner-anlegen-und-schützen)). Speichern Sie das Token erst danach dort als `token.txt`.
 
 4. Lassen Sie Ihr Skript das Ergebnis als `dokumentation.md` schreiben und danach den Aufruf zum Liefern ausführen. Die Oberfläche zeigt ihn mit der Adresse Ihrer Installation, fertig zum Kopieren.
 
@@ -33,26 +33,29 @@ Regeln einer Firewall, Zugriffsrechte eines VPN oder die Konfiguration eines Swi
 <TabItem label="Linux">
 
 ```bash
-printf 'header = "Authorization: Bearer %s"' "$(cat token.txt)" |
-  curl --config - --fail --silent --show-error --request PUT \
+printf 'header = "Authorization: Bearer %s"' "$(tr -cd 'A-Za-z0-9_-' < token.txt)" |
+  curl --config - --proto '=https' --fail --silent --show-error --request PUT \
     --header 'Content-Type: text/markdown' \
-    --data-binary @dokumentation.md 'https://assets.example.test/api/v1/enterprise/doc-source-content'
+    --data-binary @dokumentation.md 'https://assets.example.test/api/v1/enterprise/doc-source-content' |
+  grep '"changed"'
 ```
 
 </TabItem>
 <TabItem label="Windows">
 
 ```powershell
-$token = (Get-Content -Raw token.txt).Trim()
-Invoke-RestMethod -Method Put -Uri 'https://assets.example.test/api/v1/enterprise/doc-source-content' `
+$token = (Get-Content -Raw token.txt) -replace '[^A-Za-z0-9_-]'
+$answer = Invoke-RestMethod -Method Put -Uri 'https://assets.example.test/api/v1/enterprise/doc-source-content' `
   -Headers @{ Authorization = "Bearer $token" } `
-  -ContentType 'text/markdown' -InFile dokumentation.md
+  -ContentType 'text/markdown' -InFile dokumentation.md -MaximumRedirection 0
+if ($null -eq $answer.changed) { throw 'Nothing was delivered' }
+$answer
 ```
 
 </TabItem>
 </Tabs>
 
-Das Token kommt aus der Datei und steht nicht im Aufruf: Argumente eines Programms können andere Benutzer des Rechners in der Prozessliste lesen. Starten Sie das Skript mit dem Zeitplan Ihres Systems, unter Linux etwa mit cron oder einem systemd-Timer, unter Windows mit der Aufgabenplanung.
+Das Token kommt aus der Datei und steht nicht im Aufruf: Argumente eines Programms können andere Benutzer des Rechners in der Prozessliste lesen. Nur eine Antwort mit `changed` gilt als Lieferung. Starten Sie das Skript mit dem Zeitplan Ihres Systems, unter Linux etwa mit cron oder einem systemd-Timer, unter Windows mit der Aufgabenplanung.
 
 ## Was auf der Seite geschieht
 
@@ -89,19 +92,56 @@ Legen Sie im Bereich **Netzwerk** eine Seite mit der Vorlage **Zugriffe und Netz
 
 <Steps>
 
-1. Legen Sie in NetBird unter **Team › Service Users** einen Service User mit der Rolle **Auditor** an und erzeugen Sie für ihn ein Zugriffstoken. Die Rolle liest nur. Speichern Sie das Token als `netbird-token.txt`.
+1. Legen Sie den [Ordner für Skripte und Tokens](#ordner-anlegen-und-schützen) an, bevor Sie Tokens erzeugen. So liegt keines ungeschützt auf dem Rechner.
 
-2. Legen Sie `netbird-token.txt`, das Token der Quelle als `token.txt` und die beiden Skripte für Ihr System in einen Ordner: unter Linux `/opt/sa-doku`, unter Windows `C:\ProgramData\sa-doku`.
+2. Legen Sie in NetBird unter **Team › Service Users** einen Service User mit der Rolle **Auditor** an und erzeugen Sie für ihn ein Zugriffstoken. Die Rolle liest nur. Speichern Sie das Token in diesem Ordner als `netbird-token.txt` und das Token der Quelle als `token.txt`, jeweils in einer Zeile.
 
-3. Tragen Sie in `aktualisieren` die Adresse Ihrer Installation ein. Betreiben Sie NetBird selbst, ergänzen Sie dort beim Aufruf des ersten Skripts die Adresse Ihres Servers: `--url https://netbird.example.test` unter Linux, `-Url https://netbird.example.test` unter Windows.
+3. Legen Sie die beiden Skripte für Ihr System dazu und tragen Sie in `aktualisieren` die Adresse Ihrer Installation ein, mit `https://`. Betreiben Sie NetBird selbst, ergänzen Sie dort beim Aufruf des ersten Skripts die Adresse Ihres Servers: `--url https://netbird.example.test` unter Linux, `-Url https://netbird.example.test` unter Windows.
 
 4. Richten Sie den Zeitplan ein und starten Sie ihn einmal von Hand. Danach steht unter **Externe Quellen** die erste Lieferung.
 
 </Steps>
 
+### Ordner anlegen und schützen
+
+Das NetBird-Token liest Ihr ganzes VPN-Konto. Deshalb wird der Ordner geschützt, bevor etwas darin liegt. Das Konto, unter dem der Ablauf läuft, darf Skripte und Tokens lesen, aber nicht ändern.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+sudo useradd --system --home-dir /opt/sa-doku --shell /usr/sbin/nologin sa-doku
+sudo install -d -m 750 -g sa-doku /opt/sa-doku
+for name in token.txt netbird-token.txt aktualisieren.sh netbird.py; do
+  sudo install -m 640 -g sa-doku /dev/null "/opt/sa-doku/$name"
+done
+```
+
+Die Dateien sind danach leer und schon geschützt. Füllen Sie jede mit `sudoedit`, zum Beispiel `sudoedit /opt/sa-doku/token.txt`.
+
+</TabItem>
+<TabItem label="Windows">
+
+In einer PowerShell als Administrator:
+
+```powershell
+$folder = 'C:\Program Files\sa-doku'
+New-Item -ItemType Directory $folder
+icacls $folder /inheritance:r /grant '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-19:(OI)(CI)RX'
+New-Item -ItemType Directory "$folder\ausgabe"
+icacls "$folder\ausgabe" /grant '*S-1-5-19:(OI)(CI)M'
+```
+
+Speichern Sie die Dateien danach in diesem Ordner, zum Beispiel mit einem als Administrator gestarteten Editor. Zugriff haben nur das System, Administratoren und das Konto „Lokaler Dienst“, unter dem die Aufgabe läuft. Nutzen auf diesem Rechner auch andere Dienste dieses Konto, können sie die Tokens lesen; nehmen Sie dann besser ein eigenes Dienstkonto.
+
+</TabItem>
+</Tabs>
+
 ### Ablauf
 
 Zuerst wird das System ausgelesen, danach das Ergebnis geliefert. Scheitert ein Schritt, endet der Ablauf, und die Seite bleibt, wie sie ist.
+
+Nutzt Ihre Installation eine eigene CA (`SA_UI_TLS=internal`), muss der Rechner ihr vertrauen: unter Linux mit `--cacert` und dem Pfad zum CA-Zertifikat im Aufruf von `curl`, unter Windows mit dem Zertifikat im Speicher „Vertrauenswürdige Stammzertifizierungsstellen“ des Computers. Schalten Sie die Prüfung des Zertifikats nie ab, sonst kann jeder im Netz das Token mitlesen.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">
@@ -112,13 +152,16 @@ Zuerst wird das System ausgelesen, danach das Ergebnis geliefert. Scheitert ein 
 set -eu
 umask 077
 cd "$(dirname "$0")"
+result="${STATE_DIRECTORY:-.}/dokumentation.md"
 
-python3 netbird.py
+python3 netbird.py --output "$result"
 
-printf 'header = "Authorization: Bearer %s"' "$(cat token.txt)" |
-  curl --config - --fail --silent --show-error --max-time 120 --request PUT \
+# Only an answer that names "changed" is a delivery.
+printf 'header = "Authorization: Bearer %s"' "$(tr -cd 'A-Za-z0-9_-' < token.txt)" |
+  curl --config - --proto '=https' --fail --silent --show-error --max-time 120 --request PUT \
     --header 'Content-Type: text/markdown' \
-    --data-binary @dokumentation.md 'https://assets.example.test/api/v1/enterprise/doc-source-content'
+    --data-binary @"$result" 'https://assets.example.test/api/v1/enterprise/doc-source-content' |
+  grep '"changed"'
 ```
 
 </TabItem>
@@ -128,14 +171,19 @@ printf 'header = "Authorization: Bearer %s"' "$(cat token.txt)" |
 # Reads the system, then delivers the result. Any failure stops it before the delivery.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
+$address = 'https://assets.example.test'
+$result = Join-Path $PSScriptRoot 'ausgabe\dokumentation.md'
 
-.\netbird.ps1
+.\netbird.ps1 -Output $result
 
+if ($address -notlike 'https://*') { throw 'The address must start with https://' }
 [Net.ServicePointManager]::SecurityProtocol = 'SystemDefault'
-$token = (Get-Content -Raw token.txt).Trim()
-Invoke-RestMethod -Method Put -Uri 'https://assets.example.test/api/v1/enterprise/doc-source-content' `
-  -Headers @{ Authorization = "Bearer $token" } `
-  -ContentType 'text/markdown' -InFile dokumentation.md -TimeoutSec 120
+$token = (Get-Content -Raw token.txt) -replace '[^A-Za-z0-9_-]'
+$answer = Invoke-RestMethod -Method Put -Uri "$address/api/v1/enterprise/doc-source-content" `
+  -Headers @{ Authorization = "Bearer $token" } -TimeoutSec 120 `
+  -ContentType 'text/markdown' -InFile $result -MaximumRedirection 0
+if ($null -eq $answer.changed) { throw 'Nothing was delivered' }
+$answer
 ```
 
 </TabItem>
@@ -143,7 +191,7 @@ Invoke-RestMethod -Method Put -Uri 'https://assets.example.test/api/v1/enterpris
 
 ### Skript für NetBird
 
-Das Skript liest Regeln, Netze mit Ressourcen und Routing-Peers, Gruppen, Posture-Checks und Network Routes und ändert nichts. Benutzer, Setup-Keys und Ereignisse fragt es nie ab. Namen einzelner Geräte übernimmt es nur, wo eine Regel oder ein Routing-Peer das Gerät selbst nennt. Ausgeschaltete Regeln stehen in einer eigenen Tabelle.
+Das Skript liest Regeln, Netze mit Ressourcen und Routing-Peers, Gruppen, Posture-Checks, Exit Nodes und Network Routes und ändert nichts. Benutzer, Setup-Keys und Ereignisse fragt es nie ab. Namen einzelner Geräte übernimmt es nur, wo eine Regel, ein Routing-Peer oder ein Exit Node das Gerät selbst nennt. Ausgeschaltete Regeln stehen in einer eigenen Tabelle. Fehlt in einer Antwort eine Angabe, die das Skript braucht, bricht es ab, statt eine Lücke als „keine“ zu dokumentieren.
 
 | System | Skript | Voraussetzung |
 |---|---|---|
@@ -167,10 +215,11 @@ After=network-online.target
 [Service]
 Type=oneshot
 User=sa-doku
-ExecStart=/opt/sa-doku/aktualisieren.sh
+ExecStart=/bin/sh /opt/sa-doku/aktualisieren.sh
+StateDirectory=sa-doku
+StateDirectoryMode=0700
 NoNewPrivileges=yes
 ProtectSystem=strict
-ReadWritePaths=/opt/sa-doku
 ProtectHome=yes
 PrivateTmp=yes
 ```
@@ -190,10 +239,6 @@ WantedBy=timers.target
 ```
 
 ```bash
-sudo useradd --system --home-dir /opt/sa-doku --shell /usr/sbin/nologin sa-doku
-sudo chown -R sa-doku: /opt/sa-doku
-sudo chmod 700 /opt/sa-doku /opt/sa-doku/aktualisieren.sh
-sudo chmod 600 /opt/sa-doku/token.txt /opt/sa-doku/netbird-token.txt
 sudo systemctl daemon-reload
 sudo systemctl enable --now sa-doku.timer
 sudo systemctl start sa-doku.service
@@ -208,38 +253,36 @@ Läuft der Rechner montags um 6 Uhr nicht, holt systemd den Lauf nach. Meldungen
 In einer PowerShell als Administrator:
 
 ```powershell
-$folder = 'C:\ProgramData\sa-doku'
-icacls $folder /inheritance:r /grant '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-19:(OI)(CI)M'
-
+$name = 'SentryAssets Dokumentation'
 $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-  -Argument "-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File $folder\aktualisieren.ps1"
+  -Argument '-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "C:\Program Files\sa-doku\aktualisieren.ps1"'
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 6:00
 $account = New-ScheduledTaskPrincipal -UserId 'NT AUTHORITY\LOCAL SERVICE' -LogonType ServiceAccount
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
-Register-ScheduledTask -TaskName 'SentryAssets Dokumentation' -Action $action -Trigger $trigger `
-  -Principal $account -Settings $settings
-Start-ScheduledTask -TaskName 'SentryAssets Dokumentation'
-Get-ScheduledTaskInfo -TaskName 'SentryAssets Dokumentation'
+Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $account -Settings $settings
+Start-ScheduledTask -TaskName $name
+while ((Get-ScheduledTask -TaskName $name).State -eq 'Running') { Start-Sleep -Seconds 2 }
+Get-ScheduledTaskInfo -TaskName $name
 ```
 
-Der Ordner ist danach nur für das System, Administratoren und das Konto „Lokaler Dienst“ zugänglich, unter dem die Aufgabe läuft. Nutzen auf diesem Rechner auch andere Dienste dieses Konto, nehmen Sie besser ein eigenes Dienstkonto. `LastTaskResult` ist `0`, wenn der Lauf geglückt ist.
+`LastTaskResult` ist `0`, wenn der Lauf geglückt ist.
 
 </TabItem>
 </Tabs>
 
 ## Beispiel: Regeln einer Linux-Firewall
 
-Der Ablauf ist derselbe, nur das erste Skript ist ein anderes: Es schreibt die Regeln von nftables als Codeblock. Rufen Sie in `aktualisieren.sh` statt `python3 netbird.py` dieses Skript auf (`sh firewall.sh`).
+Der Ablauf ist derselbe, nur das erste Skript ist ein anderes: Es gibt die Regeln von nftables als Codeblock aus. Rufen Sie in `aktualisieren.sh` statt `python3 netbird.py` dieses Skript auf: `sh firewall.sh > "$result"`.
 
 ```sh title="firewall.sh"
 #!/bin/sh
-# Writes the rules of the Linux firewall (nftables) to dokumentation.md; needs root.
+# Prints the rules of the Linux firewall (nftables); needs root.
 set -eu
-rules="$(nft --stateless list ruleset)"
-printf '### Firewall %s\n\n```\n%s\n```\n' "$(hostname)" "$rules" > dokumentation.md
+rules="$(nft --stateless --terse list ruleset)"
+printf '### Firewall %s\n\n```\n%s\n```\n' "$(hostname)" "$rules"
 ```
 
-Die Regeln darf nur `root` lesen. Lassen Sie dafür im Dienst die Zeile `User=` weg und machen Sie den Ordner zu Eigentum von `root`. Mit `--stateless` fehlen die Zähler, sonst entstünde bei jedem Lauf eine neue Fassung.
+Die Regeln darf nur `root` lesen. Lassen Sie dafür im Dienst die Zeile `User=` weg. Der Ordner und alle Dateien darin müssen dann `root` gehören, wie oben angelegt, sonst führte `root` das Skript eines anderen Kontos aus. Mit `--stateless` fehlen die Zähler, mit `--terse` die Inhalte von Sets, etwa automatisch gesperrte Adressen; sonst entstünde bei jedem Lauf eine neue Fassung.
 
 ## Eigene Skripte schreiben
 

@@ -5,7 +5,11 @@ Only reads, only the paths in main(). Needs Python 3.9 or newer and nothing else
 """
 import argparse
 import json
+import re
 import string
+import sys
+import unicodedata
+import urllib.error
 import urllib.request
 
 TEXTS = {
@@ -23,6 +27,7 @@ TEXTS = {
         "on": "ein", "disabled": "aus", "yes": "ja", "no": "nein", "none": "keine",
         "all": "alle", "as": "als", "min": "mindestens", "allow": "erlaubt", "deny": "gesperrt",
         "place": "Ort", "ranges": "Adressen", "process": "Prozess", "ca": "Zertifikat einer CA",
+        "exits": "Exit Nodes", "exit": "Exit Node", "auto": "Von selbst gewählt",
     },
     "en": {
         "rules": "Enabled rules", "off": "Disabled rules",
@@ -38,6 +43,7 @@ TEXTS = {
         "on": "on", "disabled": "off", "yes": "yes", "no": "no", "none": "none",
         "all": "all", "as": "as", "min": "at least", "allow": "allowed", "deny": "blocked",
         "place": "place", "ranges": "addresses", "process": "process", "ca": "certificate of a CA",
+        "exits": "Exit nodes", "exit": "Exit node", "auto": "Selected by itself",
     },
 }
 # Names are plain text in the documentation, never Markdown: every punctuation mark
@@ -53,8 +59,20 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def visible(mark):
+    """Spaces of any kind as one kind; control and invisible marks as "?", or a name
+    could turn the text around or stop every delivery."""
+    kind = unicodedata.category(mark)
+    if mark in "\t\n\v\f\r\x85" or kind[0] == "Z":
+        return " "
+    return "?" if kind in ("Cc", "Cf") else mark
+
+
 def plain(value):
-    return " ".join(str(value).split())[:300].translate(ESCAPES)
+    if value is None:
+        raise ValueError("The answer lacks a value this script needs")
+    text = re.sub(" +", " ", "".join(map(visible, str(value)))).strip(" ")
+    return text[:300].translate(ESCAPES)
 
 
 def listed(values, none):
@@ -86,14 +104,14 @@ def ports_of(rule, groups, t):
 def conditions(checks, t):
     found = []
     for kind, check in checks.items():
-        if not check:
+        if check is None:
             continue
         if kind == "nb_version_check":
             found.append(f"NetBird {t['min']} {plain(check['min_version'])}")
         elif kind == "os_version_check":
             for system, least in check.items():
                 if least:
-                    version = least.get("min_version") or least.get("min_kernel_version")
+                    version = least.get("min_version") or least["min_kernel_version"]
                     found.append(f"{plain(system)} {t['min']} {plain(version)}")
         elif kind == "geo_location_check":
             places = [f"{p['country_code']} {p.get('city_name') or ''}" for p in check["locations"]]
@@ -102,6 +120,8 @@ def conditions(checks, t):
             ranges = listed(check["ranges"], t["none"])
             found.append(f"{t['ranges']} {t[check['action']]}: {ranges}")
         elif kind == "process_check":
+            if not check["processes"]:
+                found.append(f"{t['process']}: {t['none']}")
             for process in check["processes"]:
                 paths = [path for path in process.values() if path]
                 found.append(f"{t['process']}: {listed(paths, t['none'])}")
@@ -113,18 +133,20 @@ def conditions(checks, t):
     return "; ".join(sorted(found)) or t["none"]
 
 
-def document(policies, networks, groups, checks, routes, t):
+def document(policies, networks, groups, checks, routes, exits, t):
     group_names = {group["id"]: group["name"] for group in groups}
     check_names = {check["id"]: check["name"] for check in checks}
     # Names of single devices appear only where a rule or a router names that device.
     names = {peer["id"]: peer["name"] for group in groups for peer in group["peers"] or []}
     for network in networks:
         names.update((entry["id"], entry["name"]) for entry in network["resources"])
+    names.update((entry["id"], entry["name"]) for entry in exits or [])
 
     def ends(rule, many, single):
         found = [group["name"] for group in rule.get(many) or []]
         if rule.get(single):
-            found.append(names.get(rule[single]["id"], rule[single]["id"]))
+            target = rule[single]
+            found.append(names.get(target["id"]) or f"{target['type']} {target['id']}")
         return listed(found, t["none"])
 
     def gateway(entry):
@@ -180,6 +202,17 @@ def document(policies, networks, groups, checks, routes, t):
         section("checks", ("check", "condition"),
                 [[plain(check["name"]), conditions(check["checks"], t)] for check in checks]),
     ]
+    if exits is not None:
+        rows = []
+        for entry in exits:
+            peers = []
+            for peer in entry["peers"]:
+                off = "" if peer["enabled"] else ", " + t["disabled"]
+                name = names.get(peer["peer_id"], peer["peer_id"])
+                peers.append(f"{name} ({t['metric']} {peer['metric']}{off})")
+            rows.append([plain(entry["name"]), listed(peers, t["none"]),
+                         t["yes"] if entry["auto_apply"] else t["no"], switch(entry)])
+        parts.append(section("exits", ("exit", "peer", "auto", "state"), rows))
     if routes:
         rows = []
         for route in routes:
@@ -206,13 +239,19 @@ def main():
         options.error("--url must start with https://")
     with open(given.token_file, encoding="utf-8-sig") as file:
         token = file.read().strip()
+    if not re.fullmatch(r"[A-Za-z0-9_.\-]+", token):
+        sys.exit(f"{given.token_file}: expected one line with the token")
     opener = urllib.request.build_opener(NoRedirect)
 
     def get(path):
         request = urllib.request.Request(given.url.rstrip("/") + "/api/" + path, headers={
             "Authorization": "Token " + token, "Accept": "application/json"})
         with opener.open(request, timeout=60) as answer:
-            return json.load(answer) or []
+            data = json.load(answer)
+        # An empty list may come as null; anything else is no list of NetBird's.
+        if data is not None and not isinstance(data, list):
+            raise ValueError(f"The answer to {path} is no list")
+        return data or []
 
     # Any failure ends the script before the file is written: half an answer would read
     # as if rules had been removed.
@@ -220,8 +259,15 @@ def main():
     for network in networks:
         network["resources"] = get(f"networks/{network['id']}/resources")
         network["routers"] = get(f"networks/{network['id']}/routers")
+    try:
+        exits = get("exit-nodes")
+    except urllib.error.HTTPError as error:
+        # A server of an older version has none; every other failure ends the script.
+        if error.code != 404:
+            raise
+        exits = None
     text = document(get("policies"), networks, get("groups"), get("posture-checks"),
-                    get("routes"), TEXTS[given.language])
+                    get("routes"), exits, TEXTS[given.language])
     with open(given.output, "w", encoding="utf-8", newline="\n") as file:
         file.write(text)
 
