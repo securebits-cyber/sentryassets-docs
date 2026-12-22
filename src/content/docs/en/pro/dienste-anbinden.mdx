@@ -32,7 +32,7 @@ For any other system, a script in your network delivers: [External sources](/en/
 
 3. Choose **Connect and read**. SentryAssets reads the service at once and shows a **preview**. No page has changed so far.
 
-4. Choose the page and the interval, daily, weekly or monthly, and then **Put on the page**. The section goes to the end of the page; you may move it together with its two markers.
+4. Choose an existing page or **Create a new page** with title and area. The new page is made only on saving and is confidential where you may assign that level. Then choose the interval, daily, weekly or monthly, and then **Put on the page**. The section goes to the end of the page; you may move it together with its two markers.
 
 </Steps>
 
@@ -66,14 +66,16 @@ Authentik 2025.12 or newer is needed. Only since then can it be checked whether 
 
 <Steps>
 
-1. Create a role under **Directory › Roles** and give it these permissions under **Assigned global permissions**:
+1. Create a role under **Directory › Roles** and assign it these permissions on the tab **Assigned global permissions**. In the dialog **Select permissions to assign**, searching for “Can view” finds them.
 
-   - `authentik_core.view_application`
-   - `authentik_core.view_applicationentitlement`
-   - `authentik_core.view_provider`
-   - `authentik_core.view_source`
-   - `authentik_outposts.view_outpost`
-   - `authentik_policies.view_policybinding`
+   | Permission | Group |
+   | --- | --- |
+   | Can view Application | authentik Core |
+   | Can view Application Entitlement | authentik Core |
+   | Can view provider | authentik Core |
+   | Can view source | authentik Core |
+   | Can view Outpost | authentik Outpost |
+   | Can view Policy Binding | authentik Policies |
 
 2. Create a service account under **Directory › Users** and assign the role to it. The password shown there is not the token.
 
