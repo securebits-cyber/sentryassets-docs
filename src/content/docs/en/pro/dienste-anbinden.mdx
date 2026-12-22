@@ -1,0 +1,111 @@
+---
+title: Connect services
+description: With Pro, SentryAssets reads NetBird and Authentik by itself on a schedule and keeps a section of the IT documentation current from them, with a preview and an account that can only read.
+head:
+  - tag: title
+    content: 'Document NetBird and Authentik automatically | SentryAssets Docs'
+sidebar:
+  label: Connect services
+  order: 8
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> This feature is part of the Pro edition and above. The [IT documentation](/en/guides/it-dokumentation/) itself is part of every edition. Only with a purchased license key for Pro or Enterprise, not in the trial: this connection exchanges data with other systems.
+
+SentryAssets reads a service by itself on a schedule and writes the result as tables into exactly one section of one page. A new version appears only when something has changed. Under **Versions** you see when an access rule changed, for example.
+
+| Service | Read through | What the documentation shows |
+|---|---|---|
+| [NetBird](#netbird) | the MCP server of the service | policies, networks and resources, routing peers, exit nodes, routes, posture checks |
+| [Authentik](#authentik) | API | applications and how people sign in to them, who reaches them, entitlements, sources of accounts, outposts |
+
+For any other system, a script in your network delivers: [External sources](/en/pro/externe-quellen/).
+
+## Connect a service
+
+<Steps>
+
+1. In the service, create an account that can only read, and a token for it: [NetBird](#netbird), [Authentik](#authentik).
+
+2. Open **Settings › External sources**. Under **Connections** every service is a tile with its logo, the number of its connections and the state that needs attention first; **All**, **Network**, **Identity** and **Own** filter them. Choose the tile of the service and then **Connect service**. Enter name, address and token. You can copy the address from the browser. If the certificate of the service comes from your own CA, add the CA in PEM format.
+
+3. Choose **Connect and read**. SentryAssets reads the service at once and shows a **preview**. No page has changed so far.
+
+4. Choose an existing page or **Create a new page** with title and area. The new page is made only on saving and is confidential where you may assign that level. Then choose the interval, daily, weekly or monthly, and then **Put on the page**. The section goes to the end of the page; you may move it together with its two markers.
+
+</Steps>
+
+For NetBird the template **Access and networks in the VPN** in the area **Network** fits: its last section is called **Current state**, and what was read stands there without further work.
+
+<Aside type="caution">
+The tables show who reaches what. Classify the page as confidential at least: whoever may read it also reads the section.
+</Aside>
+
+## NetBird
+
+NetBird 0.83.0 or newer is needed; older versions have no MCP server.
+
+<Steps>
+
+1. Create a service user with the role **Auditor** under **Team › Service Users**. The role reads everything and changes nothing.
+
+2. Create an access token for it and note when it expires. SentryAssets needs a new one then.
+
+3. If you host NetBird yourself, switch on the MCP server of the management service with `NB_MCP_ENABLED=true`.
+
+</Steps>
+
+The address is `https://api.netbird.io` for NetBird Cloud, otherwise that of your own server.
+
+SentryAssets never asks for users, setup keys or events. Names of single devices appear only where a rule, a routing peer or an exit node names the device itself.
+
+## Authentik
+
+Authentik 2025.12 or newer is needed. Only since then can it be checked whether the account may read everything needed.
+
+<Steps>
+
+1. Create a role under **Directory › Roles** and assign it these permissions on the tab **Assigned global permissions**. In the dialog **Select permissions to assign**, searching for “Can view” finds them.
+
+   | Permission | Group |
+   | --- | --- |
+   | Can view Application | authentik Core |
+   | Can view Application Entitlement | authentik Core |
+   | Can view provider | authentik Core |
+   | Can view source | authentik Core |
+   | Can view Outpost | authentik Outpost |
+   | Can view Policy Binding | authentik Policies |
+
+2. Create a service account under **Directory › Users** and assign the role to it. The password shown there is not the token.
+
+3. Create a token for it under **Directory › Tokens and App passwords**, with the intent **API Token** and **Expiring** unticked. Otherwise Authentik changes the key after a short time.
+
+</Steps>
+
+If a permission is missing, SentryAssets reads nothing instead of documenting an incomplete list. It never takes client secrets, tokens or expressions of policies, and only counts single users. Before version 2026.11 Authentik does not name hidden applications; the text says so.
+
+## Keep an eye on it
+
+The list **Connected services** shows the state, the last reading, the page and the person it is saved for.
+
+| State | Meaning |
+|---|---|
+| **Choose page** | Read, but without a page yet. Without a page, SentryAssets deletes the text it read after seven days. |
+| **Current** | The section matches the last reading. |
+| **Read** | The new text goes to the page within a few minutes, at once with **Put on the page now**. |
+| **Error** | Reading did not work; the reason is shown. SentryAssets keeps trying, first after an hour. |
+| **Stopped** | The page does not take the section, for example because the person no longer has the permission. **Take over** saves in your name from then on and puts a missing section back. |
+
+If reading fails, the text on the page stays as it was. After the second failure in a row an entry appears under **Tasks**.
+
+**Delete service** removes the token from SentryAssets and the section from the page; earlier versions are kept. Delete the token in the service as well afterwards.
+
+## Permissions and security
+
+- **Administrator** and **Information security** may connect services; the administration can [assign the permission differently](/en/pro/rollen-anpassen/). Whoever chooses the page has to be allowed to edit it; it is saved with the permissions of this person.
+- SentryAssets only reads. For NetBird it calls nothing but reading tools fixed by name, and for Authentik only `GET`. The real protection is the account without permission to write.
+- The token is stored encrypted, never shown again and asked for again when service, address or CA change.
+- Only the job worker opens connections, through TLS 1.3 with certificate validation and without redirects. Private networks and the internet are allowed by default; [`SA_DOC_SERVICE_ALLOWED_NETWORKS`](/en/reference/konfiguration/) narrows that.
+- If the page is evidence for a requirement, a change counts like any new version: an approval of the implementation has to be given again.
+- 20 services at most, each fills one page. There are none in the practice tenant.

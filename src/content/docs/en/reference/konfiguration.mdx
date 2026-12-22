@@ -56,6 +56,7 @@ Connections SentryAssets opens to the outside go only into networks you allow. L
 | `SA_HYPERVISOR_ALLOWED_NETWORKS` | private networks | Proxmox VE and vCenter (Pro) |
 | `SA_SIEM_ALLOWED_NETWORKS` | private networks | SIEM targets (Pro) |
 | `SA_TICKET_ALLOWED_NETWORKS` | private networks | ticket systems (Pro) |
+| `SA_DOC_SERVICE_ALLOWED_NETWORKS` | private networks and `public` | [connected services](/en/pro/dienste-anbinden/) of the IT documentation (Pro) |
 | `SA_EGRESS_DENIED_EXTRA` | empty | further closed addresses, such as the host's LAN and public address and `172.17.0.1/32` for `docker0` |
 
 Private networks are `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10` and `fc00::/7`. Allow a target in your own network as a single address where possible, such as `public,192.168.10.5/32`.
