@@ -11,7 +11,7 @@ sidebar:
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
-<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition.
+<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition. Nur mit einem gekauften Lizenzschlüssel für Pro oder Enterprise, nicht im Testzeitraum: Diese Anbindung tauscht Daten mit anderen Systemen aus.
 
 SentryAssets liest einen Dienst nach Zeitplan selbst aus und schreibt das Ergebnis als Tabellen in genau einen Abschnitt einer Seite. Eine neue Fassung entsteht nur, wenn sich etwas geändert hat. Unter **Versionen** sehen Sie so, wann sich etwa eine Zugriffsregel geändert hat.
 
@@ -28,7 +28,7 @@ Für jedes andere System liefert ein Skript in Ihrem Netz: [Externe Quellen](/pr
 
 1. Legen Sie im Dienst ein Konto an, das nur lesen darf, und erzeugen Sie ein Token dafür: [NetBird](#netbird), [Authentik](#authentik).
 
-2. Öffnen Sie **Einstellungen › Externe Quellen** und wählen Sie **Dienst anbinden**. Tragen Sie Name, Adresse und Token ein. Die Adresse können Sie aus dem Browser übernehmen. Stammt das Zertifikat des Dienstes von einer eigenen CA, fügen Sie sie im PEM-Format hinzu.
+2. Öffnen Sie **Einstellungen › Externe Quellen**. Unter **Anbindungen** steht jeder Dienst als Kachel mit Logo, der Zahl seiner Verbindungen und dem Stand, der zuerst Aufmerksamkeit braucht; **Alle**, **Netzwerk**, **Identität** und **Eigene** filtern sie. Wählen Sie die Kachel des Dienstes und dann **Dienst anbinden**. Tragen Sie Name, Adresse und Token ein. Die Adresse können Sie aus dem Browser übernehmen. Stammt das Zertifikat des Dienstes von einer eigenen CA, fügen Sie sie im PEM-Format hinzu.
 
 3. Wählen Sie **Verbinden und lesen**. SentryAssets liest den Dienst sofort und zeigt eine **Vorschau**. Bis hierhin ändert sich keine Seite.
 

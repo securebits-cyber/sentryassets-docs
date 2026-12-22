@@ -11,7 +11,7 @@ sidebar:
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
-<Badge text="Pro" variant="note" /> This feature is part of the Pro edition and above. The [IT documentation](/en/guides/it-dokumentation/) itself is part of every edition.
+<Badge text="Pro" variant="note" /> This feature is part of the Pro edition and above. The [IT documentation](/en/guides/it-dokumentation/) itself is part of every edition. Only with a purchased license key for Pro or Enterprise, not in the trial: this connection exchanges data with other systems.
 
 SentryAssets reads a service by itself on a schedule and writes the result as tables into exactly one section of one page. A new version appears only when something has changed. Under **Versions** you see when an access rule changed, for example.
 
@@ -28,7 +28,7 @@ For any other system, a script in your network delivers: [External sources](/en/
 
 1. In the service, create an account that can only read, and a token for it: [NetBird](#netbird), [Authentik](#authentik).
 
-2. Open **Settings › External sources** and choose **Connect service**. Enter name, address and token. You can copy the address from the browser. If the certificate of the service comes from your own CA, add the CA in PEM format.
+2. Open **Settings › External sources**. Under **Connections** every service is a tile with its logo, the number of its connections and the state that needs attention first; **All**, **Network**, **Identity** and **Own** filter them. Choose the tile of the service and then **Connect service**. Enter name, address and token. You can copy the address from the browser. If the certificate of the service comes from your own CA, add the CA in PEM format.
 
 3. Choose **Connect and read**. SentryAssets reads the service at once and shows a **preview**. No page has changed so far.
 

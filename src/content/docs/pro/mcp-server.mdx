@@ -11,7 +11,7 @@ sidebar:
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
-<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro.
+<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Nur mit einem gekauften Lizenzschlüssel für Pro oder Enterprise, nicht im Testzeitraum: Diese Anbindung tauscht Daten mit anderen Systemen aus.
 
 Das **Model Context Protocol** (MCP) ist ein offenes Protokoll, über das ein KI-Programm auf Ihrem Rechner andere Anwendungen nutzt. Der MCP-Server von SentryAssets lässt es Assets und Dokumentation nachschlagen und, wenn Sie das erlauben, Texte für die [IT-Dokumentation](/guides/it-dokumentation/) vorschlagen.
 
@@ -37,15 +37,23 @@ Eine Verbindung einrichten dürfen Administration, ISB und Bearbeiter; das läss
 
 <Steps>
 
-1. Öffnen Sie **Einstellungen › MCP-Server**, bestätigen Sie Ihre Anmeldung und wählen Sie **Verbindung einrichten**.
+1. Öffnen Sie **Einstellungen › MCP-Server** und wählen Sie unter **Verbindungsarten** die Kachel, die zu Ihrem Programm passt (siehe Tabelle unten). Darunter stehen die Schritte für diese Art und Ihre Verbindungen dieser Art. Bestätigen Sie Ihre Anmeldung und wählen Sie **Verbindung einrichten**.
 
 2. Geben Sie der Verbindung einen Namen und wählen Sie den Zugriff: **Nur lesen** oder **Lesen und schreiben (mit Freigabe)**.
 
 3. Wählen Sie, bis zu welcher Vertraulichkeit das Programm Dokumente lesen darf. Höher eingestufte sieht es nicht, auch nicht ihren Titel.
 
-4. Kopieren Sie **Adresse** und **Token** in das KI-Programm. Das Token wird nicht noch einmal angezeigt. Manche Programme fragen nach einer Kopfzeile oder lesen eine Konfigurationsdatei; für beides zeigt SentryAssets den fertigen Eintrag.
+4. Kopieren Sie, was die Art verlangt, in das KI-Programm. Das Token wird nicht noch einmal angezeigt.
 
 </Steps>
+
+| Kachel | Für | Was Sie eintragen |
+|---|---|---|
+| KI-Programm auf dem Rechner | Programme mit Erweiterungen (MCPB) | Das Token in der Erweiterung; die Adresse steht schon darin. Siehe [Installation nur im Firmennetz](#installation-nur-im-firmennetz). |
+| Über HTTPS | Programme, die einen entfernten MCP-Server über seine Adresse einbinden | Adresse und Token, auf Wunsch als Kopfzeile `Authorization` |
+| Kommandozeile | Programme in der Kommandozeile oder im Editor mit Konfigurationsdatei | Den fertigen Eintrag für die Konfigurationsdatei, samt Token. Die Datei darf nur für Sie lesbar sein und gehört in keine Versionsverwaltung. |
+
+Jede Kachel zeigt, wie viele Verbindungen Sie von dieser Art haben, und den Stand, der zuerst Aufmerksamkeit braucht. Verbindungen von vor dieser Einteilung stehen unter **Über HTTPS**.
 
 Jede Person hat höchstens zehn Verbindungen. Ein Token gilt höchstens 365 Tage, ohne andere Angabe 90. Es endet früher, wenn das Konto gesperrt wird oder sich Passwort oder zweiter Faktor ändern, und es ruht, solange sich die Person länger als 30 Tage nicht an SentryAssets angemeldet hat.
 
@@ -55,7 +63,7 @@ Manche KI-Programme verbinden sich über die Rechner ihres Anbieters. Eine Insta
 
 <Steps>
 
-1. Laden Sie sie unter **Einstellungen › MCP-Server** mit **Erweiterung herunterladen**.
+1. Wählen Sie unter **Einstellungen › MCP-Server** die Kachel **KI-Programm auf dem Rechner** und laden Sie die Erweiterung mit **Erweiterung herunterladen**.
 
 2. Installieren Sie die Datei `sentryassets.mcpb` im KI-Programm, sofern es dieses Format unterstützt.
 

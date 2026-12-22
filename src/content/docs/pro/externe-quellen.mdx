@@ -11,7 +11,7 @@ sidebar:
 
 import { Aside, Badge, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition.
+<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition. Nur mit einem gekauften Lizenzschlüssel für Pro oder Enterprise, nicht im Testzeitraum: Diese Anbindung tauscht Daten mit anderen Systemen aus.
 
 Regeln einer Firewall, Zugriffsrechte eines VPN oder die Konfiguration eines Switches stehen in anderen Systemen. NetBird und Authentik [liest SentryAssets selbst](/pro/dienste-anbinden/); für alle übrigen gibt es diesen Weg. Mit einer **externen Quelle** hält ein Skript in Ihrem Netz solche Teile der Dokumentation aktuell: Es liest das System aus und liefert das Ergebnis als Markdown an genau einen Abschnitt einer Seite. Welches System das ist, spielt keine Rolle. Die Zugangsdaten dafür bleiben bei Ihrem Skript; SentryAssets speichert sie nicht.
 
@@ -19,7 +19,7 @@ Regeln einer Firewall, Zugriffsrechte eines VPN oder die Konfiguration eines Swi
 
 <Steps>
 
-1. Öffnen Sie **Einstellungen › Externe Quellen** und bestätigen Sie dort Ihre Anmeldung. Von einer Seite aus führt die Karte **Externe Quellen** mit **Skript einrichten** an dieselbe Stelle, die Seite ist dann schon gewählt.
+1. Öffnen Sie **Einstellungen › Externe Quellen**, wählen Sie unter **Anbindungen** die Kachel **Eigenes Skript** und bestätigen Sie dort Ihre Anmeldung. Von einer Seite aus führt die Karte **Externe Quellen** mit **Skript einrichten** an dieselbe Stelle, die Seite ist dann schon gewählt.
 
 2. Wählen Sie **Skript einrichten**, die Seite, einen Namen und den Abstand, in dem Sie Lieferungen erwarten. Das Token gilt höchstens 365 Tage.
 

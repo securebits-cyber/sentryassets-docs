@@ -11,7 +11,7 @@ sidebar:
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
-<Badge text="Pro" variant="note" /> This feature is available from the Pro edition.
+<Badge text="Pro" variant="note" /> This feature is available from the Pro edition. Only with a purchased license key for Pro or Enterprise, not in the trial: this connection exchanges data with other systems.
 
 The **Model Context Protocol** (MCP) is an open protocol through which an AI program on your computer uses other applications. The MCP server of SentryAssets lets it look up assets and documentation and, if you allow it, propose texts for the [IT documentation](/en/guides/it-dokumentation/).
 
@@ -37,15 +37,23 @@ Administration, ISO and editors may set up a connection; this can be [changed pe
 
 <Steps>
 
-1. Open **Settings › MCP server**, confirm your sign-in and choose **Set up connection**.
+1. Open **Settings › MCP server** and choose the tile under **Ways to connect** that fits your program (see the table below). Below it are the steps for that way and your connections of that kind. Confirm your sign-in and choose **Set up connection**.
 
 2. Name the connection and choose the access: **Read only** or **Read and write (with approval)**.
 
 3. Choose up to which confidentiality the program may read documents. It does not see those with a higher classification, not even their title.
 
-4. Copy **Address** and **Token** into the AI program. The token is not shown again. Some programs ask for a header or read a configuration file; SentryAssets shows the finished entry for both.
+4. Copy what the way asks for into the AI program. The token is not shown again.
 
 </Steps>
+
+| Tile | For | What you enter |
+|---|---|---|
+| AI program on the computer | Programs with extensions (MCPB) | The token in the extension; the address is already in it. See [Installation inside the company network only](#installation-inside-the-company-network-only). |
+| Over HTTPS | Programs that add a remote MCP server by its address | Address and token, as the header `Authorization` if asked |
+| Command line | Programs on the command line or in an editor with a configuration file | The finished entry for the configuration file, token included. Only you may be able to read the file, and it does not belong in version control. |
+
+Every tile shows how many connections of that kind you have, and the state that needs attention first. Connections from before this split are listed under **Over HTTPS**.
 
 Every person has at most ten connections. A token is valid for 365 days at most, for 90 unless you say otherwise. It ends earlier when the account is locked or its password or second factor changes, and it rests while the person has not signed in to SentryAssets for more than 30 days.
 
@@ -55,7 +63,7 @@ Some AI programs connect through the computers of their provider. They do not fi
 
 <Steps>
 
-1. Download it under **Settings › MCP server** with **Download extension**.
+1. Under **Settings › MCP server**, choose the tile **AI program on the computer** and download the extension with **Download extension**.
 
 2. Install the file `sentryassets.mcpb` in the AI program if it supports this format.
 
