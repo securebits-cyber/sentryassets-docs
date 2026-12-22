@@ -1,6 +1,6 @@
 ---
 title: Recording and importing assets
-description: Find assets in the list, create one or several at once, edit them, print labels, export them as CSV, import them from GLPI and delete them.
+description: Find assets in the list, create one or several at once, edit them, print labels, export them as CSV, import them from GLPI and Snipe-IT and delete them.
 head:
   - tag: title
     content: Recording and importing assets | SentryAssets Docs
@@ -97,7 +97,7 @@ A click on an asset opens its page. At the top are the lifecycle, a note such as
 
 | Tab | Content |
 |---|---|
-| **Overview** | **Profile** with device class, type, inventory number, location, owner, cost center, system, **Last seen**, **Recorded on** and **Captured by** (person, agent or system, for imports the origin such as “GLPI · Network devices 42”); plus **Protection requirement** with **Overall (maximum)**, **Technical details**, **Category fields**, **Suppliers**, **State** and **Picture** |
+| **Overview** | **Profile** with device class, type, inventory number, location, owner, cost center, system, **Last seen**, **Recorded on** and **Captured by** (person, agent or system, for imports the origin such as “GLPI · Network devices 42” or “Snipe-IT · Asset 17”); plus **Protection requirement** with **Overall (maximum)**, **Technical details**, **Category fields**, **Suppliers**, **State** and **Picture** |
 | **Health** | What the agent reports: processor, memory, disks, graphics and network with throughput, plus the **Security state** (disk encryption, antivirus, firewall, automatic updates, Secure Boot, screen lock). Only for roles allowed to see agents. |
 | **Software** | Installed software as the agent reports it |
 | **Relations** | What the asset depends on, runs on and belongs to |
@@ -210,15 +210,17 @@ In the asset list, choose **Export CSV**. The file holds every asset that matche
 - The file is UTF-8 with semicolons, as Excel opens it. Cells a spreadsheet would run as a formula start with an apostrophe.
 - At most 10,000 assets per export. Every export is recorded in the audit log.
 
-## Importing from GLPI
+## Importing from GLPI or Snipe-IT
 
-If you move from GLPI to SentryAssets, take the devices over with GLPI's CSV exports. There is no other CSV template for assets.
+If you move from GLPI or Snipe-IT to SentryAssets, take the devices over with their CSV exports. There is no other CSV template for assets.
+
+### From GLPI
 
 <Steps>
 
 1. In GLPI, export a list such as “Network devices” via “Export › CSV”. Show the columns you want to take over there; the “Name” column is required.
 
-2. In the asset list, choose **Import from GLPI**.
+2. In the asset list, choose **Import** and, under **Source**, **GLPI**.
 
 3. Under **List in GLPI**, choose the kind of list: **Network devices**, **Computers**, **Monitors**, **Printers**, **Phones**, **Devices** or **Other**.
 
@@ -236,7 +238,33 @@ If you move from GLPI to SentryAssets, take the devices over with GLPI's CSV exp
 
 Name, type, location, manufacturer, model, serial number, inventory number, MAC address, comment and, where the category has the field, the firmware are taken over. What SentryAssets does not take over, the dialog names under “Not imported”. Either everything is created or nothing.
 
-Existing assets stay unchanged. SentryAssets recognises a device imported before by its GLPI ID, otherwise by inventory or serial number; it counts as **Existing** and is skipped. Afterwards the profile shows where it came from under **Origin**.
+### From Snipe-IT
+
+<Steps>
+
+1. In Snipe-IT, choose **Reports › Custom Asset Report**. Tick at least **ID**, **Asset Tag**, **Model**, **Category** and **Status**, plus whatever you want to take over: **Asset Name**, **Manufacturer**, **Serial**, **Purchase Date**, **Warranty**, **Location**, **Notes** and own fields such as **MAC Address** or **Operating System**. Generate the report; Snipe-IT downloads a CSV file.
+
+2. In the asset list, choose **Import** and, under **Source**, **Snipe-IT**.
+
+3. Under **CSV export**, choose the file. SentryAssets checks it and shows how many rows are new, already there or invalid.
+
+4. Under **Category in Snipe-IT → category**, map each category to a category of SentryAssets. Common names such as “Laptops”, “Desktops” or “Mobile Phones” are proposed already.
+
+5. Under **Status → lifecycle**, check the proposals. Devices checked out (“deployed”) count as in use, ready and pending ones as planned, archived ones as retired.
+
+6. Under **Location**, choose for each location an existing one, **Create (1 level)** or **No location**. Snipe-IT names a location only, not its parents; if yours sits deeper in the tree, choose it there.
+
+7. Check the rows and the **Note** on invalid ones. Then choose **Create … assets**.
+
+</Steps>
+
+SentryAssets takes over asset name, asset tag as inventory number, model, category, manufacturer, serial number, location, status, notes and the MAC address; purchase date, warranty end and operating system where the category has these fields. Assets without a name are named after model and asset tag, such as “Example Book 14 A-0017”. Company, cost, supplier and persons are not taken over.
+
+A file takes up to 1,000 assets. If you have more, filter the report in Snipe-IT, for instance by location or category, and import one after the other.
+
+### Duplicates and origin
+
+Existing assets stay unchanged. SentryAssets recognises a device imported before by its ID in GLPI or Snipe-IT, otherwise by inventory or serial number; it counts as **Existing** and is skipped. Afterwards the profile shows where it came from under **Origin**.
 
 ## Deleting an asset
 
@@ -278,7 +306,7 @@ SentryAssets refuses to delete while something still needs the asset:
 - Name at most 200 characters, inventory number at most 50, host name at most 253, serial number, manufacturer and model at most 100 each, notes at most 10,000 characters.
 - Creating several: 1 to 100 assets at once. Bulk edit and labels: at most 100 assets.
 - CSV export: at most 10,000 assets.
-- GLPI import: file up to 700 kB, at most 1,000 rows and 100 columns, at most 200 different types, statuses or locations; at most 500 new locations per import and 2,000 in all.
+- Import from GLPI and Snipe-IT: file up to 700 kB, at most 1,000 rows and 100 columns, at most 200 different types, statuses or locations; at most 500 new locations per import and 2,000 in all.
 - Picture: JPEG or PNG up to 2 MB, at most 4096 pixels per side; one picture per asset.
 - PIN and PUK: one PIN and one PIN2 (4 to 8 digits) and one PUK and one PUK2 (8 digits) per SIM card; at most 10 displays per minute and person.
 
@@ -293,8 +321,10 @@ SentryAssets refuses to delete while something still needs the asset:
 - **“You lack the permission for this. You change and create assets only at your locations …”** Choose a location where you may write, or contact the administration.
 - **“The category requires an inventory number. It can be changed but not removed.”** Enter a number or keep the current one.
 - **“Too many assets for one export. Please narrow the search or filter.”** Export in parts, for example per category or location.
-- **“The file has no "Name" column.”** Show the column in the GLPI list and export again.
-- **“The file is neither UTF-8 nor Windows-1252.”** Export the list from GLPI again and upload that file.
+- **“The file has no "Name" column …”** Show the column in the GLPI list and export again. For Snipe-IT, tick **Asset Name** or **Asset Tag** in the report.
+- **“The file has more than 1,000 rows. Split it up.”** Filter the report or list, for instance by location or category, and import one after the other; assets taken over before are skipped.
+- **Purchase date: invalid** (Snipe-IT) The date is not written as YYYY-MM-DD in the file. Generate the report in Snipe-IT again and upload it unchanged; opened and saved in a spreadsheet, the format changes.
+- **“The file is neither UTF-8 nor Windows-1252.”** Export the list from GLPI or Snipe-IT again and upload that file.
 - **“the category requires fields the import does not fill; choose another one”** Map the type to a category without required fields and add the fields later.
 - **“"Unassigned" is for discovery findings”** Choose another category for the type.
 - **“An asset of the file was created meanwhile. Nothing was imported; check again.”** Upload the file again; the new asset then counts as existing.
