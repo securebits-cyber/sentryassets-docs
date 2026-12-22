@@ -20,6 +20,7 @@ The web UI uses a REST API under `https://<SA_UI_HOST>/api/v1/…`. That API is 
 | Status token | report states from an existing monitoring | only `POST /api/v1/status-reports`; no reading, no changes |
 | SCIM token ([Pro](/en/pro/scim/)) | provision users and groups from the identity provider | end access and lower roles, never grant |
 | Source token ([Pro](/en/pro/externe-quellen/)) | deliver a section of the IT documentation | only `PUT /api/v1/enterprise/doc-source-content`; replaces exactly one section, no reading |
+| MCP token ([Pro](/en/pro/mcp-server/)) | connect an AI program | only `POST /api/v1/enterprise/mcp`; reads with the rights of the person up to the chosen confidentiality, writes proposals only |
 
 Every token has 256 bits, is shown once, stored as a hash, expires after a year at most, can be revoked and has rate limits of its own.
 

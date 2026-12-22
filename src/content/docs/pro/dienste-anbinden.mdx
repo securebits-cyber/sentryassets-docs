@@ -1,0 +1,111 @@
+---
+title: Dienste anbinden
+description: Mit Pro liest SentryAssets NetBird und Authentik nach Zeitplan selbst aus und hält daraus einen Abschnitt der IT-Dokumentation aktuell, mit Vorschau und einem Konto, das nur lesen darf.
+head:
+  - tag: title
+    content: 'NetBird und Authentik automatisch dokumentieren | SentryAssets Docs'
+sidebar:
+  label: Dienste anbinden
+  order: 8
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+
+<Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro. Die [IT-Dokumentation](/guides/it-dokumentation/) selbst gibt es in jeder Edition. Nur mit einem gekauften Lizenzschlüssel für Pro oder Enterprise, nicht im Testzeitraum: Diese Anbindung tauscht Daten mit anderen Systemen aus.
+
+SentryAssets liest einen Dienst nach Zeitplan selbst aus und schreibt das Ergebnis als Tabellen in genau einen Abschnitt einer Seite. Eine neue Fassung entsteht nur, wenn sich etwas geändert hat. Unter **Versionen** sehen Sie so, wann sich etwa eine Zugriffsregel geändert hat.
+
+| Dienst | Gelesen über | Was in der Dokumentation steht |
+|---|---|---|
+| [NetBird](#netbird) | MCP-Server des Dienstes | Regeln, Netze und Ressourcen, Routing-Peers, Exit Nodes, Routen, Posture-Checks |
+| [Authentik](#authentik) | API | Anwendungen und ihre Anmeldung, wer sie erreicht, Berechtigungen, Quellen für Konten, Outposts |
+
+Für jedes andere System liefert ein Skript in Ihrem Netz: [Externe Quellen](/pro/externe-quellen/).
+
+## Dienst anbinden
+
+<Steps>
+
+1. Legen Sie im Dienst ein Konto an, das nur lesen darf, und erzeugen Sie ein Token dafür: [NetBird](#netbird), [Authentik](#authentik).
+
+2. Öffnen Sie **Einstellungen › Externe Quellen**. Unter **Anbindungen** steht jeder Dienst als Kachel mit Logo, der Zahl seiner Verbindungen und dem Stand, der zuerst Aufmerksamkeit braucht; **Alle**, **Netzwerk**, **Identität** und **Eigene** filtern sie. Wählen Sie die Kachel des Dienstes und dann **Dienst anbinden**. Tragen Sie Name, Adresse und Token ein. Die Adresse können Sie aus dem Browser übernehmen. Stammt das Zertifikat des Dienstes von einer eigenen CA, fügen Sie sie im PEM-Format hinzu.
+
+3. Wählen Sie **Verbinden und lesen**. SentryAssets liest den Dienst sofort und zeigt eine **Vorschau**. Bis hierhin ändert sich keine Seite.
+
+4. Wählen Sie eine vorhandene Seite oder **Neue Seite anlegen** mit Titel und Bereich. Die neue Seite entsteht erst beim Speichern und ist vertraulich, sofern Sie diese Stufe vergeben dürfen. Wählen Sie dann den Abstand, täglich, wöchentlich oder monatlich, und dann **Auf die Seite übernehmen**. Der Abschnitt kommt an das Ende der Seite; Sie dürfen ihn samt seinen beiden Kennzeichen verschieben.
+
+</Steps>
+
+Für NetBird passt die Vorlage **Zugriffe und Netze im VPN** im Bereich **Netzwerk**: Ihr letzter Abschnitt heißt **Aktueller Stand**, dort steht das Gelesene ohne weiteres Zutun.
+
+<Aside type="caution">
+Die Tabellen zeigen, wer was erreicht. Stufen Sie die Seite mindestens als vertraulich ein: Wer sie lesen darf, liest auch den Abschnitt.
+</Aside>
+
+## NetBird
+
+Nötig ist NetBird ab Version 0.83.0; ältere Versionen haben keinen MCP-Server.
+
+<Steps>
+
+1. Legen Sie unter **Team › Service Users** einen Service User mit der Rolle **Auditor** an. Die Rolle liest alles und ändert nichts.
+
+2. Erzeugen Sie für ihn ein Access Token und notieren Sie sich den Ablauf. Danach braucht SentryAssets ein neues.
+
+3. Betreiben Sie NetBird selbst, schalten Sie den MCP-Server im Management-Dienst mit `NB_MCP_ENABLED=true` ein.
+
+</Steps>
+
+Die Adresse ist bei NetBird Cloud `https://api.netbird.io`, sonst die Ihres eigenen Servers.
+
+SentryAssets fragt nie Benutzer, Setup-Keys oder Ereignisse ab. Namen einzelner Geräte stehen nur dort, wo eine Regel, ein Routing-Peer oder ein Exit Node das Gerät selbst nennt.
+
+## Authentik
+
+Nötig ist Authentik ab Version 2025.12. Erst seitdem lässt sich prüfen, ob das Konto alles Nötige lesen darf.
+
+<Steps>
+
+1. Legen Sie unter **Directory › Roles** eine Rolle an und weisen Sie ihr auf dem Reiter **Assigned global permissions** diese Rechte zu. Im Dialog **Select permissions to assign** finden Sie sie über die Suche nach „Can view“. Authentik übersetzt diese Namen nicht.
+
+   | Recht | Gruppe |
+   | --- | --- |
+   | Can view Application | authentik Core |
+   | Can view Application Entitlement | authentik Core |
+   | Can view provider | authentik Core |
+   | Can view source | authentik Core |
+   | Can view Outpost | authentik Outpost |
+   | Can view Policy Binding | authentik Policies |
+
+2. Legen Sie unter **Directory › Users** einen Service Account an und weisen Sie ihm die Rolle zu. Das dabei angezeigte Passwort ist nicht das Token.
+
+3. Erzeugen Sie unter **Directory › Tokens and App passwords** ein Token für ihn, mit dem Intent **API Token** und abgewähltem **Expiring**. Sonst wechselt Authentik den Schlüssel nach kurzer Zeit.
+
+</Steps>
+
+Fehlt ein Recht, liest SentryAssets nichts, statt eine unvollständige Liste zu dokumentieren. Client-Secrets, Tokens und Ausdrücke von Richtlinien übernimmt es nie, einzelne Benutzer zählt es nur. Vor Version 2026.11 nennt Authentik ausgeblendete Anwendungen nicht; der Text weist darauf hin.
+
+## Im Blick behalten
+
+Die Liste **Angebundene Dienste** zeigt Stand, letzte Lesung, Seite und die Person, in deren Namen gespeichert wird.
+
+| Stand | Bedeutung |
+|---|---|
+| **Seite wählen** | Gelesen, aber noch ohne Seite. Ohne Seite löscht SentryAssets den gelesenen Text nach sieben Tagen. |
+| **Aktuell** | Der Abschnitt entspricht der letzten Lesung. |
+| **Gelesen** | Der neue Text kommt in den nächsten Minuten auf die Seite, mit **Jetzt übernehmen** sofort. |
+| **Fehler** | Das Lesen hat nicht geklappt, der Grund steht dabei. SentryAssets versucht es weiter, zuerst nach einer Stunde. |
+| **Angehalten** | Die Seite nimmt den Abschnitt nicht an, etwa weil die Person kein Recht mehr hat. **Übernehmen** speichert ab dann in Ihrem Namen und setzt einen fehlenden Abschnitt wieder ein. |
+
+Scheitert das Lesen, bleibt der bisherige Text stehen. Nach dem zweiten Fehlschlag in Folge erscheint ein Eintrag unter **Aufgaben**.
+
+**Dienst löschen** entfernt das Token aus SentryAssets und den Abschnitt aus der Seite; frühere Fassungen bleiben. Löschen Sie das Token danach auch im Dienst.
+
+## Rechte und Sicherheit
+
+- Einrichten dürfen **Administrator** und **Informationssicherheit**; die Administration kann das Recht [anders vergeben](/pro/rollen-anpassen/). Wer die Seite wählt, muss sie bearbeiten dürfen; gespeichert wird mit den Rechten dieser Person.
+- SentryAssets liest nur. Es ruft bei NetBird ausschließlich fest benannte lesende Werkzeuge auf und bei Authentik nur `GET`. Den eigentlichen Schutz gibt das Konto ohne Schreibrechte.
+- Das Token wird verschlüsselt gespeichert, nie wieder angezeigt und erneut verlangt, wenn sich Dienst, Adresse oder CA ändern.
+- Verbindungen baut nur der Job-Worker auf, über TLS 1.3 mit Zertifikatsprüfung und ohne Umleitungen. Erlaubt sind von Haus aus private Netze und das Internet; enger wird es mit [`SA_DOC_SERVICE_ALLOWED_NETWORKS`](/reference/konfiguration/).
+- Ist die Seite Nachweis einer Anforderung, zählt eine Änderung wie jede neue Fassung: Eine Freigabe der Umsetzung muss danach neu erteilt werden.
+- Höchstens 20 Dienste, jeder füllt eine Seite. Im Übungsmandanten gibt es sie nicht.
