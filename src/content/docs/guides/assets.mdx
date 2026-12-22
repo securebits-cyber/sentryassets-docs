@@ -1,6 +1,6 @@
 ---
 title: Assets erfassen und importieren
-description: Assets in der Liste finden, einzeln oder mehrfach anlegen, bearbeiten, Etiketten drucken, als CSV exportieren, aus GLPI und Snipe-IT importieren und löschen.
+description: Assets in der Liste finden, einzeln oder mehrfach anlegen, bearbeiten, Etiketten drucken, als CSV exportieren, aus GLPI, Snipe-IT oder einer Tabelle importieren und löschen.
 head:
   - tag: title
     content: Assets erfassen und importieren | SentryAssets Docs
@@ -210,9 +210,9 @@ Wählen Sie in der Asset-Liste **CSV exportieren**. Die Datei enthält alle Asse
 - Die Datei ist UTF-8 mit Semikolon, wie Excel sie öffnet. Zellen, die eine Tabellenkalkulation als Formel ausführen würde, beginnen mit einem Apostroph.
 - Höchstens 10 000 Assets je Export. Jeder Export steht im Audit-Log.
 
-## Aus GLPI oder Snipe-IT importieren
+## Importieren aus GLPI, Snipe-IT oder einer Tabelle
 
-Wechseln Sie von GLPI oder Snipe-IT zu SentryAssets, übernehmen Sie die Geräte über deren CSV-Exporte. Eine andere CSV-Vorlage für Assets gibt es nicht.
+Wechseln Sie von GLPI oder Snipe-IT zu SentryAssets, übernehmen Sie die Geräte über deren CSV-Exporte. Führen Sie Ihren Bestand bisher in Excel oder einer anderen Tabelle, laden Sie diese hoch und ordnen Sie die Spalten selbst zu. Eine feste Vorlage brauchen Sie dafür nicht.
 
 ### Aus GLPI
 
@@ -262,9 +262,35 @@ Wechseln Sie von GLPI oder Snipe-IT zu SentryAssets, übernehmen Sie die Geräte
 
 Eine Datei nimmt bis zu 1 000 Assets. Haben Sie mehr, filtern Sie den Bericht in Snipe-IT etwa nach Standort oder Kategorie und importieren Sie nacheinander.
 
+### Aus einer Tabelle (Excel oder CSV)
+
+<Steps>
+
+1. Legen Sie die Tabelle so an, dass jede Zeile ein Asset ist und die erste Zeile die Spalten nennt. Eine Spalte für den Namen oder die Inventarnummer ist Pflicht. Speichern Sie sie als Excel-Datei (.xlsx) oder als CSV-Datei.
+
+2. Wählen Sie in der Asset-Liste **Importieren** und unter **Herkunft** **Tabelle (Excel oder CSV)**.
+
+3. Wählen Sie unter **Datei (Excel oder CSV)** die Datei.
+
+4. Prüfen Sie unter **Spalte → Feld**, welches Feld jede Spalte füllt. Übliche Überschriften wie „Hersteller“, „Seriennummer“ oder „Serial Number“ sind schon zugeordnet. Spalten, die Sie nicht brauchen, stellen Sie auf **Nicht übernehmen**. Jedes Feld nimmt nur eine Spalte.
+
+5. Ordnen Sie unter **Kategorie in der Tabelle → Kategorie** jeder Kategorie eine Kategorie von SentryAssets zu. Ohne Spalte für die Kategorie wählen Sie eine für alle Zeilen.
+
+6. Prüfen Sie unter **Status → Lebenszyklus** die Vorschläge und wählen Sie unter **Standort** je Standort einen vorhandenen, **Neu anlegen** oder **Kein Standort**. Ebenen eines Standorts trennen Sie in der Tabelle mit „>“, etwa „Zentrale > Gebäude A > Serverraum“.
+
+7. Prüfen Sie die Zeilen und den **Hinweis** zu fehlerhaften. Wählen Sie dann **… Assets anlegen**.
+
+</Steps>
+
+Übernommen werden Name, Inventarnummer, Kategorie, Lebenszyklus, Standort, Hersteller, Modell, Seriennummer, MAC-Adresse, Hostname und Notiz; Firmware, Kaufdatum, Garantieende und Betriebssystem, wo die Kategorie diese Felder hat. Assets ohne Namen heißen nach Modell und Inventarnummer.
+
+- Daten stehen als JJJJ-MM-TT, als TT.MM.JJJJ oder als Datum von Excel in der Zelle.
+- Aus einer Excel-Datei liest SentryAssets nur das erste Tabellenblatt. Formeln rechnet es nicht nach, sondern nimmt das Ergebnis, das Excel zuletzt gespeichert hat.
+- Auch eine Datei aus dem CSV-Export von SentryAssets lässt sich so einlesen; ihre Spalten sind schon zugeordnet.
+
 ### Doppelte und Herkunft
 
-Vorhandene Assets bleiben unverändert. Ein schon importiertes Gerät erkennt SentryAssets an seiner ID in GLPI oder Snipe-IT, sonst an Inventar- oder Seriennummer; es gilt als **Vorhanden** und wird übersprungen. Die Herkunft steht danach im Steckbrief unter **Herkunft**.
+Vorhandene Assets bleiben unverändert. Ein schon importiertes Gerät erkennt SentryAssets an seiner ID in GLPI oder Snipe-IT, sonst an Inventar- oder Seriennummer; eine Tabelle nennt keine ID, Geräte daraus erkennt es nur an Inventar- oder Seriennummer; es gilt als **Vorhanden** und wird übersprungen. Die Herkunft steht danach im Steckbrief unter **Herkunft**.
 
 ## Asset löschen
 
@@ -306,7 +332,7 @@ SentryAssets lehnt das Löschen ab, solange noch etwas das Asset braucht:
 - Name höchstens 200 Zeichen, Inventarnummer höchstens 50, Hostname höchstens 253, Seriennummer, Hersteller und Modell je höchstens 100, Notizen höchstens 10 000 Zeichen.
 - Mehrfachanlage: 1 bis 100 Assets auf einmal. Massenbearbeitung und Etiketten: höchstens 100 Assets.
 - CSV-Export: höchstens 10 000 Assets.
-- Import aus GLPI und Snipe-IT: Datei bis 700 kB, höchstens 1 000 Zeilen und 100 Spalten, höchstens 200 verschiedene Typen, Status oder Standorte; je Import höchstens 500 neue Standorte, insgesamt höchstens 2 000.
+- Import aus GLPI, Snipe-IT und Tabellen: Datei bis 700 kB, eine Excel-Datei entpackt bis 8 MB je Tabellenblatt, höchstens 1 000 Zeilen und 100 Spalten, höchstens 200 verschiedene Typen, Status oder Standorte; je Import höchstens 500 neue Standorte, insgesamt höchstens 2 000.
 - Bild: JPEG oder PNG bis 2 MB, höchstens 4096 Pixel je Seite; ein Bild je Asset.
 - PIN und PUK: je SIM-Karte eine PIN und eine PIN2 (4 bis 8 Ziffern) sowie eine PUK und eine PUK2 (8 Ziffern); höchstens 10 Anzeigen je Minute und Person.
 
@@ -321,10 +347,12 @@ SentryAssets lehnt das Löschen ab, solange noch etwas das Asset braucht:
 - **„Dafür fehlt Ihnen die Berechtigung. Assets ändern und anlegen Sie nur an Ihren Standorten …“** Wählen Sie einen Standort, an dem Sie schreiben dürfen, oder wenden Sie sich an die Administration.
 - **„Die Kategorie verlangt eine Inventarnummer. Sie lässt sich ändern, aber nicht leeren.“** Tragen Sie eine Nummer ein oder lassen Sie die bisherige stehen.
 - **„Zu viele Assets für einen Export. Bitte grenzen Sie Suche oder Filter ein.“** Exportieren Sie in Teilen, etwa je Kategorie oder Standort.
-- **„Die Datei hat keine Spalte „Name“ …“** Blenden Sie die Spalte in der Liste von GLPI ein und exportieren Sie erneut. Bei Snipe-IT kreuzen Sie im Bericht **Asset Name** oder **Asset Tag** an.
+- **„Die Datei hat keine Spalte „Name“ …“** Blenden Sie die Spalte in der Liste von GLPI ein und exportieren Sie erneut. Bei Snipe-IT kreuzen Sie im Bericht **Asset Name** oder **Asset Tag** an. Bei einer Tabelle ordnen Sie unter **Spalte → Feld** eine Spalte dem Namen oder der Inventarnummer zu.
 - **„Die Datei hat mehr als 1 000 Zeilen. Teilen Sie sie auf.“** Filtern Sie den Bericht oder die Liste, etwa nach Standort oder Kategorie, und importieren Sie nacheinander; schon übernommene Assets werden übersprungen.
 - **Kaufdatum: ungültig** (Snipe-IT) Das Datum steht nicht als JJJJ-MM-TT in der Datei. Erzeugen Sie den Bericht in Snipe-IT erneut und laden Sie ihn unverändert hoch; geöffnet und gespeichert in einer Tabellenkalkulation ändert sich das Format.
-- **„Die Datei ist weder UTF-8 noch Windows-1252.“** Exportieren Sie die Liste erneut aus GLPI oder Snipe-IT und laden Sie diese Datei hoch.
+- **Kaufdatum: ungültig** (Tabelle) Schreiben Sie das Datum als JJJJ-MM-TT oder TT.MM.JJJJ, oder formatieren Sie die Zellen in Excel als Datum.
+- **„Die Excel-Datei ist entpackt zu groß. …“** Kopieren Sie nur die Spalten und Zeilen der Assets in eine neue Datei, ohne Bilder und weitere Tabellenblätter, und laden Sie diese hoch.
+- **„Die Datei ist weder UTF-8 noch Windows-1252.“** Exportieren Sie die Liste erneut aus GLPI oder Snipe-IT und laden Sie diese Datei hoch. Eine Tabelle speichern Sie als „CSV UTF-8“ oder als Excel-Datei.
 - **„die Kategorie verlangt Felder, die der Import nicht füllt; wählen Sie eine andere“** Ordnen Sie den Typ einer Kategorie ohne Pflichtfelder zu und ergänzen Sie die Felder später.
 - **„„Nicht zugeordnet“ ist für Funde der Discovery“** Wählen Sie für den Typ eine andere Kategorie.
 - **„Ein Asset aus der Datei wurde inzwischen angelegt. Es wurde nichts übernommen; prüfen Sie erneut.“** Laden Sie die Datei erneut; das neue Asset gilt dann als vorhanden.
