@@ -1,9 +1,9 @@
 ---
 title: Dienste anbinden
-description: Mit Pro liest SentryAssets NetBird und Authentik nach Zeitplan selbst aus und hält daraus einen Abschnitt der IT-Dokumentation aktuell, mit Vorschau und einem Konto, das nur lesen darf.
+description: Mit Pro liest SentryAssets NetBird, Authentik, FortiGate, OPNsense, UniFi Network und Proxmox Backup Server nach Zeitplan selbst aus und hält daraus einen Abschnitt der IT-Dokumentation aktuell, mit Vorschau und einem Konto, das nur lesen darf.
 head:
   - tag: title
-    content: 'NetBird und Authentik automatisch dokumentieren | SentryAssets Docs'
+    content: 'NetBird, Authentik, FortiGate und mehr automatisch dokumentieren | SentryAssets Docs'
 sidebar:
   label: Dienste anbinden
   order: 8
@@ -19,6 +19,10 @@ SentryAssets liest einen Dienst nach Zeitplan selbst aus und schreibt das Ergebn
 |---|---|---|
 | [NetBird](#netbird) | MCP-Server des Dienstes | Regeln, Netze und Ressourcen, Routing-Peers, Exit Nodes, Routen, Posture-Checks |
 | [Authentik](#authentik) | API | Anwendungen und ihre Anmeldung, wer sie erreicht, Berechtigungen, Quellen für Konten, Outposts |
+| [FortiGate](#fortigate) | API | Schnittstellen, Zonen, Routen, Adressen, Dienste, virtuelle IPs, Firewall-Richtlinien, IPsec |
+| [OPNsense](#opnsense) | API | Schnittstellen, VLANs, Gateways, Routen, Aliase, Firewall-Regeln, WireGuard, IPsec |
+| [UniFi Network](#unifi-network) | API | Geräte, Netze, WLANs, Firewall-Zonen und -Regeln, ACL-Regeln, WAN, VPN, RADIUS |
+| [Proxmox Backup Server](#proxmox-backup-server) | API | Datastores, Sync-, Verify- und Prune-Jobs, Remotes, Benachrichtigungsziele |
 
 Für jedes andere System liefert ein Skript in Ihrem Netz: [Externe Quellen](/pro/externe-quellen/).
 
@@ -26,9 +30,9 @@ Für jedes andere System liefert ein Skript in Ihrem Netz: [Externe Quellen](/pr
 
 <Steps>
 
-1. Legen Sie im Dienst ein Konto an, das nur lesen darf, und erzeugen Sie ein Token dafür: [NetBird](#netbird), [Authentik](#authentik).
+1. Legen Sie im Dienst ein Konto an, das nur lesen darf, und erzeugen Sie ein Token dafür: [NetBird](#netbird), [Authentik](#authentik), [FortiGate](#fortigate), [OPNsense](#opnsense), [UniFi Network](#unifi-network), [Proxmox Backup Server](#proxmox-backup-server).
 
-2. Öffnen Sie **Einstellungen › Externe Quellen**. Unter **Anbindungen** steht jeder Dienst als Kachel mit Logo, der Zahl seiner Verbindungen und dem Stand, der zuerst Aufmerksamkeit braucht; **Alle**, **Netzwerk**, **Identität** und **Eigene** filtern sie. Wählen Sie die Kachel des Dienstes und dann **Dienst anbinden**. Tragen Sie Name, Adresse und Token ein. Die Adresse können Sie aus dem Browser übernehmen. Stammt das Zertifikat des Dienstes von einer eigenen CA, fügen Sie sie im PEM-Format hinzu.
+2. Öffnen Sie **Einstellungen › Externe Quellen**. Unter **Anbindungen** steht jeder Dienst als Kachel mit Logo, der Zahl seiner Verbindungen und dem Stand, der zuerst Aufmerksamkeit braucht; **Alle**, **Netzwerk**, **Identität**, **Datensicherung** und **Eigene** filtern sie. Ein Hinweis darunter nennt die Inhaber der Marken. Wählen Sie die Kachel des Dienstes und dann **Dienst anbinden**. Tragen Sie Name, Adresse und Token ein. Die Adresse können Sie aus dem Browser übernehmen. Stammt das Zertifikat des Dienstes von einer eigenen CA, fügen Sie sie im PEM-Format hinzu.
 
 3. Wählen Sie **Verbinden und lesen**. SentryAssets liest den Dienst sofort und zeigt eine **Vorschau**. Bis hierhin ändert sich keine Seite.
 
@@ -85,6 +89,93 @@ Nötig ist Authentik ab Version 2025.12. Erst seitdem lässt sich prüfen, ob da
 
 Fehlt ein Recht, liest SentryAssets nichts, statt eine unvollständige Liste zu dokumentieren. Client-Secrets, Tokens und Ausdrücke von Richtlinien übernimmt es nie, einzelne Benutzer zählt es nur. Vor Version 2026.11 nennt Authentik ausgeblendete Anwendungen nicht; der Text weist darauf hin.
 
+## FortiGate
+
+Nötig ist FortiOS ab Version 7.4. SentryAssets liest die VDOM des Administrators; für weitere VDOMs legen Sie je einen eigenen Dienst an.
+
+<Steps>
+
+1. Legen Sie unter **System › Admin Profiles** ein Profil an: **Firewall**, **Network** und **VPN** auf **Read**, alles andere auf **None**.
+
+2. Legen Sie unter **System › Administrators › Create New › REST API Admin** einen Administrator mit diesem Profil an. Tragen Sie bei **Trusted Hosts** die Adresse ein, von der SentryAssets die FortiGate erreicht. Das Token erscheint nur einmal.
+
+3. Hat die FortiGate noch ihr Zertifikat ab Werk, laden Sie unter **System › Certificates** das Zertifikat der Weboberfläche herunter und tragen es als eigene CA ein.
+
+</Steps>
+
+Gelesen werden Schnittstellen, Zonen, statische Routen, Adressen und Adressgruppen, Dienste, virtuelle IPs, Firewall-Richtlinien in der Reihenfolge, in der FortiGate sie prüft, und IPsec-Tunnel. SentryAssets fragt jede Liste nur nach den Feldern, die es zeigt; Pre-shared Keys und Passwörter verlassen die FortiGate nie. Sicherheitsprofile und Benutzer einer Richtlinie, die Seriennummer und Adressen vom Provider stehen nicht darin.
+
+Darf das Token die Einstellungen des ganzen Systems oder die Administratoren lesen, etwa als super_admin, liest SentryAssets nichts. Ob das Profil ändern darf, lässt sich nicht prüfen, ohne etwas zu ändern; achten Sie deshalb auf **Read**.
+
+## OPNsense
+
+Nötig ist OPNsense ab Version 26.1.11. Erst seitdem lässt sich das Recht, das jede Änderung verbietet, nicht mehr umgehen.
+
+<Steps>
+
+1. Legen Sie unter **System › Access › Groups** eine Gruppe an und geben Sie ihr nur diese Rechte (Privileges):
+
+   - Lobby: Dashboard
+   - Status: Interfaces
+   - Interfaces: VLAN
+   - System: Gateways
+   - System: Static Routes
+   - Firewall: Aliases
+   - Firewall: Rules
+   - VPN: WireGuard
+   - VPN: IPsec: Connections
+   - User - Config - Deny config write
+
+   Das letzte Recht verbietet jede Änderung. Die übrigen allein erlauben in OPNsense auch Änderungen auf ihren Seiten.
+
+2. Legen Sie unter **System › Access › Users** einen Benutzer nur in dieser Gruppe an und erzeugen Sie unter **API keys** einen Schlüssel. Tragen Sie Key und Secret mit einem Doppelpunkt verbunden ein: `<Key>:<Secret>`.
+
+3. Hat die Firewall noch ihr Zertifikat ab Werk, exportieren Sie unter **System › Trust › Certificates** das Zertifikat der Weboberfläche und tragen es als eigene CA ein.
+
+</Steps>
+
+Gelesen werden Schnittstellen, VLANs, Gateways, statische Routen, Aliase, Firewall-Regeln, WireGuard und IPsec. Schlüssel, Zugangsdaten von Listen-Aliasen und Namen der WireGuard-Peers übernimmt SentryAssets nie; von Listen-Aliasen und Peers steht nur die Zahl da. Regeln, die OPNsense selbst erzeugt, Zähler, Zustand und Adressen vom Provider bleiben draußen. Klassische Regeln ohne Nummer stehen nach Schnittstelle geordnet, nicht in der Reihenfolge der Auswertung.
+
+Hat der Schlüssel weitere Rechte, etwa der von root, liest SentryAssets nichts.
+
+## UniFi Network
+
+Nötig ist UniFi Network ab Version 10.1, auf einer Konsole oder einem eigenen Server.
+
+<Steps>
+
+1. Legen Sie unter **Admins & Users** einen eigenen Administrator an: nur lokaler Zugang, für die Anwendung Network die Rolle **View Only** und Zugriff auf alle Sites. Sieht er nur einige, fehlen die übrigen ohne Hinweis.
+
+2. Melden Sie sich als dieser Administrator an und erzeugen Sie unter **Settings › Control Plane › Integrations** einen API-Schlüssel. Er hat die Rechte dessen, der ihn anlegt; erzeugen Sie ihn also nie als Owner.
+
+3. Hat die Konsole noch ihr Zertifikat ab Werk, exportieren Sie es im Browser über das Schloss neben der Adresse und tragen es als eigene CA ein.
+
+</Steps>
+
+Gelesen werden je Site Geräte, Netze, WLANs, Firewall-Zonen und -Regeln, ACL-Regeln, WAN, VPN und RADIUS-Profile, bei mehreren Sites mit dem Namen der Site in der Überschrift. WLAN-Passwörter, Gutscheine und verbundene Clients übernimmt SentryAssets nie, den Zustand der Geräte auch nicht.
+
+## Proxmox Backup Server
+
+<Steps>
+
+1. Legen Sie unter **Configuration › Access Control** auf dem Reiter **User Management** einen Benutzer an, zum Beispiel `sentryassets` im Realm **Proxmox Backup authentication server**.
+
+2. Erzeugen Sie auf dem Reiter **API Token** ein Token für ihn, zum Beispiel `doku`. Tragen Sie Token-ID und Secret mit einem Doppelpunkt verbunden ein: `sentryassets@pbs!doku:<Secret>`.
+
+3. Geben Sie auf dem Reiter **Permissions** dem Benutzer und dem Token je drei Rechte, jeweils mit **Propagate**:
+
+   | Pfad | Rolle |
+   | --- | --- |
+   | `/datastore` | DatastoreAudit |
+   | `/remote` | RemoteAudit |
+   | `/system/notifications` | Audit |
+
+4. Hat der Server noch sein Zertifikat ab Werk, tragen Sie die Datei `/etc/proxmox-backup/proxy.pem` als eigene CA ein, nie `proxy.key`. Die Adresse nennt dann den Namen aus dem Zertifikat und den Port 8007.
+
+</Steps>
+
+Gelesen werden Datastores, Sync-, Verify- und Prune-Jobs mit Zeitplan und Aufbewahrung, Remotes und Benachrichtigungsziele. Wie voll ein Datastore ist und wann ein Job zuletzt lief, steht nicht darin, weil es sich ständig ändert. Inhalte von Backups, Passwörter und Schlüssel liest SentryAssets nie; von dem Konto eines Remotes nur Art und Realm. Darf das Token mehr als lesen, auch auf einem tieferen Pfad, liest SentryAssets nichts.
+
 ## Im Blick behalten
 
 Die Liste **Angebundene Dienste** zeigt Stand, letzte Lesung, Seite und die Person, in deren Namen gespeichert wird.
@@ -104,7 +195,8 @@ Scheitert das Lesen, bleibt der bisherige Text stehen. Nach dem zweiten Fehlschl
 ## Rechte und Sicherheit
 
 - Einrichten dürfen **Administrator** und **Informationssicherheit**; die Administration kann das Recht [anders vergeben](/pro/rollen-anpassen/). Wer die Seite wählt, muss sie bearbeiten dürfen; gespeichert wird mit den Rechten dieser Person.
-- SentryAssets liest nur. Es ruft bei NetBird ausschließlich fest benannte lesende Werkzeuge auf und bei Authentik nur `GET`. Den eigentlichen Schutz gibt das Konto ohne Schreibrechte.
+- SentryAssets liest nur. Es ruft bei NetBird ausschließlich fest benannte lesende Werkzeuge auf und bei den übrigen Diensten nur `GET` auf feste Pfade. Vor dem Lesen prüft es, so weit der Dienst es zulässt, ob das Token mehr darf als nötig, und liest dann nichts. Den eigentlichen Schutz gibt das Konto ohne Schreibrechte.
+- Ganz oder gar nicht: Fehlt ein Recht, ist eine Antwort unvollständig oder zählt der Dienst mehr Einträge, als er liefert, bleibt der bisherige Text stehen.
 - Das Token wird verschlüsselt gespeichert, nie wieder angezeigt und erneut verlangt, wenn sich Dienst, Adresse oder CA ändern.
 - Verbindungen baut nur der Job-Worker auf, über TLS 1.3 mit Zertifikatsprüfung und ohne Umleitungen. Erlaubt sind von Haus aus private Netze und das Internet; enger wird es mit [`SA_DOC_SERVICE_ALLOWED_NETWORKS`](/reference/konfiguration/).
 - Ist die Seite Nachweis einer Anforderung, zählt eine Änderung wie jede neue Fassung: Eine Freigabe der Umsetzung muss danach neu erteilt werden.
