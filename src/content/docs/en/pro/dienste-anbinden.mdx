@@ -1,9 +1,9 @@
 ---
 title: Connect services
-description: With Pro, SentryAssets reads NetBird and Authentik by itself on a schedule and keeps a section of the IT documentation current from them, with a preview and an account that can only read.
+description: With Pro, SentryAssets reads NetBird, Authentik, FortiGate, OPNsense, UniFi Network and Proxmox Backup Server by itself on a schedule and keeps a section of the IT documentation current from them, with a preview and an account that can only read.
 head:
   - tag: title
-    content: 'Document NetBird and Authentik automatically | SentryAssets Docs'
+    content: 'Document NetBird, Authentik, FortiGate and more automatically | SentryAssets Docs'
 sidebar:
   label: Connect services
   order: 8
@@ -19,6 +19,10 @@ SentryAssets reads a service by itself on a schedule and writes the result as ta
 |---|---|---|
 | [NetBird](#netbird) | the MCP server of the service | policies, networks and resources, routing peers, exit nodes, routes, posture checks |
 | [Authentik](#authentik) | API | applications and how people sign in to them, who reaches them, entitlements, sources of accounts, outposts |
+| [FortiGate](#fortigate) | API | interfaces, zones, routes, addresses, services, virtual IPs, firewall policies, IPsec |
+| [OPNsense](#opnsense) | API | interfaces, VLANs, gateways, routes, aliases, firewall rules, WireGuard, IPsec |
+| [UniFi Network](#unifi-network) | API | devices, networks, WiFi, firewall zones and policies, ACL rules, WAN, VPN, RADIUS |
+| [Proxmox Backup Server](#proxmox-backup-server) | API | datastores, sync, verify and prune jobs, remotes, notification targets |
 
 For any other system, a script in your network delivers: [External sources](/en/pro/externe-quellen/).
 
@@ -26,9 +30,9 @@ For any other system, a script in your network delivers: [External sources](/en/
 
 <Steps>
 
-1. In the service, create an account that can only read, and a token for it: [NetBird](#netbird), [Authentik](#authentik).
+1. In the service, create an account that can only read, and a token for it: [NetBird](#netbird), [Authentik](#authentik), [FortiGate](#fortigate), [OPNsense](#opnsense), [UniFi Network](#unifi-network), [Proxmox Backup Server](#proxmox-backup-server).
 
-2. Open **Settings › External sources**. Under **Connections** every service is a tile with its logo, the number of its connections and the state that needs attention first; **All**, **Network**, **Identity** and **Own** filter them. Choose the tile of the service and then **Connect service**. Enter name, address and token. You can copy the address from the browser. If the certificate of the service comes from your own CA, add the CA in PEM format.
+2. Open **Settings › External sources**. Under **Connections** every service is a tile with its logo, the number of its connections and the state that needs attention first; **All**, **Network**, **Identity**, **Backup** and **Your own** filter them. A note below names the owners of the marks. Choose the tile of the service and then **Connect service**. Enter name, address and token. You can copy the address from the browser. If the certificate of the service comes from your own CA, add the CA in PEM format.
 
 3. Choose **Connect and read**. SentryAssets reads the service at once and shows a **preview**. No page has changed so far.
 
@@ -85,6 +89,93 @@ Authentik 2025.12 or newer is needed. Only since then can it be checked whether 
 
 If a permission is missing, SentryAssets reads nothing instead of documenting an incomplete list. It never takes client secrets, tokens or expressions of policies, and only counts single users. Before version 2026.11 Authentik does not name hidden applications; the text says so.
 
+## FortiGate
+
+FortiOS 7.4 or newer is needed. SentryAssets reads the VDOM of the administrator; for further VDOMs, add one service each.
+
+<Steps>
+
+1. Under **System › Admin Profiles**, create a profile: **Firewall**, **Network** and **VPN** set to **Read**, everything else to **None**.
+
+2. Under **System › Administrators › Create New › REST API Admin**, create an administrator with this profile. Under **Trusted Hosts**, enter the address from which SentryAssets reaches the FortiGate. The token is shown only once.
+
+3. If the FortiGate still has its certificate from installation, download the certificate of the web interface under **System › Certificates** and enter it as your own CA.
+
+</Steps>
+
+SentryAssets reads interfaces, zones, static routes, addresses and address groups, services, virtual IPs, firewall policies in the order FortiGate checks them, and IPsec tunnels. It asks each list only for the fields it shows; pre-shared keys and passwords never leave the FortiGate. Security profiles and users of a policy, the serial number and addresses from the provider are left out.
+
+If the token may read the settings of the whole system or the administrators, as that of a super_admin can, SentryAssets reads nothing. Whether the profile may change things cannot be checked without changing something, so make sure it says **Read**.
+
+## OPNsense
+
+OPNsense 26.1.11 or newer is needed. Only since then can the privilege that forbids any change no longer be passed by.
+
+<Steps>
+
+1. Under **System › Access › Groups**, create a group and give it only these privileges:
+
+   - Lobby: Dashboard
+   - Status: Interfaces
+   - Interfaces: VLAN
+   - System: Gateways
+   - System: Static Routes
+   - Firewall: Aliases
+   - Firewall: Rules
+   - VPN: WireGuard
+   - VPN: IPsec: Connections
+   - User - Config - Deny config write
+
+   The last privilege forbids any change. The others alone let OPNsense also accept changes on their pages.
+
+2. Under **System › Access › Users**, create a user in this group only, and create a key for it under **API keys**. Enter key and secret joined by a colon: `<key>:<secret>`.
+
+3. If the firewall still has its certificate from installation, export the certificate of the web interface under **System › Trust › Certificates** and enter it as your own CA.
+
+</Steps>
+
+SentryAssets reads interfaces, VLANs, gateways, static routes, aliases, firewall rules, WireGuard and IPsec. It never takes keys, credentials of list aliases or the names of WireGuard peers; of list aliases and peers only the number is shown. Rules OPNsense makes by itself, counters, state and addresses from the provider stay out. Legacy rules without a number are ordered by interface, not in the order they are checked.
+
+If the key has further privileges, as that of root has, SentryAssets reads nothing.
+
+## UniFi Network
+
+UniFi Network 10.1 or newer is needed, on a console or a server of your own.
+
+<Steps>
+
+1. Under **Admins & Users**, create an administrator of its own: local access only, the role **View Only** for the Network application and access to all sites. If it sees only some, the others are missing without notice.
+
+2. Sign in as this administrator and create an API key under **Settings › Control Plane › Integrations**. It has the rights of whoever creates it, so never create it as the owner.
+
+3. If the console still has its certificate from installation, export it in the browser via the lock next to the address and enter it as your own CA.
+
+</Steps>
+
+SentryAssets reads per site the devices, networks, WiFi, firewall zones and policies, ACL rules, WAN, VPN and RADIUS profiles; with more than one site, the headings name the site. It never takes WiFi passwords, vouchers or connected clients, nor the state of devices.
+
+## Proxmox Backup Server
+
+<Steps>
+
+1. Under **Configuration › Access Control**, on the tab **User Management**, create a user, for example `sentryassets` in the realm **Proxmox Backup authentication server**.
+
+2. On the tab **API Token**, create a token for it, for example `docs`. Enter token ID and secret joined by a colon: `sentryassets@pbs!docs:<secret>`.
+
+3. On the tab **Permissions**, give the user and the token three permissions each, each with **Propagate**:
+
+   | Path | Role |
+   | --- | --- |
+   | `/datastore` | DatastoreAudit |
+   | `/remote` | RemoteAudit |
+   | `/system/notifications` | Audit |
+
+4. If the server still has its certificate from installation, enter the file `/etc/proxmox-backup/proxy.pem` as your own CA, never `proxy.key`. The address then names the host in the certificate and the port 8007.
+
+</Steps>
+
+SentryAssets reads datastores, sync, verify and prune jobs with schedule and retention, remotes and notification targets. How full a datastore is and when a job last ran are left out, as they change all the time. It never reads contents of backups, passwords or keys, and of the account of a remote only its kind and realm. If the token may do more than read, even on a deeper path, SentryAssets reads nothing.
+
 ## Keep an eye on it
 
 The list **Connected services** shows the state, the last reading, the page and the person it is saved for.
@@ -104,7 +195,8 @@ If reading fails, the text on the page stays as it was. After the second failure
 ## Permissions and security
 
 - **Administrator** and **Information security** may connect services; the administration can [assign the permission differently](/en/pro/rollen-anpassen/). Whoever chooses the page has to be allowed to edit it; it is saved with the permissions of this person.
-- SentryAssets only reads. For NetBird it calls nothing but reading tools fixed by name, and for Authentik only `GET`. The real protection is the account without permission to write.
+- SentryAssets only reads. For NetBird it calls nothing but reading tools fixed by name, and for the other services only `GET` on fixed paths. Before reading, it checks as far as the service allows whether the token may do more than needed, and then reads nothing. The real protection is the account without permission to write.
+- All or nothing: if a permission is missing, an answer is incomplete or the service counts more entries than it gives out, the previous text stays.
 - The token is stored encrypted, never shown again and asked for again when service, address or CA change.
 - Only the job worker opens connections, through TLS 1.3 with certificate validation and without redirects. Private networks and the internet are allowed by default; [`SA_DOC_SERVICE_ALLOWED_NETWORKS`](/en/reference/konfiguration/) narrows that.
 - If the page is evidence for a requirement, a change counts like any new version: an approval of the implementation has to be given again.
