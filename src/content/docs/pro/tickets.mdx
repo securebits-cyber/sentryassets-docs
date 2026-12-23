@@ -1,9 +1,9 @@
 ---
 title: Tickets
-description: Mit Pro werden Abweichungen von Prüfregeln mit einem Klick zu Tickets in Jira, GitLab, YouTrack oder Zammad.
+description: Mit Pro werden Abweichungen von Prüfregeln und Anliegen zu Assets Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Freshservice oder Znuny oder Karten in Nextcloud Deck.
 head:
   - tag: title
-    content: Tickets in Jira, GitLab, YouTrack, Zammad | SentryAssets Docs
+    content: Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Znuny | SentryAssets Docs
 sidebar:
   label: Tickets
   order: 11
@@ -13,18 +13,36 @@ import { Badge, Steps } from '@astrojs/starlight/components';
 
 <Badge text="Pro" variant="note" /> Diese Funktion gilt ab der Edition Pro.
 
-Eine Abweichung von einer [Prüfregel](/pro/pruefregeln/) wird mit einem Klick auf der Seite der Prüfregeln zu einem Ticket. Die Seite zeigt danach das offene Ticket mit seinem Link.
+Eine Abweichung von einer [Prüfregel](/pro/pruefregeln/) wird mit einem Klick auf der Seite der Prüfregeln zu einem Ticket. Die Seite zeigt danach das offene Ticket mit seinem Link. Zu einem Asset schreiben Sie ein Ticket auch von Hand, siehe [Ticket zu einem Asset](#ticket-zu-einem-asset). Die Tickets stehen im Bereich **Automatisierung**, zusammen mit Prüfregeln und Workflows.
 
 ## Unterstützte Systeme
 
-Jira (Cloud und Data Center), GitLab, YouTrack und Zammad. Bis zu drei Verbindungen je Organisation.
+Jira (Cloud und Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice, Znuny (auch OTRS Community Edition 6) und Nextcloud Deck. Bis zu drei Verbindungen je Organisation.
+
+| System | Anmeldung | Ziel | Für wen |
+|---|---|---|---|
+| Jira | API-Token (Cloud mit E-Mail-Adresse) oder Personal Access Token | Projekt und Vorgangstyp | – |
+| GitLab | Projekt-Token, Rolle Reporter, Bereich api | Projekt | – |
+| YouTrack | Permanent Token | Projekt (Kurzname) | – |
+| Zammad | Token mit `ticket.agent` | Gruppe | Kunde (E-Mail-Adresse) |
+| Freshdesk, Freshservice | API-Schlüssel eines Agentenkontos | Gruppe bzw. Agentengruppe | Anfragender (E-Mail-Adresse) |
+| Znuny, OTRS | Login und Passwort eines Agenten | Queue, auf Wunsch Tickettyp | Kundenbenutzer (Login oder E-Mail-Adresse) |
+| Nextcloud Deck | Anmeldename und App-Passwort eines eigenen Kontos | Board, Liste für neue Karten, Liste für erledigte Karten | – |
+
+### Znuny und OTRS vorbereiten
+
+Znuny nimmt Tickets über einen Webservice an. Laden Sie ihn unter **Einstellungen › Anbindungen › Ticketsysteme** in der Kachel **Znuny / OTRS** mit **Webservice für Znuny herunterladen** herunter und importieren Sie ihn in Znuny unter **Admin › Webservices › Webservice hinzufügen › Webservice importieren**. Lassen Sie den Namen `SentryAssets`. Der Agent braucht nur in der einen Queue die Rechte `create` und `ro`. Der Webservice nimmt jede Anfrage nur per POST an, damit das Passwort nie in einer Adresse steht, die ein Webserver protokolliert, und sein Debugger zeichnet nur Fehler auf. Stellen Sie die Debug-Stufe nicht niedriger: Darunter bewahrt Znuny jede Anfrage samt Passwort auf. Läuft Znuny unter einem Pfad wie `/otrs` oder `/znuny`, tragen Sie diesen als Pfad der Verbindung ein. Der Test prüft Anmeldung und Recht zur Suche; ob die Queue stimmt, zeigt das erste Ticket.
+
+### Nextcloud Deck vorbereiten
+
+Deck legt Karten statt Tickets an. Legen Sie in Nextcloud ein eigenes Konto für SentryAssets an, teilen Sie das Board mit ihm mit dem Recht **Bearbeiten** und erzeugen Sie für das Konto unter **Persönliche Einstellungen › Sicherheit** ein App-Passwort. In der Verbindung nennen Sie das Board mit seinem Titel, die Liste, in der neue Karten landen (etwa „Neu“), und die Liste, die „erledigt“ bedeutet (etwa „Erledigt“). Eine Karte gilt als erledigt, sobald sie in dieser Liste liegt oder in Deck als erledigt markiert, archiviert oder gelöscht ist; dazwischen kann sie durch beliebige Listen wandern. Läuft Nextcloud unter einem Pfad wie `/nextcloud`, tragen Sie diesen als Pfad ein. Der Test prüft Anmeldung, Board, Recht zum Bearbeiten und beide Listen. Sieht das Konto mehrere Boards mit demselben Titel, scheitert er: Jede Person Ihrer Nextcloud kann dem Konto ein Board freigeben, und Karten mit Daten aus dem Inventar sollen nicht auf einem fremden Board landen. Nutzen Sie das Konto deshalb nur für SentryAssets und geben Sie dem Board einen eindeutigen Titel.
 
 ## Verbindung einrichten
 
 <Steps>
 
-1. Öffnen Sie **ISMS › Automatisieren und freigeben › Tickets** (ohne das ISMS-Add-on **Grundschutz › Automatisieren und freigeben › Tickets**) und legen Sie eine Verbindung an, mit einem eigenen Token für SentryAssets.
-2. Wählen Sie Projekt, Vorgangstyp bzw. Gruppe.
+1. Öffnen Sie **Einstellungen › Anbindungen › Ticketsysteme**. Jedes System steht als Kachel mit seinem Logo, der Zahl seiner Verbindungen und dem Stand, der zuerst Aufmerksamkeit braucht. Die Seite **Automatisierung › Tickets** führt mit **Ticketsysteme einrichten** ebenfalls dorthin.
+2. Wählen Sie die Kachel des Systems und dann **… verbinden**. Die Karte darunter sagt, wie Sie das Token im System anlegen. Tragen Sie Adresse, Token und Projekt, Vorgangstyp bzw. Gruppe ein.
 3. Testen Sie die Verbindung. Der Test prüft Projekt, Vorgangstyp oder Gruppe, bevor ein Ticket dorthin geht.
 
 </Steps>
@@ -35,9 +53,29 @@ Das Token wird verschlüsselt gespeichert und erneut verlangt, wenn sich der Weg
 
 Regel, Schweregrad, Beschreibung und Bezug zum IT-Grundschutz, das Asset und ein Link ins Inventar. Namen aus dem Inventar erreichen ein Ticket nie als Markup, Erwähnung oder Schnellaktion.
 
+## Ticket zu einem Asset
+
+Auf der **Übersicht** eines Assets zeigt die Karte **Tickets** die letzten Tickets zu diesem Asset mit Zustand und Link, egal ob sie aus einer Prüfregel, einem Ein- oder Austritt oder von Hand stammen.
+
+<Steps>
+
+1. Wählen Sie **Ticket anlegen**.
+2. Wählen Sie bei mehreren bereiten Verbindungen das Ticketsystem.
+3. Schreiben Sie einen Betreff (3 bis 200 Zeichen) und auf Wunsch eine Beschreibung (bis 2 000 Zeichen) und legen Sie das Ticket an.
+
+</Steps>
+
+Der Titel im Ticketsystem nennt Betreff und Asset, der Text geht wie geschrieben hinaus, ohne dass Formatierung oder Erwähnungen ausgeführt werden. Anlegen dürfen Personen, die Tickets anlegen **und** das Asset ändern dürfen; je Asset sind höchstens zehn Tickets zugleich offen. Wer nur lesen darf, sieht die Karte ohne **Ticket anlegen**.
+
+## Offene Tickets auf der Startseite und in den Aufgaben
+
+Jedes Ticket, das SentryAssets angelegt hat, bleibt eine Aufgabe in der [Glocke](/guides/benachrichtigungen/), in der Aufgaben-Inbox und in den Aufgabenmails, bis das Ticketsystem es schließt. Tickets, die nicht angelegt werden konnten, stehen vorn und rot; öffnen Sie sie unter **Automatisierung › Tickets** und senden Sie sie erneut. Die Startseite zeigt die Karte **Offene Tickets** mit der Zahl der offenen Tickets, davon die nicht angelegten, und den ersten fünf mit Link ins Ticketsystem. Ohne offenes Ticket bleibt die Karte weg.
+
+Karte und Aufgaben sieht, wer Tickets lesen darf. Tickets aus Ein- und Austritten zählen nur für Personen, die personenbezogene Daten lesen dürfen. Eine Aufgabenmail nennt nur die Anzahl, keine Namen.
+
 ## Verhalten
 
 - Tickets erstellt der Job-Worker, nur in Netzen, die der Betreiber erlaubt (`SA_TICKET_ALLOWED_NETWORKS`, Standard: private Netze; `public` für ein Ticketsystem im Internet), über TLS 1.3 mit Zertifikatsprüfung.
 - Der Stand der Tickets wird alle 15 Minuten abgefragt.
 - Ein fehlgeschlagenes Ticket lässt sich erneut anstoßen.
-- Die Seite **Tickets** listet Verbindungen und Tickets.
+- Die Seite **Automatisierung › Tickets** listet alle Tickets mit ihrem Anlass; die Verbindungen stehen unter **Einstellungen › Anbindungen › Ticketsysteme**.
