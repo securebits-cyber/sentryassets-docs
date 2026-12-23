@@ -29,7 +29,7 @@ Jede Seite gehört zu einem **Bereich**. Die Bereiche sind fest und folgen dem M
 | **Mitarbeiter** | Anleitungen für Eintritt, Wechsel und Austritt, Ausgabe und Rücknahme |
 | **Compliance** | Richtlinien, Konzepte und Nachweise zu Informationssicherheit und Datenschutz |
 
-- **IT-Dokumentation › Alle Seiten** ist der zentrale Ort. Links steht der **Baum** aller fünf Bereiche, auch der leeren, mit der Zahl ihrer Seiten; er bleibt stehen, während Sie eine Seite lesen, und markiert sie. Der Pfeil klappt einen Bereich zu, das **+** legt eine Seite in diesem Bereich an. Rechts steht die gewählte Seite oder der Start mit den Kennzahlen **Seiten**, **Prüfung fällig** und **Unvollständig**, der Liste **Alle Seiten** und **Zuletzt geändert**.
+- **IT-Dokumentation › Alle Seiten** ist der zentrale Ort. Links steht der **Baum** aller fünf Bereiche, auch der leeren, mit der Zahl ihrer Seiten; er bleibt stehen, während Sie eine Seite lesen, und markiert sie. Der Pfeil klappt einen Bereich zu, das **+** legt eine Seite in diesem Bereich an. Rechts steht die gewählte Seite oder der Start mit den Kennzahlen **Dokumente**, **Freigegeben**, **Prüfung fällig** und **Ohne Asset-Bezug** und der Liste **Alle Dokumente**.
 - **Dokumentation** in jedem Bereich des Menüs (IT-Bestand, Mitarbeiter, Netzwerk, Compliance) zeigt denselben Baum, gefiltert auf diesen Bereich. Eine Seite, die Sie dort anlegen, steht auch am zentralen Ort; es gibt keine Kopien.
 - **An den Objekten:** Assets, Standorte, Racks, Netze, Lizenzen, Verträge, Lieferanten und Zertifikate zeigen in der Karte **IT-Dokumentation** die Seiten, die sie erwähnen.
 
@@ -67,9 +67,23 @@ Aus einem Bereich heraus, etwa über **Netzwerk › Dokumentation**, ist der Ber
 
 Das Feld **Seiten suchen** über dem Baum findet sichtbare Seiten aller Bereiche nach ihrem **Titel**, nach einem **Schlagwort** und nach dem **Namen eines Assets**, das die Seite erwähnt. Die Treffer stehen im Baum, jeweils mit ihrem Bereich und dem Grund des Treffers („Netzwerk · erwähnt mail01“). Ein Klick auf ein Schlagwort in der Liste zeigt alle Seiten mit diesem Schlagwort. Im Text selbst sucht das Feld nicht: Der Inhalt liegt verschlüsselt.
 
-**Alle Seiten** zeigt die Seiten als Tabelle mit Seite, Bereich, Schlagworten, nächster Prüfung und Status, je 20 auf einer Seite. Die Schaltflächen über der Tabelle filtern nach Bereich, das Suchfeld nach Titel und Schlagwort. Der Status heißt **Überfällig**, wenn die Prüfung überschritten ist, **Prüfung fällig** in den letzten 30 Tagen davor, **Unvollständig**, wenn Pflichtabschnitte leer sind, sonst **Aktuell**. Das Menü **⋯** einer Zeile öffnet oder druckt die Seite.
+**Alle Dokumente** zeigt jede Seite als Dokument in einer Tabelle, je 20 auf einer Seite: Typ, Titel und Nummer, **Bezug** (Zahl der verknüpften Assets und die Bausteine, bei denen das Dokument im Grundschutz-Check als Nachweis dient), **Verantwortlich**, **Nächste Prüfung** und **Status**. Die Schaltflächen über der Tabelle filtern nach Typ, das Suchfeld nach Titel, Nummer (etwa `DOK-0007`) und Baustein (etwa `CON.3`). Der Status heißt **Überfällig**, wenn die Prüfung überschritten ist, **Prüfung fällig** in den letzten 30 Tagen davor, **Unvollständig**, wenn Pflichtabschnitte leer sind, sonst **Freigegeben**, **Geändert seit Freigabe** oder **Entwurf**. Das Menü **⋯** einer Zeile öffnet oder druckt die Seite.
 
-Eine geöffnete Seite zeigt oben Status, Vertraulichkeit, Bereich, Vorlage, das Datum der letzten Änderung und die nächste Prüfung, daneben **Drucken**. **Verschieben** und **Löschen** stehen im Menü **⋯** („Weitere Aktionen“).
+Mit den Kästchen am Anfang der Zeilen wählen Sie mehrere Dokumente, das Kästchen im Kopf alle der angezeigten Seite. Die Leiste darüber gibt die gewählten in ihrer neuesten Version frei und exportiert sie als CSV-Datei (Semikolon, UTF-8, für Excel); **Exportieren** im Kopf der Seite exportiert alle Dokumente, die Filter und Suche zeigen.
+
+## Dokumente: Nummer, Typ und Freigabe
+
+Jede Seite ist ein Dokument mit einer **Nummer** (`DOK-0001`, `DOK-0002` …), fortlaufend je Organisation. Eine Nummer wird nie wieder vergeben, auch nicht nach dem Löschen. Der **Typ** (Handbuch, Konzept, Richtlinie, Verfahren, Plan, Netzplan, Sonstiges) kommt beim Anlegen aus der Vorlage und lässt sich unter **Angaben bearbeiten** ändern. **Verantwortlich** ist die Person, die am Dokument als Verantwortliche steht; Sie legen sie über **Zum Dokument** fest.
+
+Der Kopf einer Seite nennt Typ, Nummer und Version, den Verantwortlichen, wann und von wem welche Version freigegeben wurde, Bereich und Vorlage. Daneben stehen **PDF** (Druckansicht), **Angaben bearbeiten** und die nächste Prüfung („Nächste Prüfung in 22 Tagen“). Im Menü **⋯** („Weitere Aktionen“) stehen **Version n freigeben** oder **Freigabe zurücknehmen**, **Verschieben** und **Löschen**.
+
+Freigeben darf, wer die Seite bearbeiten darf; ein Vier-Augen-Prinzip gibt es nicht. Die Freigabe gilt einer Version: Speichern Sie danach eine neue, heißt der Status **Geändert seit Freigabe**, bis Sie die neue freigeben. Wer eine Version freigibt, die inzwischen nicht mehr die neueste ist, bekommt einen Hinweis und lädt die Seite neu. Freigabe und Rücknahme stehen im Änderungsprotokoll.
+
+### Auf einen Blick
+
+Unter dem Kopf fasst **Auf einen Blick** zusammen, was eine Prüfung zuerst fragt: den **Prüfzyklus** mit der nächsten Prüfung und bei Handbüchern und Plänen auch den **Wiederanlauf** (RTO und RPO in Stunden), die **letzte Notfallübung** mit ihrem Ergebnis und wo das **Druckexemplar** liegt. Diese Angaben tragen Sie unter **Angaben bearbeiten** ein; andere Typen haben sie nicht.
+
+Neben dem Text stehen **Verknüpfte Assets** (bis zu 50, mit Link), **Grundschutz-Anforderungen**, bei denen das Dokument im [Grundschutz-Check](/guides/grundschutz/) als Nachweis dient, mit ihrem Stand, und die letzten drei **Versionen** mit Markierung der aktuellen und der freigegebenen. Assets verknüpfen Sie am Dokument; die Anforderungen sehen Rollen, die den Grundschutz-Check lesen dürfen.
 
 Auf dem Start nennt die zentrale Ansicht in den Listen **An Assets** und **An Standorten** auch die Dokumentationen, die direkt an einem Asset oder Standort geschrieben wurden, jeweils mit dem Namen des Objekts. Die Suche findet sie nach Titel und nach diesem Namen; ein Klick öffnet den Reiter **Dokumentation** des Objekts. Sie sehen nur, was Sie nach Vertraulichkeit und Leserecht sehen dürfen. Die Listen nennen höchstens 500 Einträge. Die Überschrift eines Bereichs führt zu dessen eigener Ansicht, **Alle Bereiche** von dort zurück.
 
