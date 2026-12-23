@@ -87,6 +87,12 @@ After each scan the field reports the result:
 
 The server checks rights, location and limits as for recording by hand. The scan field saves clicks but grants no extra rights.
 
+## Deleting an open stocktaking
+
+If you started a stocktaking at the wrong location or too early, delete it while it is open: in the list with the red bin in its row, or on its page with **Delete stocktaking**. After the confirmation it goes with everything recorded in it. The assets stay where they are, and a new stocktaking can be started at the location right away. This cannot be undone; the audit log keeps number, location and counts.
+
+A closed stocktaking is a record and cannot be deleted. Whoever may close the stocktaking may delete it, with write access at its location.
+
 ## Closing the stocktaking
 
 <Steps>
@@ -122,7 +128,7 @@ Moving needs the right to change the asset and, with [rights per location](/en/p
 
 | Role | Stocktakings |
 |---|---|
-| Administrator, Information security, Editor | view, start, record, undo, close, take over location |
+| Administrator, Information security, Editor | view, start, record, undo, delete open ones, close, take over location |
 | Data protection, Auditor, Read only | view, print the protocol |
 
 - Starting, recording, undoing and closing also need write access to the inventory and, with [rights per location](/en/pro/standortrechte/) (from Pro), at the stocktaking's location. Without it, the stocktaking says you can only view it.
