@@ -30,7 +30,7 @@ Jira (Cloud and Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice 
 
 ### Preparing Znuny and OTRS
 
-Znuny takes tickets through a web service. Download it under **Settings › Connections › Ticket systems** on the tile **Znuny / OTRS** with **Download the web service for Znuny** and import it in Znuny under **Admin › Web Services › Add Web Service › Import web service**. Keep the name `SentryAssets`. The web service takes every request by POST only, so the password never stands in an address a web server logs, and its debugger records errors only. If Znuny runs below a path such as `/otrs` or `/znuny`, enter it as the connection's path. The test checks sign-in and the right to search; the first ticket shows whether the queue is right.
+Znuny takes tickets through a web service. Download it under **Settings › Connections › Ticket systems** on the tile **Znuny / OTRS** with **Download the web service for Znuny** and import it in Znuny under **Admin › Web Services › Add Web Service › Import web service**. Keep the name `SentryAssets`. The agent needs only the permissions `create` and `ro` in the one queue. The web service takes every request by POST only, so the password never stands in an address a web server logs, and its debugger records errors only. Do not set the debug threshold lower: below it Znuny keeps every request, password included. If Znuny runs below a path such as `/otrs` or `/znuny`, enter it as the connection's path. The test checks sign-in and the right to search; the first ticket shows whether the queue is right.
 
 ## Setting up a connection
 
