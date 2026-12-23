@@ -36,9 +36,11 @@ The first card is called **Next best step** and names exactly one thing, with a 
 4. Without an open task, the next step in IT-Grundschutz, such as **Import the Grundschutz catalog**, **Define the information domain** or “… requirements not assessed yet”, provided your role may take it.
 5. If there is nothing to do: **All done**.
 
-Below it, the bar **IT-Grundschutz procedure** shows the steps **Scope**, **Structure analysis**, **Protection needs**, **Modelling**, **Grundschutz check** and **Risk analysis**, each with a short detail such as “… % with owner” or “… of … assessed”. The step the next best step belongs to is highlighted; steps that do not exist yet read “in preparation”. More under [IT-Grundschutz](/en/guides/grundschutz/).
+To its right, the **IT-Grundschutz procedure** shows as six dots the steps **Scope**, **Structure analysis**, **Protection needs**, **Modelling**, **Grundschutz check** and **Risk analysis**, each with a short detail such as “… % with owner” or “… of … assessed”. The step the next best step belongs to is highlighted; steps that do not exist yet read “in preparation”. More under [IT-Grundschutz](/en/guides/grundschutz/).
 
 ### Key figures
+
+Each figure has a tile on its left in the colour of its area (inventory blue, discovery green, compliance violet). Red, yellow or green appears only in the comparison.
 
 | Figure | Meaning | A click leads to |
 |---|---|---|
@@ -46,8 +48,18 @@ Below it, the bar **IT-Grundschutz procedure** shows the steps **Scope**, **Stru
 | **Agent coverage** | how many servers, VMs and clients report with an agent | Agents |
 | **Without owner** | assets without a responsible person, compared with a week before | asset list, filtered |
 | **Orphaned (> 30 days)** | assets no source has reported for over 30 days | asset list, filtered |
+| **IT-Grundschutz check** | how many requirements of the check are assessed, in the Edition 2023 or in Grundschutz++ | IT-Grundschutz check |
+| **Documents expiring** | documents valid only briefly or no longer | Documents |
 
-The comparison with last week only comes once SentryAssets has seven days of data (“Comparison with last week after 7 days”).
+The comparison with last week only comes once SentryAssets has seven days of data (“Comparison with last week after 7 days”). The check and the documents show only if your role may read them.
+
+### Charts
+
+Every chart has its numbers beside it, so it reads without colours and with a screen reader.
+
+- **Assets by device class:** a ring with the total in its middle. The four largest classes have colours of their own, the rest stand together as **Other**. **View all** opens the asset list.
+- **Newly recorded devices:** per day of the last 14 days, **by agent** as a solid line and **another way** (by hand, network scan, import or directory) dashed. Beside it stand the sums and the number of the 14 days before. If your role may not see agents, there is only the sum without the split. Days count in UTC.
+- **IT-Grundschutz check:** a bar in the colours of the states **Met**, **Partly**, **Not met**, **Not applicable** and **Not assessed**, with the number per state below it. **Open** leads into the check.
 
 ### Further cards
 

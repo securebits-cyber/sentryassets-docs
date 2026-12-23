@@ -91,13 +91,13 @@ Für zehn gleiche Telefone oder einen Satz Monitore tragen Sie beim Anlegen unte
 
 ## Das Asset im Detail
 
-Ein Klick auf ein Asset öffnet seine Seite. Oben stehen Lebenszyklus, ein Hinweis wie **Verwaist** und die Schaltflächen **Etikett drucken**, **Bearbeiten** und **Löschen**. Darunter liegen die Reiter:
+Ein Klick auf ein Asset öffnet seine Seite. Unter dem Namen stehen Geräteklasse, Kategorie und Standort, darunter Lebenszyklus, ein Hinweis wie **Verwaist** und die Schaltflächen **Etikett drucken** und **Bearbeiten**. **Löschen** finden Sie im Menü **⋯** daneben („Weitere Aktionen“). Darunter liegen die Reiter:
 
 <img src="/screens/asset-detail-de.webp" alt="Die Seite eines Servers: oben Status und Aktionen, darunter die Reiter von Übersicht bis Verlauf und Karten wie Steckbrief, Zustand, Bild, Ausgabe und Aussonderung; Beispieldaten." width="1192" height="853" loading="lazy" decoding="async" />
 
 | Reiter | Inhalt |
 |---|---|
-| **Übersicht** | **Steckbrief** mit Geräteklasse, Typ, Inventarnummer, Standort, Verantwortlichem, Kostenstelle, System, **Zuletzt gesehen**, **Erfasst am** und **Erfasst durch** (Person, Agent oder System, bei Importen die Herkunft wie „GLPI · Netzwerkgeräte 42“ oder „Snipe-IT · Asset 17“); dazu **Schutzbedarf** mit **Gesamt (Maximum)**, **Technische Angaben**, **Kategoriefelder**, **Lieferanten**, **Zustand** und **Bild** |
+| **Übersicht** | **Steckbrief** mit Geräteklasse, Typ, Inventarnummer, Standort, Verantwortlichem, Kostenstelle, System, **Zuletzt gesehen**, **Erfasst am** und **Erfasst durch** (Person, Agent oder System, bei Importen die Herkunft wie „GLPI · Netzwerkgeräte 42“ oder „Snipe-IT · Asset 17“); dazu **Schutzbedarf** als drei Kacheln Vertraulichkeit, Integrität und Verfügbarkeit mit **Gesamt (Maximum)**, das [Sicherheitsprofil](#sicherheitsprofil), **Technische Angaben**, **Kategoriefelder**, **Lieferanten**, **Zustand** und **Bild** |
 | **Zustand** | Was der Agent meldet: Prozessor, Arbeitsspeicher, Festplatten, Grafik und Netzwerk mit Durchsatz, dazu der **Sicherheitszustand** (Verschlüsselung, Virenschutz, Firewall, automatische Updates, Secure Boot, Bildschirmsperre). Nur für Rollen, die Agents sehen dürfen. |
 | **Software** | Installierte Software, wie der Agent sie meldet |
 | **Beziehungen** | Wovon das Asset abhängt, worauf es läuft und wozu es gehört |
@@ -105,6 +105,10 @@ Ein Klick auf ein Asset öffnet seine Seite. Oben stehen Lebenszyklus, ein Hinwe
 | **Dokumente** | Verknüpfte Dokumente |
 | **Verträge** | Verknüpfte Verträge |
 | **Verlauf** | Wann das Asset angelegt und geändert wurde, von wem (Person, Agent oder System) und welche Felder sich änderten, bis zu 200 Einträge. Werte und Personen stehen im Audit-Log. |
+
+### Sicherheitsprofil
+
+Ist das Asset in der Edition 2023 ein Zielobjekt, selbst oder über seine Kategorie, zeigt die Übersicht die Karte **Sicherheitsprofil**: für jeden modellierten Baustein, wie viel Prozent seiner Anforderungen erfüllt sind. Als erfüllt zählen umgesetzte und entbehrliche Anforderungen. Bei fünf bis zehn Bausteinen steht links ein Radar, rechts stehen immer die Bausteine mit Titel, Balken und Prozent. Ein Satz nennt die Bausteine unter 60 %; bei hohem Schutzbedarf sind sie die ersten Kandidaten für die Risikoanalyse. **Zum Check** öffnet den Grundschutz-Check des Zielobjekts. Die Karte sehen Rollen, die den Grundschutz lesen dürfen.
 
 Personenbezogene Kategoriefelder sehen nur berechtigte Rollen; die anderen sehen den Hinweis „Personenbezogene Felder (…) sind nur für berechtigte Rollen sichtbar.“
 
