@@ -1,6 +1,6 @@
 ---
 title: Tickets
-description: With Pro, deviations from check rules and concerns about assets become tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Freshservice or Znuny.
+description: With Pro, deviations from check rules and concerns about assets become tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Freshservice or Znuny, or cards in Nextcloud Deck.
 head:
   - tag: title
     content: Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Znuny | SentryAssets Docs
@@ -17,7 +17,7 @@ A deviation from a [check rule](/en/pro/pruefregeln/) becomes a ticket in one cl
 
 ## Supported systems
 
-Jira (Cloud and Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice and Znuny (also OTRS Community Edition 6). Up to three connections per organisation.
+Jira (Cloud and Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice, Znuny (also OTRS Community Edition 6) and Nextcloud Deck. Up to three connections per organisation.
 
 | System | Sign-in | Target | On behalf of |
 |---|---|---|---|
@@ -27,10 +27,16 @@ Jira (Cloud and Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice 
 | Zammad | Token with `ticket.agent` | Group | Customer (e-mail address) |
 | Freshdesk, Freshservice | API key of an agent account | Group or agent group | Requester (e-mail address) |
 | Znuny, OTRS | Login and password of an agent | Queue, optionally ticket type | Customer user (login or e-mail address) |
+| Nextcloud Deck | Login name and app password of an account of its own | Board, list for new cards, list for done cards | – |
 
 ### Preparing Znuny and OTRS
 
 Znuny takes tickets through a web service. Download it under **Settings › Connections › Ticket systems** on the tile **Znuny / OTRS** with **Download the web service for Znuny** and import it in Znuny under **Admin › Web Services › Add Web Service › Import web service**. Keep the name `SentryAssets`. The agent needs only the permissions `create` and `ro` in the one queue. The web service takes every request by POST only, so the password never stands in an address a web server logs, and its debugger records errors only. Do not set the debug threshold lower: below it Znuny keeps every request, password included. If Znuny runs below a path such as `/otrs` or `/znuny`, enter it as the connection's path. The test checks sign-in and the right to search; the first ticket shows whether the queue is right.
+
+
+### Preparing Nextcloud Deck
+
+Deck creates cards instead of tickets. Add an account of its own for SentryAssets in Nextcloud, share the board with it with the right to **edit**, and create an app password for the account under **Personal settings › Security**. In the connection you name the board by its title, the list new cards go to (such as "New") and the list that means done (such as "Done"). A card counts as done once it lies in that list or is marked done, archived or deleted in Deck; in between it may move through any lists. If Nextcloud runs below a path such as `/nextcloud`, enter it as the path. The test checks sign-in, the board, the right to edit and both lists.
 
 ## Setting up a connection
 

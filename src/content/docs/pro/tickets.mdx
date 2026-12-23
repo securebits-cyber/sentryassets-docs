@@ -1,6 +1,6 @@
 ---
 title: Tickets
-description: Mit Pro werden Abweichungen von Prüfregeln und Anliegen zu Assets Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Freshservice oder Znuny.
+description: Mit Pro werden Abweichungen von Prüfregeln und Anliegen zu Assets Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Freshservice oder Znuny oder Karten in Nextcloud Deck.
 head:
   - tag: title
     content: Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Znuny | SentryAssets Docs
@@ -17,7 +17,7 @@ Eine Abweichung von einer [Prüfregel](/pro/pruefregeln/) wird mit einem Klick a
 
 ## Unterstützte Systeme
 
-Jira (Cloud und Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice und Znuny (auch OTRS Community Edition 6). Bis zu drei Verbindungen je Organisation.
+Jira (Cloud und Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice, Znuny (auch OTRS Community Edition 6) und Nextcloud Deck. Bis zu drei Verbindungen je Organisation.
 
 | System | Anmeldung | Ziel | Für wen |
 |---|---|---|---|
@@ -27,10 +27,15 @@ Jira (Cloud und Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice 
 | Zammad | Token mit `ticket.agent` | Gruppe | Kunde (E-Mail-Adresse) |
 | Freshdesk, Freshservice | API-Schlüssel eines Agentenkontos | Gruppe bzw. Agentengruppe | Anfragender (E-Mail-Adresse) |
 | Znuny, OTRS | Login und Passwort eines Agenten | Queue, auf Wunsch Tickettyp | Kundenbenutzer (Login oder E-Mail-Adresse) |
+| Nextcloud Deck | Anmeldename und App-Passwort eines eigenen Kontos | Board, Liste für neue Karten, Liste für erledigte Karten | – |
 
 ### Znuny und OTRS vorbereiten
 
 Znuny nimmt Tickets über einen Webservice an. Laden Sie ihn unter **Einstellungen › Anbindungen › Ticketsysteme** in der Kachel **Znuny / OTRS** mit **Webservice für Znuny herunterladen** herunter und importieren Sie ihn in Znuny unter **Admin › Webservices › Webservice hinzufügen › Webservice importieren**. Lassen Sie den Namen `SentryAssets`. Der Agent braucht nur in der einen Queue die Rechte `create` und `ro`. Der Webservice nimmt jede Anfrage nur per POST an, damit das Passwort nie in einer Adresse steht, die ein Webserver protokolliert, und sein Debugger zeichnet nur Fehler auf. Stellen Sie die Debug-Stufe nicht niedriger: Darunter bewahrt Znuny jede Anfrage samt Passwort auf. Läuft Znuny unter einem Pfad wie `/otrs` oder `/znuny`, tragen Sie diesen als Pfad der Verbindung ein. Der Test prüft Anmeldung und Recht zur Suche; ob die Queue stimmt, zeigt das erste Ticket.
+
+### Nextcloud Deck vorbereiten
+
+Deck legt Karten statt Tickets an. Legen Sie in Nextcloud ein eigenes Konto für SentryAssets an, teilen Sie das Board mit ihm mit dem Recht **Bearbeiten** und erzeugen Sie für das Konto unter **Persönliche Einstellungen › Sicherheit** ein App-Passwort. In der Verbindung nennen Sie das Board mit seinem Titel, die Liste, in der neue Karten landen (etwa „Neu“), und die Liste, die „erledigt“ bedeutet (etwa „Erledigt“). Eine Karte gilt als erledigt, sobald sie in dieser Liste liegt oder in Deck als erledigt markiert, archiviert oder gelöscht ist; dazwischen kann sie durch beliebige Listen wandern. Läuft Nextcloud unter einem Pfad wie `/nextcloud`, tragen Sie diesen als Pfad ein. Der Test prüft Anmeldung, Board, Recht zum Bearbeiten und beide Listen.
 
 ## Verbindung einrichten
 
