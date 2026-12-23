@@ -1,6 +1,6 @@
 ---
 title: Dienste anbinden
-description: Mit Pro liest SentryAssets NetBird, Authentik, FortiGate, OPNsense, UniFi Network, Proxmox VE, Proxmox Backup Server, Keycloak und den bedingten Zugriff in Entra ID nach Zeitplan selbst aus und hält daraus einen Abschnitt der IT-Dokumentation aktuell, mit Vorschau und einem Konto, das nur lesen darf.
+description: Mit Pro liest SentryAssets NetBird, Authentik, FortiGate, OPNsense, UniFi Network und Proxmox Backup Server nach Zeitplan selbst aus und hält daraus einen Abschnitt der IT-Dokumentation aktuell, mit Vorschau und einem Konto, das nur lesen darf.
 head:
   - tag: title
     content: 'NetBird, Authentik, FortiGate und mehr automatisch dokumentieren | SentryAssets Docs'
@@ -22,10 +22,7 @@ SentryAssets liest einen Dienst nach Zeitplan selbst aus und schreibt das Ergebn
 | [FortiGate](#fortigate) | API | Schnittstellen, Zonen, Routen, Adressen, Dienste, virtuelle IPs, Firewall-Richtlinien, IPsec |
 | [OPNsense](#opnsense) | API | Schnittstellen, VLANs, Gateways, Routen, Aliase, Firewall-Regeln, WireGuard, IPsec |
 | [UniFi Network](#unifi-network) | API | Geräte, Netze, WLANs, Firewall-Zonen und -Regeln, ACL-Regeln, WAN, VPN, RADIUS |
-| [Proxmox VE](#proxmox-ve) | API | Cluster, Knoten und ihr Netzwerk, Speicher, Backup- und Replikations-Jobs, Hochverfügbarkeit, Firewall, SDN |
 | [Proxmox Backup Server](#proxmox-backup-server) | API | Datastores, Sync-, Verify- und Prune-Jobs, Remotes, Benachrichtigungsziele |
-| [Bedingter Zugriff in Entra ID](#bedingter-zugriff-in-entra-id) | Verbindung zu Entra ID | Richtlinien für bedingten Zugriff, benannte Standorte |
-| [Keycloak](#keycloak) | API | Anmeldung, Clients, Rollen, Gruppen, Identitätsanbieter, Benutzerverbund, Abläufe |
 
 Für jedes andere System liefert ein Skript in Ihrem Netz: [Externe Quellen](/pro/externe-quellen/).
 
@@ -33,7 +30,7 @@ Für jedes andere System liefert ein Skript in Ihrem Netz: [Externe Quellen](/pr
 
 <Steps>
 
-1. Legen Sie im Dienst ein Konto an, das nur lesen darf, und erzeugen Sie ein Token dafür: [NetBird](#netbird), [Authentik](#authentik), [FortiGate](#fortigate), [OPNsense](#opnsense), [UniFi Network](#unifi-network), [Proxmox VE](#proxmox-ve), [Proxmox Backup Server](#proxmox-backup-server), [Keycloak](#keycloak). Der [bedingte Zugriff in Entra ID](#bedingter-zugriff-in-entra-id) liest über die Verbindung zu Entra ID und braucht kein Token.
+1. Legen Sie im Dienst ein Konto an, das nur lesen darf, und erzeugen Sie ein Token dafür: [NetBird](#netbird), [Authentik](#authentik), [FortiGate](#fortigate), [OPNsense](#opnsense), [UniFi Network](#unifi-network), [Proxmox Backup Server](#proxmox-backup-server).
 
 2. Öffnen Sie **Einstellungen › Externe Quellen**. Unter **Anbindungen** steht jeder Dienst als Kachel mit Logo, der Zahl seiner Verbindungen und dem Stand, der zuerst Aufmerksamkeit braucht; **Alle**, **Netzwerk**, **Identität**, **Datensicherung** und **Eigene** filtern sie. Ein Hinweis darunter nennt die Inhaber der Marken. Wählen Sie die Kachel des Dienstes und dann **Dienst anbinden**. Tragen Sie Name, Adresse und Token ein. Die Adresse können Sie aus dem Browser übernehmen. Stammt das Zertifikat des Dienstes von einer eigenen CA, fügen Sie sie im PEM-Format hinzu.
 
@@ -179,64 +176,6 @@ Gelesen werden je Site Geräte, Netze, WLANs, Firewall-Zonen und -Regeln, ACL-Re
 
 Gelesen werden Datastores, Sync-, Verify- und Prune-Jobs mit Zeitplan und Aufbewahrung, Remotes und Benachrichtigungsziele. Wie voll ein Datastore ist und wann ein Job zuletzt lief, steht nicht darin, weil es sich ständig ändert. Inhalte von Backups, Passwörter und Schlüssel liest SentryAssets nie; von dem Konto eines Remotes nur Art und Realm. Darf das Token mehr als lesen, auch auf einem tieferen Pfad, liest SentryAssets nichts.
 
-## Proxmox VE
-
-<Steps>
-
-1. Legen Sie unter **Rechenzentrum › Berechtigungen › Benutzer** einen Benutzer an, zum Beispiel `sentryassets` im Realm **Proxmox VE authentication server**.
-
-2. Erzeugen Sie unter **Rechenzentrum › Berechtigungen › API-Token** ein Token für ihn, zum Beispiel `doku`, mit **Privilege Separation**. Tragen Sie Token-ID und Secret mit einem Gleichheitszeichen verbunden ein: `sentryassets@pve!doku=<Secret>`.
-
-3. Geben Sie unter **Rechenzentrum › Berechtigungen** dem Benutzer und dem Token je die Rolle **PVEAuditor** auf dem Pfad `/`, mit **Propagate**.
-
-4. Hat der Server noch sein Zertifikat ab Werk, tragen Sie die Datei `/etc/pve/pve-root-ca.pem` als eigene CA ein. Die Adresse nennt dann einen Namen aus dem Zertifikat und den Port 8006.
-
-</Steps>
-
-Nötig ist Proxmox VE 8.1 oder neuer. Gelesen werden Cluster und Knoten, das Netzwerk jedes Knotens, Speicher, Backup- und Replikations-Jobs, Hochverfügbarkeit, die Firewall des Clusters mit Sicherheitsgruppen, Aliasen und IP-Sets sowie SDN-Zonen und VNets. Die Gäste stehen schon im Inventar. Mailadressen der Backup-Jobs und Zugangsdaten von Speichern liest SentryAssets nie; ob ein Knoten oder eine Schnittstelle läuft, bleibt draußen, weil es sich ständig ändert.
-
-Darf das Token mehr als lesen, auch auf einem tieferen Pfad, oder hat es dort weniger Rechte, liest SentryAssets nichts.
-
-<Aside type="caution">
-Ein **NoAccess** auf einem Speicher, einer Zone oder einem Gast erkennt SentryAssets nicht: Proxmox VE lässt solche Pfade in der Liste der Rechte weg. Was das Token nicht sieht, fehlt dann ohne Hinweis auf der Seite. Setzen Sie für dieses Token deshalb keines.
-</Aside>
-
-## Bedingter Zugriff in Entra ID
-
-SentryAssets liest die Richtlinien für bedingten Zugriff über die [Verbindung zu Entra ID](/pro/entra/) dieses Mandanten, mit derselben App-Registrierung. Ein eigenes Token und eine Adresse brauchen Sie nicht.
-
-<Steps>
-
-1. Richten Sie zuerst unter **Entra ID und Intune** die Verbindung ein und testen Sie sie.
-
-2. Fügen Sie der App im Microsoft Entra Admin Center unter **API-Berechtigungen** die Anwendungsberechtigung `Policy.Read.All` von Microsoft Graph hinzu und erteilen Sie die Administratorzustimmung.
-
-3. Wählen Sie unter **Externe Quellen** die Kachel **Bedingter Zugriff** und lesen Sie.
-
-</Steps>
-
-Richtlinien für bedingten Zugriff gibt es mit Microsoft Entra ID P1 oder P2. Gelesen werden die Richtlinien mit Status, wem sie gelten und wem nicht, Apps und Aktionen, Bedingungen, Zugriffssteuerung und Sitzung, dazu die benannten Standorte. Personen und Apps des Verzeichnisses stehen nur als Zahl auf der Seite, Gruppen und bekannte Administratorrollen mit Namen.
-
-Die App darf nur die Berechtigungen haben, die die Verbindung braucht, und `Policy.Read.All`. Hat sie eine weitere, auch eine nur lesende wie `Mail.Read` oder `BitlockerKey.Read.All`, eine Verzeichnisrolle, die nicht nur liest, oder handelt sie im Namen von Personen, liest SentryAssets nichts. Anlegen dürfen den Dienst nur Personen, die auch die Verbindung zu Entra ID sehen.
-
-## Keycloak
-
-<Steps>
-
-1. Legen Sie im Realm, den SentryAssets lesen soll, unter **Clients** einen Client an, zum Beispiel `sentryassets`: OpenID Connect, **Client authentication** an, als einzigen Ablauf **Service accounts roles**.
-
-2. Geben Sie ihm auf dem Reiter **Service accounts roles** über **Assign role** und den Filter **Filter by clients** die Rollen `view-realm`, `view-clients`, `view-users` und `view-identity-providers` von `realm-management`.
-
-3. Tragen Sie Client-ID und Secret vom Reiter **Credentials** mit einem Doppelpunkt verbunden ein: `sentryassets:<Secret>`. SentryAssets holt damit bei jedem Lesen ein kurzlebiges Token.
-
-4. Als Adresse genügt die des Realms, etwa `https://sso.example.com/realms/firma` aus **Realm settings › Endpoints**.
-
-</Steps>
-
-Nötig ist Keycloak 24 oder neuer. Gelesen werden Einstellungen zur Anmeldung, Clients mit ihren Abläufen, Weiterleitungen und PKCE, Rollen des Realms, Gruppen, Identitätsanbieter, Benutzerverbund, Authentifizierungsabläufe mit ihren Schritten und erforderliche Aktionen. Benutzer stehen nur als Zahl auf der Seite; `view-users` braucht SentryAssets nur, um die Rollen des eigenen Kontos zu prüfen und die Benutzer zu zählen. Secrets von Clients und Identitätsanbietern, Konto und Passwort des Verzeichnisses und die Zugangsdaten des Mailservers speichert und zeigt SentryAssets nie.
-
-Mit einer Rolle, die ändert, etwa `manage-users` oder `realm-admin`, liest SentryAssets nichts. Ebenso, wenn im Realm feingranulare Admin-Rechte (**Admin Permissions**) eingeschaltet sind: Richtlinien könnten dem Konto dann mehr erlauben, als seine Rollen zeigen. Den Realm `master` liest SentryAssets nicht, weil er alle anderen verwaltet.
-
 ## Im Blick behalten
 
 Die Liste **Angebundene Dienste** zeigt Stand, letzte Lesung, Seite und die Person, in deren Namen gespeichert wird.
@@ -256,9 +195,9 @@ Scheitert das Lesen, bleibt der bisherige Text stehen. Nach dem zweiten Fehlschl
 ## Rechte und Sicherheit
 
 - Einrichten dürfen **Administrator** und **Informationssicherheit**; die Administration kann das Recht [anders vergeben](/pro/rollen-anpassen/). Wer die Seite wählt, muss sie bearbeiten dürfen; gespeichert wird mit den Rechten dieser Person.
-- SentryAssets liest nur. Es ruft bei NetBird ausschließlich fest benannte lesende Werkzeuge auf und bei den übrigen Diensten nur `GET` auf feste Pfade; Keycloak holt vorher mit einem `POST` an den Token-Endpunkt desselben Realms ein kurzlebiges Token, das Secret nur im Inhalt der Anfrage. Vor dem Lesen prüft es, so weit der Dienst es zulässt, ob das Token mehr darf als nötig, und liest dann nichts. Den eigentlichen Schutz gibt das Konto ohne Schreibrechte.
+- SentryAssets liest nur. Es ruft bei NetBird ausschließlich fest benannte lesende Werkzeuge auf und bei den übrigen Diensten nur `GET` auf feste Pfade. Vor dem Lesen prüft es, so weit der Dienst es zulässt, ob das Token mehr darf als nötig, und liest dann nichts. Den eigentlichen Schutz gibt das Konto ohne Schreibrechte.
 - Ganz oder gar nicht: Fehlt ein Recht, ist eine Antwort unvollständig oder zählt der Dienst mehr Einträge, als er liefert, bleibt der bisherige Text stehen.
-- Das Token wird verschlüsselt gespeichert, nie wieder angezeigt und erneut verlangt, wenn sich Dienst, Adresse oder CA ändern. Der bedingte Zugriff speichert kein Token: Er meldet sich an wie die Verbindung zu Entra ID.
+- Das Token wird verschlüsselt gespeichert, nie wieder angezeigt und erneut verlangt, wenn sich Dienst, Adresse oder CA ändern.
 - Verbindungen baut nur der Job-Worker auf, über TLS 1.3 mit Zertifikatsprüfung und ohne Umleitungen. Erlaubt sind von Haus aus private Netze und das Internet; enger wird es mit [`SA_DOC_SERVICE_ALLOWED_NETWORKS`](/reference/konfiguration/).
 - Ist die Seite Nachweis einer Anforderung, zählt eine Änderung wie jede neue Fassung: Eine Freigabe der Umsetzung muss danach neu erteilt werden.
 - Höchstens 20 Dienste, jeder füllt eine Seite. Im Übungsmandanten gibt es sie nicht.
