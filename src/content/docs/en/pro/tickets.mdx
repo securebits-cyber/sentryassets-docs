@@ -36,7 +36,7 @@ Znuny takes tickets through a web service. Download it under **Settings › Conn
 
 ### Preparing Nextcloud Deck
 
-Deck creates cards instead of tickets. Add an account of its own for SentryAssets in Nextcloud, share the board with it with the right to **edit**, and create an app password for the account under **Personal settings › Security**. In the connection you name the board by its title, the list new cards go to (such as "New") and the list that means done (such as "Done"). A card counts as done once it lies in that list or is marked done, archived or deleted in Deck; in between it may move through any lists. If Nextcloud runs below a path such as `/nextcloud`, enter it as the path. The test checks sign-in, the board, the right to edit and both lists.
+Deck creates cards instead of tickets. Add an account of its own for SentryAssets in Nextcloud, share the board with it with the right to **edit**, and create an app password for the account under **Personal settings › Security**. In the connection you name the board by its title, the list new cards go to (such as "New") and the list that means done (such as "Done"). A card counts as done once it lies in that list or is marked done, archived or deleted in Deck; in between it may move through any lists. If Nextcloud runs below a path such as `/nextcloud`, enter it as the path. The test checks sign-in, the board, the right to edit and both lists. If the account sees several boards of the same title, it fails: anyone in your Nextcloud may share a board with the account, and cards with data from the inventory should not land on someone else's board. So use the account for SentryAssets only and give the board a unique title.
 
 ## Setting up a connection
 
