@@ -91,13 +91,13 @@ For ten equal phones or a set of monitors, enter a number from 1 to 100 under **
 
 ## The asset in detail
 
-A click on an asset opens its page. At the top are the lifecycle, a note such as **Orphaned** and the buttons **Print label**, **Edit** and **Delete**. Below are the tabs:
+A click on an asset opens its page. Below its name stand the device class, category and location, then the lifecycle, a note such as **Orphaned** and the buttons **Print label** and **Edit**. **Delete** is in the menu **⋯** beside them (“More actions”). Below are the tabs:
 
 <img src="/screens/asset-detail-en.webp" alt="The page of a server: at the top its status and actions, below them the tabs from overview to history and cards such as profile, state, picture, handover and disposal; sample data." width="1192" height="853" loading="lazy" decoding="async" />
 
 | Tab | Content |
 |---|---|
-| **Overview** | **Profile** with device class, type, inventory number, location, owner, cost center, system, **Last seen**, **Recorded on** and **Captured by** (person, agent or system, for imports the origin such as “GLPI · Network devices 42” or “Snipe-IT · Asset 17”); plus **Protection requirement** with **Overall (maximum)**, **Technical details**, **Category fields**, **Suppliers**, **State** and **Picture** |
+| **Overview** | **Profile** with device class, type, inventory number, location, owner, cost center, system, **Last seen**, **Recorded on** and **Captured by** (person, agent or system, for imports the origin such as “GLPI · Network devices 42” or “Snipe-IT · Asset 17”); plus **Protection requirement** as three tiles confidentiality, integrity and availability with **Overall (maximum)**, the [security profile](#security-profile), **Technical details**, **Category fields**, **Suppliers**, **State** and **Picture** |
 | **Health** | What the agent reports: processor, memory, disks, graphics and network with throughput, plus the **Security state** (disk encryption, antivirus, firewall, automatic updates, Secure Boot, screen lock). Only for roles allowed to see agents. |
 | **Software** | Installed software as the agent reports it |
 | **Relations** | What the asset depends on, runs on and belongs to |
@@ -105,6 +105,10 @@ A click on an asset opens its page. At the top are the lifecycle, a note such as
 | **Documents** | Linked documents |
 | **Contracts** | Linked contracts |
 | **History** | When the asset was created and changed, by whom (person, agent or system) and which fields changed, up to 200 entries. Values and persons are in the audit log. |
+
+### Security profile
+
+If the asset is a target object of the Edition 2023, itself or through its category, the overview shows the card **Security profile**: for every modelled module, how many per cent of its requirements are fulfilled. Implemented and dispensable requirements count as fulfilled. With five to ten modules a radar stands on the left; the modules with title, bar and per cent always stand on the right. A sentence names the modules below 60 %; with a high protection need they are the first candidates for the risk analysis. **Open check** opens the IT-Grundschutz check of the target object. Roles that may read the Grundschutz see the card.
 
 Personal category fields are seen by authorised roles only; the others see the note “Personal fields (…) are visible to authorised roles only.”
 

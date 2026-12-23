@@ -36,9 +36,11 @@ Die erste Karte heißt **Nächster bester Schritt** und nennt genau eine Sache m
 4. Ohne offene Aufgabe der nächste Schritt im IT-Grundschutz, etwa **Grundschutz-Katalog importieren**, **Informationsverbund festlegen** oder „… Anforderungen noch nicht bewertet“, sofern Ihre Rolle ihn gehen darf.
 5. Ist nichts zu tun: **Alles erledigt**.
 
-Darunter zeigt die Leiste **IT-Grundschutz-Ablauf** die Schritte **Geltungsbereich**, **Strukturanalyse**, **Schutzbedarf**, **Modellierung**, **Grundschutz-Check** und **Risikoanalyse**, je mit einer kurzen Angabe wie „… % mit Verantwortlichem“ oder „… von … bewertet“. Der Schritt, zu dem der nächste beste Schritt gehört, ist hervorgehoben; Schritte, die es noch nicht gibt, stehen als „in Vorbereitung“. Mehr dazu unter [IT-Grundschutz](/guides/grundschutz/).
+Rechts daneben zeigt der **IT-Grundschutz-Ablauf** als sechs Punkte die Schritte **Geltungsbereich**, **Strukturanalyse**, **Schutzbedarf**, **Modellierung**, **Grundschutz-Check** und **Risikoanalyse**, je mit einer kurzen Angabe wie „… % mit Verantwortlichem“ oder „… von … bewertet“. Der Schritt, zu dem der nächste beste Schritt gehört, ist hervorgehoben; Schritte, die es noch nicht gibt, stehen als „in Vorbereitung“. Mehr dazu unter [IT-Grundschutz](/guides/grundschutz/).
 
 ### Kennzahlen
+
+Jede Kennzahl hat links eine Kachel in der Farbe ihres Bereichs (Bestand blau, Erfassung grün, Compliance violett). Rot, Gelb oder Grün steht nur beim Vergleichswert.
 
 | Kennzahl | Bedeutung | Klick führt zu |
 |---|---|---|
@@ -46,8 +48,18 @@ Darunter zeigt die Leiste **IT-Grundschutz-Ablauf** die Schritte **Geltungsberei
 | **Agent-Abdeckung** | wie viele Server, VMs und Clients sich mit Agent melden | Agents |
 | **Ohne Verantwortlichen** | Assets ohne verantwortliche Person, verglichen mit dem Stand vor einer Woche | Asset-Liste, gefiltert |
 | **Verwaist (> 30 Tage)** | Assets, die seit über 30 Tagen keine Quelle mehr meldet | Asset-Liste, gefiltert |
+| **Grundschutz-Check** | wie viele Anforderungen des Checks bewertet sind, in der Edition 2023 oder in Grundschutz++ | Grundschutz-Check |
+| **Dokumente laufen ab** | Dokumente, die bald oder schon nicht mehr gültig sind | Dokumente |
 
-Den Vergleich zur Vorwoche gibt es erst, wenn SentryAssets sieben Tage Daten hat („Vergleich zur Vorwoche nach 7 Tagen“).
+Den Vergleich zur Vorwoche gibt es erst, wenn SentryAssets sieben Tage Daten hat („Vergleich zur Vorwoche nach 7 Tagen“). Grundschutz-Check und Dokumente sehen Sie nur, wenn Ihre Rolle sie lesen darf.
+
+### Diagramme
+
+Jedes Diagramm hat die Zahlen daneben, damit es sich auch ohne Farben und mit einem Screenreader lesen lässt.
+
+- **Assets nach Geräteklasse:** ein Ring mit der Gesamtzahl in der Mitte. Die vier größten Klassen haben eigene Farben, die übrigen stehen zusammen als **Sonstige**. **Alle ansehen** öffnet die Asset-Liste.
+- **Neu erfasste Geräte:** je Tag der letzten 14 Tage, **per Agent** als durchgezogene Linie und **auf anderem Weg** (von Hand, per Netzscan, Import oder Verzeichnis) gestrichelt. Daneben stehen die Summen und die Zahl der 14 Tage davor. Darf Ihre Rolle keine Agents sehen, gibt es nur die Summe ohne Aufteilung. Die Tage gelten in UTC.
+- **Grundschutz-Check:** ein Balken in den Farben der Status **Erfüllt**, **Teilweise**, **Nicht erfüllt**, **Entbehrlich** und **Nicht bewertet**, darunter die Anzahl je Status. **Öffnen** führt in den Check.
 
 ### Weitere Karten
 
