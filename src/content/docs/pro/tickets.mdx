@@ -1,9 +1,9 @@
 ---
 title: Tickets
-description: Mit Pro werden Abweichungen von Prüfregeln und Anliegen zu Assets Tickets in Jira, GitLab, YouTrack oder Zammad.
+description: Mit Pro werden Abweichungen von Prüfregeln und Anliegen zu Assets Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Freshservice oder Znuny.
 head:
   - tag: title
-    content: Tickets in Jira, GitLab, YouTrack, Zammad | SentryAssets Docs
+    content: Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Znuny | SentryAssets Docs
 sidebar:
   label: Tickets
   order: 11
@@ -17,7 +17,20 @@ Eine Abweichung von einer [Prüfregel](/pro/pruefregeln/) wird mit einem Klick a
 
 ## Unterstützte Systeme
 
-Jira (Cloud und Data Center), GitLab, YouTrack und Zammad. Bis zu drei Verbindungen je Organisation.
+Jira (Cloud und Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice und Znuny (auch OTRS Community Edition 6). Bis zu drei Verbindungen je Organisation.
+
+| System | Anmeldung | Ziel | Für wen |
+|---|---|---|---|
+| Jira | API-Token (Cloud mit E-Mail-Adresse) oder Personal Access Token | Projekt und Vorgangstyp | – |
+| GitLab | Projekt-Token, Rolle Reporter, Bereich api | Projekt | – |
+| YouTrack | Permanent Token | Projekt (Kurzname) | – |
+| Zammad | Token mit `ticket.agent` | Gruppe | Kunde (E-Mail-Adresse) |
+| Freshdesk, Freshservice | API-Schlüssel eines Agentenkontos | Gruppe bzw. Agentengruppe | Anfragender (E-Mail-Adresse) |
+| Znuny, OTRS | Login und Passwort eines Agenten | Queue, auf Wunsch Tickettyp | Kundenbenutzer (Login oder E-Mail-Adresse) |
+
+### Znuny und OTRS vorbereiten
+
+Znuny nimmt Tickets über einen Webservice an. Laden Sie ihn unter **Einstellungen › Anbindungen › Ticketsysteme** in der Kachel **Znuny / OTRS** mit **Webservice für Znuny herunterladen** herunter und importieren Sie ihn in Znuny unter **Admin › Webservices › Webservice hinzufügen › Webservice importieren**. Lassen Sie den Namen `SentryAssets`. Der Webservice nimmt jede Anfrage nur per POST an, damit das Passwort nie in einer Adresse steht, die ein Webserver protokolliert, und sein Debugger zeichnet nur Fehler auf. Läuft Znuny unter einem Pfad wie `/otrs` oder `/znuny`, tragen Sie diesen als Pfad der Verbindung ein. Der Test prüft Anmeldung und Recht zur Suche; ob die Queue stimmt, zeigt das erste Ticket.
 
 ## Verbindung einrichten
 

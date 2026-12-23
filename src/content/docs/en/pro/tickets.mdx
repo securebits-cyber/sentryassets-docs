@@ -1,9 +1,9 @@
 ---
 title: Tickets
-description: With Pro, deviations from check rules and concerns about assets become tickets in Jira, GitLab, YouTrack or Zammad.
+description: With Pro, deviations from check rules and concerns about assets become tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Freshservice or Znuny.
 head:
   - tag: title
-    content: Tickets in Jira, GitLab, YouTrack, Zammad | SentryAssets Docs
+    content: Tickets in Jira, GitLab, YouTrack, Zammad, Freshdesk, Znuny | SentryAssets Docs
 sidebar:
   label: Tickets
   order: 11
@@ -17,7 +17,20 @@ A deviation from a [check rule](/en/pro/pruefregeln/) becomes a ticket in one cl
 
 ## Supported systems
 
-Jira (Cloud and Data Center), GitLab, YouTrack and Zammad. Up to three connections per organisation.
+Jira (Cloud and Data Center), GitLab, YouTrack, Zammad, Freshdesk, Freshservice and Znuny (also OTRS Community Edition 6). Up to three connections per organisation.
+
+| System | Sign-in | Target | On behalf of |
+|---|---|---|---|
+| Jira | API token (Cloud with e-mail address) or personal access token | Project and issue type | – |
+| GitLab | Project access token, role Reporter, scope api | Project | – |
+| YouTrack | Permanent token | Project (short name) | – |
+| Zammad | Token with `ticket.agent` | Group | Customer (e-mail address) |
+| Freshdesk, Freshservice | API key of an agent account | Group or agent group | Requester (e-mail address) |
+| Znuny, OTRS | Login and password of an agent | Queue, optionally ticket type | Customer user (login or e-mail address) |
+
+### Preparing Znuny and OTRS
+
+Znuny takes tickets through a web service. Download it under **Settings › Connections › Ticket systems** on the tile **Znuny / OTRS** with **Download the web service for Znuny** and import it in Znuny under **Admin › Web Services › Add Web Service › Import web service**. Keep the name `SentryAssets`. The web service takes every request by POST only, so the password never stands in an address a web server logs, and its debugger records errors only. If Znuny runs below a path such as `/otrs` or `/znuny`, enter it as the connection's path. The test checks sign-in and the right to search; the first ticket shows whether the queue is right.
 
 ## Setting up a connection
 
