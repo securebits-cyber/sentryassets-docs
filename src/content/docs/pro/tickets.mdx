@@ -62,6 +62,12 @@ Auf der **Übersicht** eines Assets zeigt die Karte **Tickets** die letzten Tick
 
 Der Titel im Ticketsystem nennt Betreff und Asset, der Text geht wie geschrieben hinaus, ohne dass Formatierung oder Erwähnungen ausgeführt werden. Anlegen dürfen Personen, die Tickets anlegen **und** das Asset ändern dürfen; je Asset sind höchstens zehn Tickets zugleich offen. Wer nur lesen darf, sieht die Karte ohne **Ticket anlegen**.
 
+## Offene Tickets auf der Startseite und in den Aufgaben
+
+Jedes Ticket, das SentryAssets angelegt hat, bleibt eine Aufgabe in der [Glocke](/guides/benachrichtigungen/), in der Aufgaben-Inbox und in den Aufgabenmails, bis das Ticketsystem es schließt. Tickets, die nicht angelegt werden konnten, stehen vorn und rot; öffnen Sie sie unter **Automatisierung › Tickets** und senden Sie sie erneut. Die Startseite zeigt die Karte **Offene Tickets** mit der Zahl der offenen Tickets, davon die nicht angelegten, und den ersten fünf mit Link ins Ticketsystem. Ohne offenes Ticket bleibt die Karte weg.
+
+Karte und Aufgaben sieht, wer Tickets lesen darf. Tickets aus Ein- und Austritten zählen nur für Personen, die personenbezogene Daten lesen dürfen. Eine Aufgabenmail nennt nur die Anzahl, keine Namen.
+
 ## Verhalten
 
 - Tickets erstellt der Job-Worker, nur in Netzen, die der Betreiber erlaubt (`SA_TICKET_ALLOWED_NETWORKS`, Standard: private Netze; `public` für ein Ticketsystem im Internet), über TLS 1.3 mit Zertifikatsprüfung.
