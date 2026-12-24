@@ -83,7 +83,7 @@ Das BSI erneuert den Grundschutz++-Katalog laufend, und Gesetze wie NIS-2, DSGVO
 1. Öffnen Sie **Einstellungen › Systemzustand**.
 2. Lesen Sie auf der Karte **Neue Fassungen von Vorgaben**, was die Prüfung sendet und welche Verbindungen sie braucht, und wählen Sie **Prüfung auf neue Fassungen einschalten**.
 
-Eingeschaltet fragt der Job-Worker sofort und danach einmal täglich die Adresse `https://sentry-assets.de/catalogs/v1/latest.json` ab. Sie nennt die neuesten Fassungen des Grundschutz++-Katalogs und des IT-Grundschutz-Kompendiums Edition 2023 mit ihrer Prüfsumme und je Gesetz das Datum der letzten Änderung. Die Anfrage enthält nichts über Ihre Installation, wie bei der Update-Prüfung.
+Eingeschaltet fragt der Job-Worker sofort und danach einmal täglich die Adresse `https://sentry-assets.de/catalogs/v1/latest.json` ab. Sie nennt die neuesten Fassungen des Grundschutz++-Katalogs und des IT-Grundschutz-Kompendiums Edition 2023 mit ihrer Prüfsumme und je Gesetz das Datum der letzten Änderung. Die Anfrage enthält nichts über Ihre Installation, wie bei der Update-Prüfung. Daneben liest der Worker die Signatur `latest.json.sig` und nimmt die Liste nur an, wenn der Hersteller sie mit seinem Schlüssel signiert hat; die öffentlichen Schlüssel bringt SentryAssets mit. Ohne passende Signatur gilt die Abfrage als gescheitert. Solange eine Version von SentryAssets noch keinen Schlüssel kennt, sagt die Karte, dass der Hersteller die Liste noch nicht anbietet, und bietet keinen Schalter an.
 
 Was daraus folgt, zeigt die Karte **Vorgaben und Fassungen** auf der Seite **Grundschutz**, siehe [Neue Fassungen von Katalogen und Gesetzen](/guides/grundschutz/#neue-fassungen-von-katalogen-und-gesetzen).
 

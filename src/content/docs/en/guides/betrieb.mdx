@@ -83,7 +83,7 @@ The BSI renews the Grundschutz++ catalogue continually, and laws such as NIS 2, 
 1. Open **Settings › System health**.
 2. Read on the card **New versions of regulations** what the check sends and which connections it needs, and choose **Switch on the check for new versions**.
 
-Switched on, the job worker asks `https://sentry-assets.de/catalogs/v1/latest.json` at once and then once a day. It names the newest versions of the Grundschutz++ catalogue and of the IT-Grundschutz Kompendium Edition 2023 with their checksums, and for each law the date of its last change. The request contains nothing about your installation, as with the update check.
+Switched on, the job worker asks `https://sentry-assets.de/catalogs/v1/latest.json` at once and then once a day. It names the newest versions of the Grundschutz++ catalogue and of the IT-Grundschutz Kompendium Edition 2023 with their checksums, and for each law the date of its last change. The request contains nothing about your installation, as with the update check. Next to it the worker reads the signature `latest.json.sig` and takes the list only if the vendor signed it with its key; SentryAssets ships the public keys. Without a matching signature the request counts as failed. As long as a version of SentryAssets knows no key yet, the card says that the vendor does not offer the list yet and offers no switch.
 
 What follows from it is shown by the card **Regulations and versions** on the **Grundschutz** page, see [New versions of catalogues and laws](/en/guides/grundschutz/#new-versions-of-catalogues-and-laws).
 
