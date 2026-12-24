@@ -60,6 +60,17 @@ Locked ticks carry a lock and the reason:
 
 The administration is no base for custom roles. Other permissions only the administration holds by default, such as managing agents, may be taken from it or given to another role.
 
+## Permissions that come with a wider one
+
+Some permissions go up in a wider one: whoever edits purchase requests also decides on them; whoever changes the ISMS or data protection also approves there; whoever edits documents also uploads their own. When you give a role the wider permission, it gets the narrow one too. While it holds the wider one, the narrow one is locked, and the lock says why. To take it away, take the wider one first.
+
+| Narrow permission | comes with |
+|---|---|
+| Decide on purchase requests | Create and change purchase requests |
+| Upload own documents | Create and change documents |
+| ISMS: approve and accept risks | Change the ISMS |
+| Data protection: decide and approve | Change data protection |
+
 ## Far-reaching permissions
 
 Some permissions reach past the organisation's data: they set up credentials for other systems, send data out, let devices or foreign systems in, or reveal the trail of everyone's actions. Their row carries the mark **Far-reaching**. When you give such a permission to a role that lacks it by default, the page asks first and says what the role can do with it. Taking it away, and giving back a default permission that was taken, need no confirmation.
