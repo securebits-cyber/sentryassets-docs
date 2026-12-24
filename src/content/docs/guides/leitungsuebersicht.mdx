@@ -1,0 +1,66 @@
+---
+title: Leitungsübersicht für die Geschäftsleitung
+description: Was die Geschäftsleitung nach der Anmeldung sieht, welche Entscheidungen sie mit eigenem Konto trifft und was ihr verborgen bleibt.
+head:
+  - tag: title
+    content: Leitungsübersicht für die Geschäftsleitung | SentryAssets Docs
+sidebar:
+  label: Leitungsübersicht
+  order: 51
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Die Rolle **Geschäftsleitung** ist für die Leitung Ihrer Organisation gedacht. Sie liest, wie Grundschutz, ISMS, NIS2 und Datenschutz stehen, und trifft die Entscheidungen, die Gesetz und Standard der Leitung zuschreiben, mit ihrem eigenen Konto. Technisch ändert sie nichts. Nach der Anmeldung sieht sie statt der Übersicht die **Leitungsübersicht**.
+
+Die Rolle und die Leitungsübersicht gehören zu jeder Edition. Die Freigaben im ISMS, bei NIS2 und im Datenschutz gelten nur, solange das jeweilige Add-on freigeschaltet ist.
+
+## Voraussetzungen
+
+- Ein Konto mit der Rolle **Geschäftsleitung**. Bei lokalen Konten wählt die Administration sie unter **Einstellungen › Benutzer**, bei OIDC ordnen Sie eine Gruppe der Rolle `management` zu ([Rollen und Rechte](/reference/rollen/)).
+- Mit [Pro](/pro/rollen-anpassen/) lässt sich eine eigene Rolle auf Basis der Geschäftsleitung anlegen. Auch sie bekommt die Leitungsübersicht.
+- Für die Bestätigungen nach NIS2 verknüpft die Administration das Konto mit dem Mitglied der Leitung ([NIS2](/pro/nis2/)).
+
+## Was die Leitungsübersicht zeigt
+
+<Steps>
+
+1. **Ihre Entscheidungen.** Alles, was auf die Leitung wartet, jeweils mit einem Button, der direkt zur Entscheidung führt. Der dringendste Button ist gefüllt.
+   - eine Leitlinie zur Informationssicherheit, die vollständig ist und auf Freigabe wartet;
+   - Richtlinien des ISMS oder des Datenschutzes mit einem Entwurf;
+   - Datenschutz-Folgenabschätzungen, die beschrieben und bewertet sind und eine Entscheidung brauchen;
+   - der eingereichte Tätigkeitsbericht des Datenschutzbeauftragten;
+   - Beschlüsse nach NIS2, die Sie als Mitglied der Leitung noch bestätigen;
+   - Beschaffungsanträge, die auf Genehmigung warten.
+
+2. **Fristen.** Kündigungsfristen und Laufzeiten von Verträgen, Lizenzen, Support und Garantie, ablaufende Zertifikate und Dokumente, die Registrierung nach NIS2 und fällige Prüfungen im Grundschutz, dazu die Wiedervorlage von Leitlinie, Richtlinien und Managementbewertung.
+
+3. **Stand auf einen Blick.** Der Grundschutz-Check als Balken, die laufenden Kosten aus Lizenzen und Verträgen je Jahr und Monat (netto, mit Link zum Kostenbericht) und je Add-on eine Karte mit den erledigten Schritten. Das ISMS nennt dazu die offenen Risiken und die Akzeptanzen, die zu erneuern sind.
+
+4. **Stand der Bereiche.** Die Kacheln der Compliance mit ihren Zahlen und deren Entwicklung seit gestern, in 7 oder in 30 Tagen, wie auf der [Übersicht je Bereich](/guides/uebersicht/).
+
+</Steps>
+
+Technische Kacheln wie Agents, Discovery-Quellen oder Geräteklassen fehlen hier. Die übrigen Seiten erreicht die Geschäftsleitung über die Navigation, soweit ihre Rolle sie lesen darf.
+
+## Entscheiden mit eigenem Konto
+
+| Wo | Was die Geschäftsleitung tut |
+|---|---|
+| ISMS › Leitlinie und Verantwortung | Sie liest den Entwurf und hält mit **Zur Freigabe** Datum, Name und die nächste Überprüfung fest. Vorgeschlagen wird die benannte Leitung; der Name bleibt eine Eingabe, damit auch eine Entscheidung im Gremium passt. |
+| ISMS › Richtlinien, Datenschutz › Richtlinien | Sie gibt den Entwurf einer Richtlinie mit **Freigabe erfassen** frei. Bearbeiten und Verwerfen bleibt dem ISB oder dem Datenschutz. |
+| ISMS › Risikoanalyse | Sie akzeptiert ein bewertetes Restrisiko mit **Akzeptieren lassen**. Einstufen, behandeln und löschen bleibt dem ISB. |
+| Datenschutz › Folgenabschätzung | Sie wählt die Entscheidung, das Datum und ob sie der Stellungnahme folgt, und speichert mit **Entscheidung speichern**. SentryAssets trägt ihren Namen ein. Ändert sie eine Entscheidung, wird eine abgeschlossene Folgenabschätzung wieder zum Entwurf. |
+| Datenschutz › Tätigkeitsbericht | Sie nimmt den eingereichten Bericht zur Kenntnis. |
+| NIS2 › Pflichten der Leitung | Sie bestätigt Beschlüsse und die Überwachung mit dem verknüpften Konto. |
+| Beschaffung | Sie genehmigt oder lehnt einen Antrag ab und nimmt die Entscheidung bei Bedarf zurück. Bestellen, Wareneingang und Ändern bleiben der Bearbeitung. |
+
+Jede Entscheidung steht im Audit-Log unter dem Konto, das sie getroffen hat. Hat die Leitung kein Konto, trägt der ISB oder der Datenschutz ihre Entscheidung wie bisher ein.
+
+## Was verborgen bleibt
+
+Die Geschäftsleitung sieht Dokumente bis **streng vertraulich**, aber keine personenbezogenen Felder und Kontakte, keine Betroffenenanfragen, keine vertrauliche Akte des Datenschutzbeauftragten, keine Sicherheitsvorfälle im Einzelnen und kein Audit-Log. Agents, Asset-Ausgaben und Sicherheitsschlüssel sind nicht Teil der Rolle.
+
+<Aside type="note">
+E-Mails zu Freigaben kann die Geschäftsleitung noch nicht abonnieren. Die Aufgaben erscheinen in der Leitungsübersicht, unter **Aufgaben** und an der Glocke.
+</Aside>

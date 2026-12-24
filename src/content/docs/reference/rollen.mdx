@@ -1,6 +1,6 @@
 ---
 title: Rollen und Rechte
-description: Die sechs Rollen von SentryAssets und was jede standardmäßig darf, von der Administration bis zum reinen Lesen; mit Pro anpassbar.
+description: Die sieben Rollen von SentryAssets und was jede standardmäßig darf, von der Administration bis zum reinen Lesen; mit Pro anpassbar.
 head:
   - tag: title
     content: Rollen und Rechte im Überblick | SentryAssets Docs
@@ -9,7 +9,7 @@ sidebar:
   order: 3
 ---
 
-SentryAssets kennt sechs feste Rollen mit Standardrechten; mit [Pro](/pro/rollen-anpassen/) passt die Administration sie an und legt eigene Rollen an. Bei lokalen Konten legt die Administration die Rolle unter **Einstellungen › Benutzer** fest ([Lokale Konten](/guides/einrichtung/#lokale-konten)); bei OIDC-Konten kommt sie bei jeder Anmeldung aus den Gruppen des Identity Providers ([Anmeldung mit OIDC](/guides/einrichtung/#anmeldung-mit-oidc-optional)). Unter **Einstellungen › Rollen und Rechte** sehen Administration, Informationssicherheit, Datenschutz und Prüfung dieselbe Tabelle, gegen die jede Anfrage geprüft wird, mit allen Anpassungen der Organisation.
+SentryAssets kennt sieben feste Rollen mit Standardrechten; mit [Pro](/pro/rollen-anpassen/) passt die Administration sie an und legt eigene Rollen an. Bei lokalen Konten legt die Administration die Rolle unter **Einstellungen › Benutzer** fest ([Lokale Konten](/guides/einrichtung/#lokale-konten)); bei OIDC-Konten kommt sie bei jeder Anmeldung aus den Gruppen des Identity Providers ([Anmeldung mit OIDC](/guides/einrichtung/#anmeldung-mit-oidc-optional)). Unter **Einstellungen › Rollen und Rechte** sehen Administration, Informationssicherheit, Datenschutz und Prüfung dieselbe Tabelle, gegen die jede Anfrage geprüft wird, mit allen Anpassungen der Organisation.
 
 | Rolle | Kennung | Gedacht für |
 |---|---|---|
@@ -17,56 +17,71 @@ SentryAssets kennt sechs feste Rollen mit Standardrechten; mit [Pro](/pro/rollen
 | Informationssicherheit | `isb` | Informationssicherheitsbeauftragte: Inventar und IT-Grundschutz vollständig, Audit-Log, Lizenzschlüssel |
 | Bearbeitung | `editor` | IT-Team im Alltag: Inventar, Standorte, Lizenzen, Verträge, Dokumente, Grundschutz-Check pflegen |
 | Datenschutz | `dpo` | Datenschutzbeauftragte: alles lesen wie die Prüfung, dazu personenbezogene Felder, Kontakte und streng vertrauliche Dokumente; lädt eigene Nachweise hoch, ändert im Kern sonst nichts |
+| Geschäftsleitung | `management` | Leitung der Organisation: Übersichten, Berichte, Kosten und den Stand von Grundschutz, ISMS, NIS2 und Datenschutz samt Risiken lesen, Dokumente bis streng vertraulich; entscheidet mit eigenem Konto über Freigaben und Beschaffungsanträge, ändert technisch nichts und sieht keine personenbezogenen Felder ([Leitungsübersicht](/guides/leitungsuebersicht/)) |
 | Prüfung (nur lesend) | `auditor` | interne oder externe Prüfung: alles lesen einschließlich Audit-Log, nichts ändern |
 | Lesend | `viewer` | Auskunft: Inventar und Verwaltung lesen |
 
-Passt bei der Anmeldung mehr als eine Gruppe, gilt die erste in dieser Reihenfolge: Administrator, Informationssicherheit, Bearbeitung, Datenschutz, Prüfung, Lesend; eine eigene Rolle zählt mit ihrer Basisrolle, nach der festen Rolle derselben Basis. Ohne passende Gruppe wird die Anmeldung abgelehnt.
+Passt bei der Anmeldung mehr als eine Gruppe, gilt die erste in dieser Reihenfolge: Administrator, Informationssicherheit, Bearbeitung, Datenschutz, Geschäftsleitung, Prüfung, Lesend; eine eigene Rolle zählt mit ihrer Basisrolle, nach der festen Rolle derselben Basis. Ohne passende Gruppe wird die Anmeldung abgelehnt.
 
 ## Rechte im Einzelnen
 
 Die Tabelle zeigt die Standardrechte. Was Ihre Organisation angepasst hat, steht unter **Einstellungen › Rollen und Rechte**.
 
-| Bereich | Administrator | Informationssicherheit | Bearbeitung | Datenschutz | Prüfung | Lesend |
-|---|---|---|---|---|---|---|
-| Inventar, Standorte, Lizenzen, Verträge, Racks, Material, Beschaffung, Inventuren, Aussonderungen, Kostenstellen lesen | ja | ja | ja | ja | ja | ja |
-| Inventar, Standorte, Lizenzen, Verträge, Racks, Material, Beschaffung ändern | ja | ja | ja | – | – | – |
-| Inventuren durchführen, Assets aussondern | ja | ja | ja | – | – | – |
-| Dokumente hochladen, ändern, verknüpfen und löschen | ja | ja | ja | – | – | – |
-| Eigene Dokumente hochladen, ohne Verantwortlichen und Verknüpfung, neue Fassungen nur zu selbst angelegten | ja | ja | ja | ja | – | – |
-| Kategorien, Felder und Kostenstellen verwalten | ja | ja | – | – | – | – |
-| Personenbezogene Feldwerte und Kontakte lesen | ja | ja | ja | ja | – | – |
-| IT-Grundschutz lesen | ja | ja | ja | ja | ja | – |
-| Grundschutz-Check bearbeiten | ja | ja | ja | – | – | – |
-| Informationsverbund und Kataloge verwalten | ja | ja | – | – | – | – |
-| Lizenzschlüssel von Software anzeigen | ja | ja | – | – | – | – |
-| Sicherheitsschlüssel verwalten | ja | ja | – | – | – | – |
-| IT-Dokumentation lesen (nach Vertraulichkeit) | ja | ja | ja | ja | ja | ja |
-| IT-Dokumentation schreiben (ohne Standortbindung) | ja | ja | ja | – | – | – |
-| Eigene Vorlagen der IT-Dokumentation verwalten | ja | ja | – | – | – | – |
-| Externe Quellen der IT-Dokumentation einrichten (Pro) | ja | ja | – | – | – | – |
-| KI-Programme über den MCP-Server verbinden (Pro) | ja | ja | ja | – | – | – |
-| MCP-Server einschalten und alle Verbindungen beenden (Pro) | ja | – | – | – | – | – |
-| Netze, VLANs, Zonen und Topologie lesen | ja | ja | ja | ja | ja | ja |
-| Netze, VLANs, Zonen, Matrix und Verbindungen pflegen (ohne Standortbindung) | ja | ja | ja | – | – | – |
-| Audit-Log lesen | ja | ja | – | ja | ja | – |
-| Agents und Rollout-Tokens ansehen | ja | ja | – | ja | ja | – |
-| Agents freigeben und sperren, Rollout-Tokens erzeugen | ja | – | – | – | – | – |
-| Netzwerkfunde abgleichen | ja | ja | ja | – | – | – |
-| Benutzer, Anmeldung, Benachrichtigungen, Mailserver, Status-Tokens, Hilfe-Assistent einrichten | ja | – | – | – | – | – |
-| Eigene E-Mail-Benachrichtigungen wählen | ja | ja | ja | ja | ja | ja |
-| Ein- und Austritte: Vorlagen ansehen (Pro) | ja | ja | ja | ja | ja | – |
-| Ein- und Austritte: Vorgänge ansehen (Pro) | ja | ja | ja | ja | – | – |
-| Ein- und Austritte: Vorgänge und Vorlagen bearbeiten (Pro) | ja | ja | ja | – | – | – |
-| Systemzustand und Sicherungen | ja | – | – | – | – | – |
-| Hilfe-Assistent nutzen | ja | ja | ja | ja | ja | ja |
+| Bereich | Administrator | Informationssicherheit | Bearbeitung | Datenschutz | Geschäftsleitung | Prüfung | Lesend |
+|---|---|---|---|---|---|---|---|
+| Inventar, Standorte, Lizenzen, Verträge, Racks, Material, Beschaffung, Inventuren, Aussonderungen, Kostenstellen lesen | ja | ja | ja | ja | ja | ja | ja |
+| Inventar, Standorte, Lizenzen, Verträge, Racks, Material, Beschaffung ändern | ja | ja | ja | – | – | – | – |
+| Beschaffungsanträge genehmigen, ablehnen oder die Entscheidung zurücknehmen | ja | ja | ja | – | ja | – | – |
+| Inventuren durchführen, Assets aussondern | ja | ja | ja | – | – | – | – |
+| Dokumente hochladen, ändern, verknüpfen und löschen | ja | ja | ja | – | – | – | – |
+| Eigene Dokumente hochladen, ohne Verantwortlichen und Verknüpfung, neue Fassungen nur zu selbst angelegten | ja | ja | ja | ja | – | – | – |
+| Kategorien, Felder und Kostenstellen verwalten | ja | ja | – | – | – | – | – |
+| Personenbezogene Feldwerte und Kontakte lesen | ja | ja | ja | ja | – | – | – |
+| IT-Grundschutz lesen | ja | ja | ja | ja | ja | ja | – |
+| Grundschutz-Check bearbeiten | ja | ja | ja | – | – | – | – |
+| Informationsverbund und Kataloge verwalten | ja | ja | – | – | – | – | – |
+| Lizenzschlüssel von Software anzeigen | ja | ja | – | – | – | – | – |
+| Sicherheitsschlüssel verwalten | ja | ja | – | – | – | – | – |
+| IT-Dokumentation lesen (nach Vertraulichkeit) | ja | ja | ja | ja | ja | ja | ja |
+| IT-Dokumentation schreiben (ohne Standortbindung) | ja | ja | ja | – | – | – | – |
+| Eigene Vorlagen der IT-Dokumentation verwalten | ja | ja | – | – | – | – | – |
+| Externe Quellen der IT-Dokumentation einrichten (Pro) | ja | ja | – | – | – | – | – |
+| KI-Programme über den MCP-Server verbinden (Pro) | ja | ja | ja | – | – | – | – |
+| MCP-Server einschalten und alle Verbindungen beenden (Pro) | ja | – | – | – | – | – | – |
+| Netze, VLANs, Zonen und Topologie lesen | ja | ja | ja | ja | ja | ja | ja |
+| Netze, VLANs, Zonen, Matrix und Verbindungen pflegen (ohne Standortbindung) | ja | ja | ja | – | – | – | – |
+| Audit-Log lesen | ja | ja | – | ja | – | ja | – |
+| Agents und Rollout-Tokens ansehen | ja | ja | – | ja | – | ja | – |
+| Agents freigeben und sperren, Rollout-Tokens erzeugen | ja | – | – | – | – | – | – |
+| Netzwerkfunde abgleichen | ja | ja | ja | – | – | – | – |
+| Benutzer, Anmeldung, Benachrichtigungen, Mailserver, Status-Tokens, Hilfe-Assistent einrichten | ja | – | – | – | – | – | – |
+| Eigene E-Mail-Benachrichtigungen wählen | ja | ja | ja | ja | ja | ja | ja |
+| Ein- und Austritte: Vorlagen ansehen (Pro) | ja | ja | ja | ja | – | ja | – |
+| Ein- und Austritte: Vorgänge ansehen (Pro) | ja | ja | ja | ja | – | – | – |
+| Ein- und Austritte: Vorgänge und Vorlagen bearbeiten (Pro) | ja | ja | ja | – | – | – | – |
+| Systemzustand und Sicherungen | ja | – | – | – | – | – | – |
+| Hilfe-Assistent nutzen | ja | ja | ja | ja | ja | ja | ja |
 
 Wer Inventuren erfasst, wer an einer Aussonderung beteiligt war und die verantwortliche Person einer Kostenstelle sehen nur Rollen mit Recht auf personenbezogene Feldwerte. Details: [Inventur](/guides/inventur/#rechte), [Aussonderung](/guides/aussonderung/#rechte), [Kostenstellen](/guides/kostenstellen/#rechte), [Benachrichtigungen](/guides/benachrichtigungen/#wer-was-bekommt), [Ein- und Austritte](/pro/ein-und-austritte/#rechte-und-datenschutz).
+
+## Entscheidungen der Leitung
+
+Die Geschäftsleitung entscheidet mit ihrem eigenen Konto, wo Gesetz oder Standard die Leitung nennen. Dafür gibt es enge Rechte. Wer den Bereich pflegt, hat sie auch und trägt eine Entscheidung der Leitung weiter selbst ein, wenn die Leitung kein Konto hat. In den Add-ons gelten die Rechte nur, solange das Add-on freigeschaltet ist.
+
+| Entscheidung | Recht | Haben es ab Werk |
+|---|---|---|
+| Beschaffungsantrag genehmigen, ablehnen oder zurücknehmen | `procurement.decide` | Administrator, Informationssicherheit, Bearbeitung, Geschäftsleitung |
+| Leitlinie und Richtlinien des ISMS freigeben, Restrisiko akzeptieren | `isms.approve` | Administrator, Informationssicherheit, Geschäftsleitung |
+| Entscheidung zur Datenschutz-Folgenabschätzung, Kenntnisnahme des Tätigkeitsberichts, Freigabe der Datenschutzleitlinie | `privacy.decide` | Administrator, Datenschutz, Geschäftsleitung |
+| Beschluss und Überwachung nach § 38 BSIG bestätigen | `nis2.confirm` | Administrator, Informationssicherheit, Geschäftsleitung, Prüfung; nur mit dem Konto, das mit dem Mitglied der Leitung verknüpft ist |
+
+Die Geschäftsleitung sieht keine personenbezogenen Felder, keine Betroffenenanfragen, keine vertrauliche Akte des Datenschutzbeauftragten, keine Sicherheitsvorfälle im Einzelnen und kein Audit-Log. Bei der Datenschutz-Folgenabschätzung trägt SentryAssets ihren Namen selbst ein; Beschreibung, Risiken und Maßnahmen ändert sie nicht.
 
 ## Vertraulichkeit von Dokumenten
 
 | Rolle | Sieht Dokumente bis |
 |---|---|
-| Administrator, Informationssicherheit, Datenschutz | streng vertraulich |
+| Administrator, Informationssicherheit, Datenschutz, Geschäftsleitung | streng vertraulich |
 | Bearbeitung, Prüfung | vertraulich |
 | Lesend | intern |
 

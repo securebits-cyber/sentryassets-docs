@@ -1,0 +1,66 @@
+---
+title: Management overview
+description: What the management sees after signing in, which decisions it takes with its own account and what stays hidden from it.
+head:
+  - tag: title
+    content: Management overview | SentryAssets Docs
+sidebar:
+  label: Management overview
+  order: 51
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+The **Management** role is meant for the management of your organisation. It reads where Grundschutz, the ISMS, NIS2 and data protection stand and takes the decisions that law and standard assign to the management, with its own account. It changes nothing technical. After signing in it sees the **management overview** in place of the overview.
+
+The role and the management overview are part of every edition. The approvals in the ISMS, for NIS2 and in data protection apply only while the add-on in question is licensed.
+
+## Requirements
+
+- An account with the role **Management**. For local accounts the administration chooses it under **Settings › Users**; with OIDC you map a group to the role `management` ([Roles and permissions](/en/reference/rollen/)).
+- With [Pro](/en/pro/rollen-anpassen/) a custom role can be based on Management. It gets the management overview too.
+- For the confirmations under NIS2 the administration links the account to the member of the management ([NIS2](/en/pro/nis2/)).
+
+## What the management overview shows
+
+<Steps>
+
+1. **Your decisions.** Everything that waits for the management, each with one button that leads straight to the decision. The most pressing button is filled.
+   - an information security policy that is complete and waits for approval;
+   - guidelines of the ISMS or of data protection with a draft;
+   - data protection impact assessments that are described and assessed and need a decision;
+   - the activity report the data protection officer submitted;
+   - NIS2 resolutions you still confirm as a member of the management;
+   - purchase requests that wait for approval.
+
+2. **Deadlines.** Notice periods and terms of contracts, licences, support and warranty, expiring certificates and documents, the NIS2 registration and checks due in the Grundschutz, plus the reviews of the policy, guidelines and management review.
+
+3. **Where things stand.** The Grundschutz check as a bar, the running costs of licences and contracts per year and month (net, with a link to the cost report) and a card per add-on with the steps done. The ISMS adds the open risks and the acceptances to renew.
+
+4. **Where the areas stand.** The compliance tiles with their figures and how they developed since yesterday, in 7 or in 30 days, as on the [area overview](/en/guides/uebersicht/).
+
+</Steps>
+
+Technical cards such as agents, discovery sources or device classes are left out. The management reaches the other pages through the navigation, as far as its role may read them.
+
+## Deciding with its own account
+
+| Where | What the management does |
+|---|---|
+| ISMS › Policy and responsibility | It reads the draft and records date, name and the next review with **To approval**. The appointed management is proposed; the name stays an input, so a decision of a board fits too. |
+| ISMS › Guidelines, Data protection › Guidelines | It approves the draft of a guideline with **Record approval**. Editing and discarding stay with the ISO or data protection. |
+| ISMS › Risk analysis | It accepts an assessed remaining risk with **Have it accepted**. Grading, treating and deleting stay with the ISO. |
+| Data protection › Impact assessment | It chooses the decision, the date and whether it follows the opinion, and saves with **Save decision**. SentryAssets records its name. If it changes a decision, a completed assessment becomes a draft again. |
+| Data protection › Activity report | It takes note of the submitted report. |
+| NIS2 › Duties of the management | It confirms resolutions and the oversight with the linked account. |
+| Procurement | It approves or rejects a request and reopens the decision if needed. Ordering, goods receipt and changes stay with the editors. |
+
+Every decision is in the audit log under the account that took it. If the management has no account, the ISO or data protection records its decision as before.
+
+## What stays hidden
+
+The management sees documents up to **strictly confidential**, but no personal fields and contacts, no data subject requests, no confidential file of the data protection officer, no security incidents in detail and no audit log. Agents, asset handovers and security keys are not part of the role.
+
+<Aside type="note">
+The management cannot subscribe to e-mails about approvals yet. The tasks appear on the management overview, under **Tasks** and at the bell.
+</Aside>
