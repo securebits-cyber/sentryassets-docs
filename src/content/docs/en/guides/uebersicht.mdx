@@ -24,19 +24,20 @@ Overview, tasks, asset state and reports are part of the Community edition.
 
 Open **Overview** at the top of the navigation or click the logo. The header greets you by name and below it reads “State of …” with your organisation's name and when it was last reconciled. With write access, **Create asset** sits at the top right.
 
-<img src="/screens/uebersicht-en.webp" alt="The SentryAssets overview: at the top the next best step with the state from scope to risk analysis, below it figures on assets and agents, the task inbox and the discovery sources; sample data." width="1192" height="697" loading="lazy" decoding="async" />
+<img src="/screens/uebersicht-en.webp" alt="The SentryAssets overview: at the top all open tasks with the state from scope to risk analysis, below it figures on assets and agents and the discovery sources; sample data." width="1192" height="697" loading="lazy" decoding="async" />
 
-### Next best step
+### What to do
 
-The first card is called **Next best step** and names exactly one thing, with a button that leads straight there:
+The first card is called **What to do**. It says how many tasks are open (“… open tasks”) and lists all of them one below the other, the most urgent first. Each row has a button that leads straight there; the one of the top row is filled. In this order:
 
 1. If there are no locations yet: **Create locations**.
 2. If there is no agent yet: **Roll out the first agent**.
-3. Otherwise the most urgent [task](#tasks).
-4. Without an open task, the next step in IT-Grundschutz, such as **Import the Grundschutz catalog**, **Define the information domain** or “… requirements not assessed yet”, provided your role may take it.
-5. If there is nothing to do: **All done**.
+3. All open [tasks](#tasks) in the order of their [urgency](#urgency).
+4. The next step in IT-Grundschutz, such as **Import the Grundschutz catalog**, **Define the information domain** or “… requirements not assessed yet”, provided your role may take it and no task already leads there.
 
-To its right, the **IT-Grundschutz procedure** shows as six dots the steps **Scope**, **Structure analysis**, **Protection needs**, **Modelling**, **Grundschutz check** and **Risk analysis**, each with a short detail such as “… % with owner” or “… of … assessed”. The step the next best step belongs to is highlighted; steps that do not exist yet read “in preparation”. More under [IT-Grundschutz](/en/guides/grundschutz/).
+If there is nothing to do, it reads **All done**.
+
+To its right, the **IT-Grundschutz procedure** shows as six dots the steps **Scope**, **Structure analysis**, **Protection needs**, **Modelling**, **Grundschutz check** and **Risk analysis**, each with a short detail such as “… % with owner” or “… of … assessed”. The step the top task belongs to is highlighted; steps that do not exist yet read “in preparation”. More under [IT-Grundschutz](/en/guides/grundschutz/).
 
 ### Key figures
 
@@ -63,7 +64,6 @@ Every chart has its numbers beside it, so it reads without colours and with a sc
 
 ### Further cards
 
-- **Task inbox:** the first four [tasks](#tasks); **All …** opens the whole list.
 - **Discovery sources:** whether **Agents (Windows, Linux)** and **Network scan and SNMPv3** are set up and reporting, with the status **online**, **delayed**, **inactive** or **error**. **Manage sources** leads to the agents.
 - **Procurement:** open requests and fresh decisions, see [The “Procurement” card on the overview](/en/guides/beschaffung/#the-procurement-card-on-the-overview).
 - If sample data are loaded, a notice at the top of the page says so (see [Setup](/en/guides/einrichtung/)).
@@ -87,12 +87,12 @@ Tasks are open items that SentryAssets derives from your data. You do not create
 You find tasks in three places:
 
 - **Tasks** in the navigation, with the number of open tasks: the whole list.
-- The **Task inbox** on the overview: the first four.
+- The **What to do** card at the top of the overview: all of them.
 - The **bell** at the top right: the first five. A dot on the bell shows that there are open tasks. **All tasks** opens the whole list; Escape closes the bell.
 
 ### Urgency
 
-All three show the same order: the most urgent first. So the bell and the inbox always show what matters most, even though only a few tasks fit there. The colour of the icon shows the level, from top to bottom:
+All three show the same order: the most urgent first. So even the bell, where only a few tasks fit, always shows what matters most. The colour of the icon shows the level, from top to bottom:
 
 | Level | Examples |
 |---|---|
@@ -212,7 +212,7 @@ If a role lacks an area of the cost report, the report says so, such as “Your 
 
 ## Check the result
 
-- The overview shows key figures and the next best step.
+- The overview shows everything to do at the top and key figures below.
 - The bell carries a dot as long as tasks are open; the most urgent is at the top.
 - Once the cause is fixed, the task disappears as soon as the overview has reloaded.
 

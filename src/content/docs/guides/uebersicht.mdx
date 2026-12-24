@@ -24,19 +24,20 @@ Die **Übersicht** ist die Startseite von SentryAssets. Sie sagt Ihnen, was als 
 
 Öffnen Sie **Übersicht** ganz oben in der Navigation oder klicken Sie auf das Logo. Der Kopf grüßt Sie mit Namen und nennt darunter „Stand …“ mit dem Namen Ihrer Organisation und wann zuletzt abgeglichen wurde. Mit Schreibrecht steht oben rechts **Asset anlegen**.
 
-<img src="/screens/uebersicht-de.webp" alt="Die Übersicht von SentryAssets: oben der nächste beste Schritt mit dem Stand von Geltungsbereich bis Risikoanalyse, darunter Kennzahlen zu Assets und Agents, die Aufgaben-Inbox und die Discovery-Quellen; Beispieldaten." width="1192" height="697" loading="lazy" decoding="async" />
+<img src="/screens/uebersicht-de.webp" alt="Die Übersicht von SentryAssets: oben alle offenen Aufgaben mit dem Stand von Geltungsbereich bis Risikoanalyse, darunter Kennzahlen zu Assets und Agents und die Discovery-Quellen; Beispieldaten." width="1192" height="697" loading="lazy" decoding="async" />
 
-### Nächster bester Schritt
+### Was zu tun ist
 
-Die erste Karte heißt **Nächster bester Schritt** und nennt genau eine Sache mit einer Schaltfläche, die direkt dorthin führt:
+Die erste Karte heißt **Was zu tun ist**. Sie nennt, wie viele Aufgaben offen sind („… Aufgaben offen“), und listet alle untereinander, die dringendste zuerst. Jede Zeile hat eine Schaltfläche, die direkt dorthin führt; die der obersten ist farbig gefüllt. In dieser Reihenfolge:
 
 1. Gibt es noch keine Standorte: **Standorte anlegen**.
 2. Gibt es noch keinen Agent: **Ersten Agent ausrollen**.
-3. Sonst die dringendste [Aufgabe](#aufgaben).
-4. Ohne offene Aufgabe der nächste Schritt im IT-Grundschutz, etwa **Grundschutz-Katalog importieren**, **Informationsverbund festlegen** oder „… Anforderungen noch nicht bewertet“, sofern Ihre Rolle ihn gehen darf.
-5. Ist nichts zu tun: **Alles erledigt**.
+3. Alle offenen [Aufgaben](#aufgaben) in der Reihenfolge ihrer [Dringlichkeit](#dringlichkeit).
+4. Der nächste Schritt im IT-Grundschutz, etwa **Grundschutz-Katalog importieren**, **Informationsverbund festlegen** oder „… Anforderungen noch nicht bewertet“, sofern Ihre Rolle ihn gehen darf und keine Aufgabe schon dorthin führt.
 
-Rechts daneben zeigt der **IT-Grundschutz-Ablauf** als sechs Punkte die Schritte **Geltungsbereich**, **Strukturanalyse**, **Schutzbedarf**, **Modellierung**, **Grundschutz-Check** und **Risikoanalyse**, je mit einer kurzen Angabe wie „… % mit Verantwortlichem“ oder „… von … bewertet“. Der Schritt, zu dem der nächste beste Schritt gehört, ist hervorgehoben; Schritte, die es noch nicht gibt, stehen als „in Vorbereitung“. Mehr dazu unter [IT-Grundschutz](/guides/grundschutz/).
+Ist nichts zu tun, steht dort **Alles erledigt**.
+
+Rechts daneben zeigt der **IT-Grundschutz-Ablauf** als sechs Punkte die Schritte **Geltungsbereich**, **Strukturanalyse**, **Schutzbedarf**, **Modellierung**, **Grundschutz-Check** und **Risikoanalyse**, je mit einer kurzen Angabe wie „… % mit Verantwortlichem“ oder „… von … bewertet“. Der Schritt, zu dem die oberste Aufgabe gehört, ist hervorgehoben; Schritte, die es noch nicht gibt, stehen als „in Vorbereitung“. Mehr dazu unter [IT-Grundschutz](/guides/grundschutz/).
 
 ### Kennzahlen
 
@@ -63,7 +64,6 @@ Jedes Diagramm hat die Zahlen daneben, damit es sich auch ohne Farben und mit ei
 
 ### Weitere Karten
 
-- **Aufgaben-Inbox:** die ersten vier [Aufgaben](#aufgaben); **Alle …** öffnet die ganze Liste.
 - **Discovery-Quellen:** ob **Agents (Windows, Linux)** und **Netzscan und SNMPv3** eingerichtet sind und melden, mit dem Status **online**, **verzögert**, **inaktiv** oder **Fehler**. **Quellen verwalten** führt zu den Agents.
 - **Beschaffung:** offene Anträge und frische Entscheidungen, siehe [Karte „Beschaffung“ auf der Übersicht](/guides/beschaffung/#karte-beschaffung-auf-der-übersicht).
 - Sind Beispieldaten geladen, sagt ein Hinweis oben auf der Seite das (siehe [Einrichtung](/guides/einrichtung/)).
@@ -87,12 +87,12 @@ Aufgaben sind offene Punkte, die SentryAssets aus Ihren Daten ableitet. Sie lege
 Sie finden Aufgaben an drei Stellen:
 
 - **Aufgaben** in der Navigation, mit der Zahl der offenen Aufgaben: die ganze Liste.
-- Die **Aufgaben-Inbox** auf der Übersicht: die ersten vier.
+- Die Karte **Was zu tun ist** oben auf der Übersicht: alle.
 - Die **Glocke** oben rechts: die ersten fünf. Ein Punkt an der Glocke zeigt, dass es offene Aufgaben gibt. **Alle Aufgaben** öffnet die ganze Liste, Escape schließt die Glocke.
 
 ### Dringlichkeit
 
-Alle drei zeigen dieselbe Reihenfolge: die dringendsten zuerst. Darum sehen Sie in der Glocke und in der Inbox immer das Wichtigste, auch wenn dort nur wenige Aufgaben Platz haben. Die Farbe des Symbols zeigt die Stufe, von oben nach unten:
+Alle drei zeigen dieselbe Reihenfolge: die dringendsten zuerst. Darum sehen Sie auch in der Glocke, wo nur wenige Aufgaben Platz haben, immer das Wichtigste. Die Farbe des Symbols zeigt die Stufe, von oben nach unten:
 
 | Stufe | Beispiele |
 |---|---|
@@ -212,7 +212,7 @@ Fehlt einer Rolle ein Bereich im Kostenbericht, sagt der Bericht es, etwa „Liz
 
 ## Ergebnis prüfen
 
-- Die Übersicht zeigt Kennzahlen und den nächsten besten Schritt.
+- Die Übersicht zeigt oben alles, was zu tun ist, und darunter Kennzahlen.
 - Die Glocke trägt einen Punkt, solange Aufgaben offen sind; die dringendste steht oben.
 - Ist die Ursache behoben, verschwindet die Aufgabe, sobald die Übersicht neu geladen ist.
 
