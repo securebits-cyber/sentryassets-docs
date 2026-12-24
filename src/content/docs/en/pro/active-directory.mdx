@@ -29,13 +29,13 @@ It takes six steps until a person from AD can be chosen as owner in an asset. Th
 2. **Set up, test and activate the connection** under **Settings › Directory services**, directly over LDAPS or through a [directory agent](/en/guides/verzeichnis-agent/). Important: the connection's base DNs must include the users' OUs too.
 3. **Choose groups.** Open **Discovery › Directory service › Settings** and enter the groups as distinguished names, one per line, such as `CN=Staff,OU=Groups,DC=company,DC=com`. The full name with its `DC=` parts is needed, because they decide which connection reads the group; `CN=Staff` alone is not saved. The group's `distinguishedName` attribute shows it, or `(Get-ADGroup Staff).DistinguishedName` in PowerShell. An OU is not a group. Members of nested groups count too, and so do people for whom the group is the primary group (such as **Domain Users**, whose members AD records only on the account); at most 20 groups. Add **rules for the department** if needed (see below) and choose the interval, then **Save and reconcile**.
 4. **Wait for the first run.** Over a direct connection it runs at once. Through a directory agent, the agent reads the groups with its next run, at the earliest 15 minutes after the last; **Settings › Directory services** shows it under **Next run**. The reconciliation then takes the people over, at the latest about 25 minutes later. **Settings** then shows how many people were read, or why the run failed. Through a directory agent, **Reconcile now** requests a new run and takes over only its result, no older pages; until then the card shows **Waiting**. For the first half hour after that, SentryAssets looks every 2 minutes whether the run has arrived and then takes the people over at once; do not click again meanwhile, as each click requests another run.
-5. **Create as responsible persons.** The tab **Users** lists under **New** the people without a responsible person yet. Select them and **Create as responsible persons**, or link them to an existing one. **Ignore** people who should never be taken over. Single people can also be taken over when adding under **Master data › Responsible persons**: the search **Take from existing people** finds them with department and function.
+5. **Create as responsible persons.** With **Create new people as employees automatically** switched on (the default, see below), this happens after every reconciliation by itself. Otherwise, and for conflicts, the tab **Users** lists under **New** the people without a responsible person yet. Select them and **Create as responsible persons**, or link them to an existing one. **Ignore** people who should never be taken over. Single people can also be taken over when adding under **Master data › Responsible persons**: the search **Take from existing people** finds them with department and function.
 6. **Assign in the asset.** Now the people can be chosen under **Owner** in every asset and are listed under **Master data › Responsible persons**. If **Managed by** of a computer in AD names the person, the tab **Devices** proposes the assignment (see below).
 
 </Steps>
 
 <Aside title="Why can't I choose the AD users in an asset?">
-Nothing reaches the inventory by itself: in an asset you choose from the responsible persons, and people from AD become responsible persons only with step 5. That way test, service or old accounts do not land in the inventory unasked.
+In an asset you choose from the responsible persons, and people from AD become responsible persons only with step 5: by themselves while **Create new people as employees automatically** is on, otherwise by hand. Choose the groups so that test, service or old accounts are not in them, or ignore those accounts in the list **New**.
 </Aside>
 
 ### What holds it up
@@ -69,8 +69,18 @@ The first matching rule applies, for the department and for the location the fir
 ## Matching with responsible persons
 
 - A person matches a responsible person whose email address equals the email or the `userPrincipalName` in AD.
-- **Nothing enters the inventory on its own:** you create new people as responsible persons in bulk and take over differing details (name, email, department, job title) field by field. Empty values in AD overwrite nothing.
+- **New people** become employees by themselves (see below), or you create them as responsible persons in bulk. Differing details of existing employees (name, email, department, job title) you always take over yourself, field by field. Empty values in AD overwrite nothing.
 - You can link any entry by hand, mark it as “not this one”, ignore it or reset it. Your decision holds over later reconciliations.
+
+## New people as employees automatically
+
+**Settings** has the switch **Create new people as employees automatically**, on for new settings. After every successful reconciliation, SentryAssets then creates, within about 5 minutes, an employee for every enabled account that has none yet: with name, email (otherwise the sign-in name), department, job title and location from AD and the rules. The person is then linked and can be chosen under **Owner** in an asset.
+
+- **Never created** are disabled accounts or accounts removed from AD, conflicts (several matching employees), people you **ignore** or keep separate as "no match", and accounts without a usable email address. Several accounts with the same address, such as in two domains, become one employee.
+- **Existing employees** are never changed; you keep taking over differences yourself. Leavers remain tasks.
+- **In whose name:** they are created in the name and with today's rights of the person who last saved the settings; the audit log names that person and notes that the reconciliation did it. If that account is no longer active or may not create employees, nothing is created and the **Reconciliation** card says so. Then save the settings again with your account.
+- **If you delete an employee created this way**, the next reconciliation does not create them again.
+- The **Reconciliation** card shows under **Created automatically** how many were created last and when. At most 500 per round, the rest follow 5 minutes later. Without Pro or with the reconciliation switched off, nothing is created.
 
 ## Devices and responsible persons
 

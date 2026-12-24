@@ -29,13 +29,13 @@ Bis eine Person aus dem AD in einem Asset als Verantwortliche wählbar ist, sind
 2. **Verbindung einrichten, testen und aktivieren** unter **Einstellungen › Verzeichnisdienste**, direkt per LDAPS oder über einen [Verzeichnis-Agent](/guides/verzeichnis-agent/). Wichtig: Unter den Basis-DNs der Verbindung müssen auch die OUs der Benutzer stehen.
 3. **Gruppen wählen.** **Discovery › Verzeichnisdienst › Einstellungen** öffnen und die Gruppen als Distinguished Name eintragen, eine je Zeile, etwa `CN=Mitarbeiter,OU=Gruppen,DC=firma,DC=de`. Nötig ist der vollständige Name mit den `DC=`-Teilen, denn sie bestimmen, über welche Verbindung die Gruppe gelesen wird; `CN=Mitarbeiter` allein wird nicht gespeichert. Den Namen zeigt das Attribut `distinguishedName` der Gruppe, oder in PowerShell `(Get-ADGroup Mitarbeiter).DistinguishedName`. Eine OU ist keine Gruppe. Mitglieder verschachtelter Gruppen zählen mit, ebenso Personen, für die die Gruppe die primäre Gruppe ist (etwa **Domänen-Benutzer**, deren Mitglieder das AD nur am Konto vermerkt); höchstens 20 Gruppen. Bei Bedarf **Regeln für die Abteilung** anlegen (siehe unten) und den Abstand wählen, dann **Speichern und abgleichen**.
 4. **Ersten Abgleich abwarten.** Bei einer direkten Verbindung läuft er sofort. Über einen Verzeichnis-Agent liest dieser die Gruppen mit seinem nächsten Lauf, frühestens 15 Minuten nach dem letzten; wann er kommt, steht unter **Einstellungen › Verzeichnisdienste** bei **Nächster Lauf**. Danach übernimmt der Abgleich die Personen, spätestens etwa 25 Minuten später. Unter **Einstellungen** steht dann, wie viele Personen gelesen wurden, oder warum der Abgleich gescheitert ist. **Jetzt abgleichen** fordert über einen Verzeichnis-Agent einen neuen Lauf an und übernimmt erst dessen Ergebnis, keine älteren Seiten; bis dahin zeigt die Karte **Wartet**. In der ersten halben Stunde danach sieht SentryAssets alle 2 Minuten nach, ob der Lauf da ist, und übernimmt die Personen dann gleich; klicken Sie in der Zeit nicht erneut, denn jeder Klick fordert einen weiteren Lauf an.
-5. **Als Verantwortliche anlegen.** Im Reiter **Benutzer** stehen in der Liste **Neu** die Personen, zu denen es noch keinen Verantwortlichen gibt. Markieren und **Als Verantwortliche anlegen**, oder einem vorhandenen Verantwortlichen zuordnen. Personen, die nie übernommen werden sollen, **ignorieren**. Einzelne Personen übernehmen Sie auch beim Anlegen unter **Stammdaten › Verantwortliche**: Das Suchfeld **Aus vorhandenen Personen übernehmen** findet sie mit Abteilung und Funktion.
+5. **Als Verantwortliche anlegen.** Ist **Neue Personen automatisch als Mitarbeiter anlegen** eingeschaltet (Voreinstellung, siehe unten), geschieht das nach jedem Abgleich von selbst. Sonst, und für Konflikte, stehen im Reiter **Benutzer** in der Liste **Neu** die Personen, zu denen es noch keinen Verantwortlichen gibt. Markieren und **Als Verantwortliche anlegen**, oder einem vorhandenen Verantwortlichen zuordnen. Personen, die nie übernommen werden sollen, **ignorieren**. Einzelne Personen übernehmen Sie auch beim Anlegen unter **Stammdaten › Verantwortliche**: Das Suchfeld **Aus vorhandenen Personen übernehmen** findet sie mit Abteilung und Funktion.
 6. **Im Asset zuordnen.** Jetzt stehen die Personen in jedem Asset unter **Verantwortlich** zur Auswahl und unter **Stammdaten › Verantwortliche**. Nennt im AD **Verwaltet von** eines Computers die Person, schlägt der Reiter **Geräte** die Zuordnung vor (siehe unten).
 
 </Steps>
 
 <Aside title="Warum stehen die AD-Benutzer nicht im Asset zur Auswahl?">
-Nichts gelangt von selbst ins Inventar: Im Asset wählen Sie aus den Verantwortlichen, und zu Verantwortlichen werden Personen aus dem AD erst mit Schritt 5. So landen Test-, Dienst- oder Altkonten nicht ungefragt im Inventar.
+Im Asset wählen Sie aus den Verantwortlichen, und zu Verantwortlichen werden Personen aus dem AD erst mit Schritt 5: von selbst, solange **Neue Personen automatisch als Mitarbeiter anlegen** eingeschaltet ist, sonst von Hand. Wählen Sie die Gruppen so, dass Test-, Dienst- oder Altkonten nicht darin sind, oder ignorieren Sie diese Konten in der Liste **Neu**.
 </Aside>
 
 ### Woran es hängt
@@ -69,8 +69,18 @@ Die erste passende Regel gilt, für die Abteilung und für den Standort jeweils 
 ## Abgleich mit den Verantwortlichen
 
 - Eine Person passt zu einem Verantwortlichen, wenn dessen E-Mail-Adresse der E-Mail oder dem `userPrincipalName` im AD entspricht.
-- **Nichts gelangt von selbst ins Inventar:** Neue Personen legen Sie gesammelt als Verantwortliche an; abweichende Angaben (Name, E-Mail, Abteilung, Funktion) übernehmen Sie Feld für Feld. Leere Angaben im AD überschreiben nichts.
+- **Neue Personen** legt SentryAssets von selbst als Mitarbeiter an (siehe unten), oder Sie legen sie gesammelt als Verantwortliche an. Abweichende Angaben vorhandener Mitarbeiter (Name, E-Mail, Abteilung, Funktion) übernehmen Sie immer selbst, Feld für Feld. Leere Angaben im AD überschreiben nichts.
 - Jeden Eintrag können Sie von Hand zuordnen, als „passt nicht“ markieren, ignorieren oder zurücksetzen. Ihre Entscheidung gilt auch bei späteren Abgleichen.
+
+## Neue Personen automatisch als Mitarbeiter
+
+Unter **Einstellungen** steht der Schalter **Neue Personen automatisch als Mitarbeiter anlegen**, für neue Einstellungen eingeschaltet. Nach jedem erfolgreichen Abgleich legt SentryAssets dann innerhalb von etwa 5 Minuten jedes aktive Konto, zu dem es noch keinen Mitarbeiter gibt, als Mitarbeiter an: mit Name, E-Mail (sonst dem Anmeldenamen), Abteilung, Funktion und Standort aus dem AD und den Regeln. Die Person ist danach zugeordnet und steht im Asset unter **Verantwortlich** zur Auswahl.
+
+- **Nie angelegt** werden deaktivierte oder aus dem AD entfernte Konten, Konflikte (mehrere passende Mitarbeiter), Personen, die Sie **ignorieren** oder als „passt nicht“ getrennt halten, und Konten ohne verwendbare E-Mail-Adresse. Mehrere Konten mit derselben Adresse, etwa in zwei Domänen, werden ein Mitarbeiter.
+- **Vorhandene Mitarbeiter** ändert es nie; Abweichungen übernehmen Sie weiter selbst. Austritte bleiben Aufgaben.
+- **In wessen Namen:** Angelegt wird im Namen und mit den heutigen Rechten der Person, die die Einstellungen zuletzt gespeichert hat; das Audit-Log nennt sie und vermerkt, dass der Abgleich es tat. Ist ihr Konto nicht mehr aktiv oder fehlt ihr das Recht, Mitarbeiter anzulegen, legt SentryAssets nichts an, und die Karte **Abgleich** sagt es. Speichern Sie die Einstellungen dann mit Ihrem Konto erneut.
+- **Löschen Sie einen so angelegten Mitarbeiter**, legt der nächste Abgleich ihn nicht wieder an.
+- Die Karte **Abgleich** zeigt unter **Automatisch angelegt**, wie viele zuletzt angelegt wurden und wann. Höchstens 500 je Durchgang, der Rest folgt nach 5 Minuten. Ohne Pro oder bei ausgeschaltetem Abgleich wird nichts angelegt.
 
 ## Geräte und Verantwortliche
 
