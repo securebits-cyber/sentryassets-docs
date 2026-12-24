@@ -70,7 +70,7 @@ Jedes Diagramm hat die Zahlen daneben, damit es sich auch ohne Farben und mit ei
 
 ## Übersicht je Bereich
 
-Die Bereiche **IT-Bestand**, **Mitarbeiter**, **Netzwerk** und **Compliance** beginnen in der Navigation mit dem Eintrag **Übersicht**. Er zeigt den Bereich als Kacheln, je Teil eine:
+Die Bereiche **IT-Bestand**, **Mitarbeiter**, **Netzwerk**, **IT-Dokumentation**, **Automatisierung** und **Compliance** beginnen in der Navigation mit dem Eintrag **Übersicht**. Er zeigt den Bereich als Kacheln, je Teil eine:
 
 - **Zahl:** wie viele Einträge der Teil enthält, etwa Assets, Lizenzen, Verträge oder Asset-Ausgaben, die noch nicht zurückgegeben sind. Teile ohne eigene Liste, wie die Bereiche der Add-ons, nennen stattdessen, wofür sie da sind.
 - **Offene Aufgaben:** wie viele [Aufgaben](#aufgaben) in diesen Teil führen, etwa „3 offene Aufgaben“ bei Lizenzen, die auslaufen oder überbucht sind. Gibt es keine, steht dort „Keine offenen Aufgaben“.
@@ -79,6 +79,17 @@ Die Bereiche **IT-Bestand**, **Mitarbeiter**, **Netzwerk** und **Compliance** be
 <img src="/screens/bereichsuebersicht-de.webp" alt="Die Übersicht des IT-Bestands mit Kacheln für Assets, Software, Lizenzen, Verträge, Zertifikate, Verbrauchsmaterial, Beschaffung, Dokumente, Inventur, Agents und Seiten der Dokumentation, je mit Zahl und offenen Aufgaben; Beispieldaten." width="1192" height="853" loading="lazy" decoding="async" />
 
 Ein Klick auf eine Kachel öffnet den Teil. Sie sehen nur Kacheln, die Ihre Rolle lesen darf. Bereiche der Add-ons stehen bei **Mitarbeiter** und **Compliance** wie in der Navigation, ohne Lizenz mit Schloss; die Kachel erklärt dann, was der Bereich leistet.
+
+### Entwicklung der Zahlen
+
+Jede Kachel zeigt neben ihrer Zahl, wie sie sich entwickelt hat, etwa „+2 in 7 Tagen“, und darunter einen kleinen Verlauf. Den Zeitraum wählen Sie über den Kacheln: **Seit gestern**, **7 Tage** (voreingestellt) oder **30 Tage**. Ihre Wahl gilt für alle Bereichsübersichten und bleibt in diesem Browser gespeichert.
+
+- **Farbe nach Bedeutung:** Mehr Bestand, etwa mehr Lizenzen, ist weder gut noch schlecht und bleibt grau. Weniger offene Aufgaben oder Probleme, etwa nicht einsatzklare Medizinprodukte, sind grün, mehr sind rot.
+- **Offene Aufgaben:** Hinter „1 offene Aufgabe“ steht, wie sich ihre Zahl im Zeitraum geändert hat. Kacheln ohne eigene Zahl zeigen nur die Entwicklung ihrer Aufgaben, wenn es welche gibt oder gab.
+- **Erste Tage:** SentryAssets hält einmal je Stunde den Stand des Tages fest, für jede Person mit ihren eigenen Rechten. Am ersten Tag steht deshalb „Vergleich ab morgen“. Reicht der Verlauf noch nicht über den ganzen Zeitraum, vergleicht die Kachel mit dem ältesten Stand und nennt dessen Datum, etwa „seit 20. Dez.“. Ändern sich Ihre Rolle oder Ihre Standorte, beginnt Ihr Verlauf neu.
+- **Aktuell:** Die Zahlen werden jede Minute und beim Zurückkehren in den Tab neu gelesen. Eine offene Übersicht verlängert Ihre Anmeldung nicht.
+
+Die Stände werden 30 Tage aufbewahrt. Screenreader lesen den Verlauf als Satz vor, etwa „Verlauf der letzten 7 Tage: von 20 auf 24“.
 
 ## Aufgaben
 

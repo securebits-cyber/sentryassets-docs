@@ -70,7 +70,7 @@ Every chart has its numbers beside it, so it reads without colours and with a sc
 
 ## The overview of an area
 
-The areas **IT estate**, **Employees**, **Network** and **Compliance** start in the navigation with the entry **Overview**. It shows the area as tiles, one for each part:
+The areas **IT estate**, **Employees**, **Network**, **IT documentation**, **Automation** and **Compliance** start in the navigation with the entry **Overview**. It shows the area as tiles, one for each part:
 
 - **Figure:** how many entries the part holds, such as assets, licences, contracts or asset handovers not yet returned. Parts without a list of their own, such as the areas of the add-ons, say what they are for instead.
 - **Open tasks:** how many [tasks](#tasks) lead into this part, for example "3 open tasks" for licences that run out or are over-assigned. If there are none, it says "No open tasks".
@@ -79,6 +79,17 @@ The areas **IT estate**, **Employees**, **Network** and **Compliance** start in 
 <img src="/screens/bereichsuebersicht-en.webp" alt="The overview of the IT estate with tiles for assets, software, licences, contracts, certificates, consumables, procurement, documents, stocktaking, agents and pages of the documentation, each with its figure and open tasks; sample data." width="1192" height="853" loading="lazy" decoding="async" />
 
 A click on a tile opens the part. You only see tiles your role may read. Areas of the add-ons appear under **Employees** and **Compliance** as in the navigation, with a lock without a licence; the tile then explains what the area does.
+
+### How the figures develop
+
+Beside its figure, each tile shows how it developed, for example "+2 in 7 days", with a small sparkline below. You choose the period above the tiles: **Since yesterday**, **7 days** (the default) or **30 days**. Your choice applies to all area overviews and is kept in this browser.
+
+- **Colour by meaning:** more stock, such as more licences, is neither good nor bad and stays grey. Fewer open tasks or problems, such as medical devices not ready for use, are green, more are red.
+- **Open tasks:** after "1 open task" stands how their number changed in the period. Tiles without a figure of their own show only how their tasks developed, if there are or were any.
+- **First days:** SentryAssets records the state of the day once an hour, for each person with their own rights. On the first day the tile therefore says "Comparison from tomorrow". If the history does not yet cover the whole period, the tile compares with the oldest state and names its date, for example "since Dec 20". If your role or your locations change, your history starts again.
+- **Up to date:** the figures are read again every minute and when you return to the tab. An open overview does not keep you signed in.
+
+The states are kept for 30 days. Screen readers read the sparkline as a sentence, for example "Course of the last 7 days: from 20 to 24".
 
 ## Tasks
 
