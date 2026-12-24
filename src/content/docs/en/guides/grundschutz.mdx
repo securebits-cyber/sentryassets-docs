@@ -384,11 +384,33 @@ With **Remove** you take a piece of evidence out again; the document stays. With
 - With Grundschutz++ you export the requirement package with its implementation state under **Check the implementation** with **Export CSV**.
 - If a new Grundschutz++ catalogue no longer contains a requirement or parameter, the page names the entries concerned; you delete them with **Remove** and **Remove for good**. This cannot be undone; the audit log records it.
 
+## New versions of catalogues and laws
+
+The card **Regulations and versions** below the switch between **Grundschutz++** and **Edition 2023** shows what the vendor reports as new versions. It fills only once the administration has switched on the [check for new versions](/en/guides/betrieb/#new-versions-of-regulations) under **Settings › System health**; until then the card says so and leads administrators there.
+
+**Catalogue:** the card names the **Newest version** of the catalogue of the chosen variant and whether your imported catalogue is **Up to date** or a **New version** exists. For the Grundschutz++ catalogue SentryAssets compares the date of the version, for edition 2023 the checksum of the file.
+
+<Steps>
+
+1. Choose **Fetch new version**. The job worker downloads the file from the BSI: the Grundschutz++ catalogue from the Stand-der-Technik-Bibliothek on GitHub at the commit the vendor names, the Kompendium from the BSI's website.
+
+2. SentryAssets keeps the file only if its checksum matches the vendor's. The card then says "The file is downloaded and checked".
+
+3. Choose **Adopt**. SentryAssets imports the file exactly like an upload, with the same checks; the audit log records the import with the source `fetched`.
+
+</Steps>
+
+If the download fails, the card names the reason, such as an unreachable address or a wrong checksum, and offers **Fetch again**. **Administrator** and **Information security** may fetch and adopt; the whole installation allows at most six downloads an hour. A downloaded catalogue never replaces yours by itself.
+
+**Laws:** under **Laws** stand the BSI Act, the KRITIS Umbrella Act, the NIS 2 Directive, the GDPR, BDSG, TDDDG, the Cyber Resilience Act, MPBetreibV and MPDG with the date of their last change according to the vendor and the link **Open legal text** to the official text. When a law changes, it is shown as **Changed** and as a task on the overview. Check then whether your measures still fit and choose **Acknowledged**; the audit log records it. The dates the first request reads count as known; only later changes are reported.
+
+New versions of a catalogue you have already imported also appear as a task.
+
 ## Rights
 
 | Role | Grundschutz |
 |---|---|
-| Administrator, Information security | everything: import catalogue and Kompendium, define the information domain, target objects, parameters, answer the check, evidence |
+| Administrator, Information security | everything: import catalogue and Kompendium, fetch and adopt new versions, acknowledge laws, define the information domain, target objects, parameters, answer the check, evidence |
 | Editor | view and answer the check |
 | Data protection, Auditor (read only) | view only |
 | Read only | no access |

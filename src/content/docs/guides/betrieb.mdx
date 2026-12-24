@@ -37,6 +37,7 @@ Jede Zeile trägt eine Marke: **In Ordnung**, **Ruhig**, **Prüfen**, **Nicht er
 | Karte | Inhalt |
 |---|---|
 | **Version** | **Installiert** und, sobald Sie die [Update-Prüfung](#version-und-update-prüfung) einschalten, **Neueste Version** und **Zuletzt geprüft** |
+| **Neue Fassungen von Vorgaben** | Ob die [Prüfung auf neue Fassungen](#neue-fassungen-von-vorgaben) eingeschaltet ist, und **Zuletzt geprüft** |
 | **Dienste** | **Datenbank** mit Version und Größe, **Valkey (Sitzungen)**, **Worker (Aufträge)** mit der Warteschlange, **Virenscanner** und **Instanzen** |
 | **Zertifikate der Agents** | **Root-CA**, **Issuing-CA** und **Zertifikat des Agent-Endpunkts** mit dem Datum, bis zu dem sie gelten |
 | **Speicher** | Zahl der **Dokumente** und der belegte Platz aller Fassungen |
@@ -74,6 +75,27 @@ Eingeschaltet fragt der Job-Worker sofort und danach einmal täglich die Adresse
 - **Update-Prüfung ausschalten** auf derselben Karte beendet die Abfragen. Ein- und Ausschalten stehen im Audit-Log.
 - Wer die Prüfung auf dem Server ausschließen möchte, setzt `SA_UPDATE_CHECK=false` in der `.env` und startet mit `docker compose up -d` neu. Die Karte bietet dann keinen Schalter an.
 - SentryAssets aktualisiert sich nie selbst. Der Hinweis führt nur zur Anleitung.
+
+### Neue Fassungen von Vorgaben
+
+Das BSI erneuert den Grundschutz++-Katalog laufend, und Gesetze wie NIS-2, DSGVO oder BSIG ändern sich. Ob es neue Fassungen gibt, erfährt die Installation erst, wenn Sie die **Prüfung auf neue Fassungen** einschalten. Sie ist von der Update-Prüfung getrennt und wie diese aus, bis Sie sie einschalten.
+
+1. Öffnen Sie **Einstellungen › Systemzustand**.
+2. Lesen Sie auf der Karte **Neue Fassungen von Vorgaben**, was die Prüfung sendet und welche Verbindungen sie braucht, und wählen Sie **Prüfung auf neue Fassungen einschalten**.
+
+Eingeschaltet fragt der Job-Worker sofort und danach einmal täglich die Adresse `https://sentry-assets.de/catalogs/v1/latest.json` ab. Sie nennt die neuesten Fassungen des Grundschutz++-Katalogs und des IT-Grundschutz-Kompendiums Edition 2023 mit ihrer Prüfsumme und je Gesetz das Datum der letzten Änderung. Die Anfrage enthält nichts über Ihre Installation, wie bei der Update-Prüfung.
+
+Was daraus folgt, zeigt die Karte **Vorgaben und Fassungen** auf der Seite **Grundschutz**, siehe [Neue Fassungen von Katalogen und Gesetzen](/guides/grundschutz/#neue-fassungen-von-katalogen-und-gesetzen).
+
+| Verbindung | Wann |
+|---|---|
+| `sentry-assets.de`, Port 443 (HTTPS) | einmal täglich, solange die Prüfung eingeschaltet ist |
+| `raw.githubusercontent.com`, Port 443 (HTTPS) | nur wenn jemand einen neuen Grundschutz++-Katalog abruft |
+| `www.bsi.bund.de`, Port 443 (HTTPS) | nur wenn jemand ein neues Kompendium Edition 2023 abruft |
+
+- Einen ausgehenden HTTP-Proxy benutzt der Worker dafür nicht. Erlauben Sie die Verbindungen in der Firewall, die Sie nutzen wollen.
+- Ein- und Ausschalten stehen im Audit-Log; schalten dürfen nur Administratoren, höchstens 20-mal je Stunde.
+- `SA_UPDATE_CHECK=false` in der `.env` schließt auch diese Prüfung aus. Die Karte bietet dann keinen Schalter an.
 
 ## Audit-Log
 
@@ -235,7 +257,7 @@ Die Regeln gelten für die ganze Organisation. In der **Übersicht** erscheinen 
 | Datenschutz, Prüfung | – | ansehen, exportieren, Kette prüfen | – | – |
 | Bearbeitung, Lesend | – | – | – | – |
 
-- Den **Systemzustand** sieht nur die Administration; dieses Recht lässt sich keiner anderen Rolle geben. Dasselbe gilt für das Ein- und Ausschalten der **Update-Prüfung**.
+- Den **Systemzustand** sieht nur die Administration; dieses Recht lässt sich keiner anderen Rolle geben. Dasselbe gilt für das Ein- und Ausschalten der **Update-Prüfung** und der **Prüfung auf neue Fassungen**.
 - Audit-Log und Status-Tokens sind **weitreichende** Rechte: Das Audit-Log legt die Spur aller Handlungen offen, ein Status-Token lässt ein Fremdsystem bis zu einem Jahr herein. Mit [anpassbaren Rollen](/pro/rollen-anpassen/#weitreichende-rechte) fragt die Seite nach, bevor Sie sie einer anderen Rolle geben.
 - Die Aufgaben aus den Lifecycle-Regeln sieht jede Rolle, die das Inventar lesen darf, gezählt über die Assets, die sie sehen darf.
 

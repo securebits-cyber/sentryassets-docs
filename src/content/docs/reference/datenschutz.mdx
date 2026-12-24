@@ -21,7 +21,8 @@ Diese Seite beschreibt, was die Software tut. Ob Ihre Verarbeitung zulässig ist
 
 - Die Installation sendet keine Nutzungsdaten und meldet sich nirgends an.
 - Lizenzschlüssel und Testzeitraum werden offline geprüft.
-- Verbindungen nach außen entstehen nur durch Funktionen, die Sie einrichten oder einschalten: Identity Provider, Benachrichtigungen, Verzeichnisdienst, Konnektoren, Hilfe-Assistent, Update-Prüfung.
+- Verbindungen nach außen entstehen nur durch Funktionen, die Sie einrichten oder einschalten: Identity Provider, Benachrichtigungen, Verzeichnisdienst, Konnektoren, Hilfe-Assistent, Update-Prüfung, Prüfung auf neue Fassungen von Vorgaben.
+- Die [Prüfung auf neue Fassungen](/guides/betrieb/#neue-fassungen-von-vorgaben) ist ebenfalls aus, bis die Administration sie einschaltet. Sie ruft einmal täglich eine Datei bei `sentry-assets.de` ab und überträgt nichts über die Installation; nur wenn jemand einen neuen Katalog abruft, verbindet sich der Worker mit `raw.githubusercontent.com` (GitHub) oder `www.bsi.bund.de`.
 - Die [Update-Prüfung](/guides/betrieb/#version-und-update-prüfung) ist aus, bis die Administration sie einschaltet. Sie ruft dann einmal täglich eine Datei bei `sentry-assets.de` ab und überträgt nichts über die Installation; der Hersteller sieht dabei wie bei jedem Abruf die Adresse, von der die Anfrage kommt.
 
 ## Welche personenbezogenen Daten anfallen

@@ -233,6 +233,8 @@ SentryAssets prüft den mitgelieferten Katalog genauso wie eine hochgeladene Dat
 
 Bringt eine neue Version von SentryAssets eine neuere Fassung mit als die eingelesene, zeigt die Karte „SentryAssets bringt eine neuere Fassung des Katalogs mit“ und bietet **Mitgelieferte Fassung übernehmen** an. Von selbst ändert ein Update Ihren Katalog nie.
 
+Hat die Administration die [Prüfung auf neue Fassungen](#neue-fassungen-von-katalogen-und-gesetzen) eingeschaltet, holt SentryAssets eine neuere Fassung auch ohne Download von Hand.
+
 Nach dem Einlesen meldet SentryAssets „Katalog eingelesen“. Die Karte zeigt **Fassung vom**, **Eingelesen am**, die Zahl der **Anforderungen** und die **Prüfsumme**. Mit **Anforderungen ansehen** schlagen Sie den ganzen Katalog nach, gefiltert nach **Praktik**, **Modalität**, **Sicherheitsniveau** und **Zielobjekt**.
 
 ### Informationsverbund und Anforderungspaket
@@ -384,11 +386,33 @@ Mit **Lösen** nehmen Sie einen Nachweis wieder heraus; das Dokument bleibt erha
 - Bei Grundschutz++ exportieren Sie das Anforderungspaket mit seinem Umsetzungsstand unter **Umsetzung prüfen** mit **CSV exportieren**.
 - Enthält ein neuer Katalog Grundschutz++ eine Anforderung oder einen Parameter nicht mehr, nennt die Seite die betroffenen Einträge; mit **Entfernen** und **Endgültig entfernen** löschen Sie sie. Das lässt sich nicht rückgängig machen, das Audit-Log vermerkt es.
 
+## Neue Fassungen von Katalogen und Gesetzen
+
+Die Karte **Vorgaben und Fassungen** unter dem Wechsel zwischen **Grundschutz++** und **Edition 2023** zeigt, was der Hersteller an neuen Fassungen meldet. Sie füllt sich erst, wenn die Administration unter **Einstellungen › Systemzustand** die [Prüfung auf neue Fassungen](/guides/betrieb/#neue-fassungen-von-vorgaben) eingeschaltet hat; bis dahin sagt die Karte das und führt Administratoren dorthin.
+
+**Katalog:** Die Karte nennt die **Neueste Fassung** des Katalogs der gewählten Variante und ob Ihr eingelesener Katalog **Aktuell** ist oder es eine **Neue Fassung** gibt. Für den Grundschutz++-Katalog vergleicht SentryAssets den Stand, für die Edition 2023 die Prüfsumme der Datei.
+
+<Steps>
+
+1. Wählen Sie **Neue Fassung abrufen**. Der Job-Worker holt die Datei beim BSI: den Grundschutz++-Katalog aus der Stand-der-Technik-Bibliothek auf GitHub an dem Commit, den der Hersteller nennt, das Kompendium von der Website des BSI.
+
+2. SentryAssets behält die Datei nur, wenn ihre Prüfsumme mit der des Herstellers übereinstimmt. Danach zeigt die Karte „Die Datei ist abgerufen und geprüft“.
+
+3. Wählen Sie **Übernehmen**. SentryAssets liest die Datei genauso ein wie einen Upload, mit denselben Prüfungen; das Audit-Log vermerkt das Einlesen mit der Quelle `fetched`.
+
+</Steps>
+
+Scheitert der Abruf, nennt die Karte den Grund, etwa eine nicht erreichbare Adresse oder eine falsche Prüfsumme, und bietet **Erneut abrufen** an. Abrufen und Übernehmen dürfen **Administrator** und **Informationssicherheit**; für die ganze Installation sind höchstens sechs Abrufe je Stunde möglich. Ein abgerufener Katalog ersetzt Ihren nie von selbst.
+
+**Gesetze:** Unter **Gesetze** stehen BSI-Gesetz, KRITIS-Dachgesetz, NIS-2-Richtlinie, DSGVO, BDSG, TDDDG, Cyber Resilience Act, MPBetreibV und MPDG mit dem Datum ihrer letzten Änderung laut Hersteller und dem Link **Gesetzestext öffnen** auf den amtlichen Text. Ändert sich ein Gesetz, steht es als **Geändert** da und als Aufgabe in der Übersicht. Prüfen Sie dann, ob Ihre Maßnahmen noch passen, und wählen Sie **Zur Kenntnis genommen**; das Audit-Log vermerkt es. Die Daten, die die erste Abfrage liest, gelten als bekannt; gemeldet werden nur spätere Änderungen.
+
+Neue Fassungen eines Katalogs, den Sie schon eingelesen haben, erscheinen ebenfalls als Aufgabe.
+
 ## Rechte
 
 | Rolle | Grundschutz |
 |---|---|
-| Administrator, Informationssicherheit | alles: Katalog und Kompendium einlesen, Informationsverbund festlegen, Zielobjekte, Parameter, Check beantworten, Nachweise |
+| Administrator, Informationssicherheit | alles: Katalog und Kompendium einlesen, neue Fassungen abrufen und übernehmen, Gesetze zur Kenntnis nehmen, Informationsverbund festlegen, Zielobjekte, Parameter, Check beantworten, Nachweise |
 | Bearbeitung | sehen und den Check beantworten |
 | Datenschutz, Prüfung (nur lesend) | nur sehen |
 | Lesend | kein Zugriff |

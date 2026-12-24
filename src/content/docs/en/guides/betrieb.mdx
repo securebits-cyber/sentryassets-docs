@@ -37,6 +37,7 @@ Each line carries a badge: **OK**, **Quiet**, **Check**, **Unreachable**, **Off*
 | Card | Content |
 |---|---|
 | **Version** | **Installed** and, once you switch on the [update check](#version-and-update-check), **Newest version** and **Last checked** |
+| **New versions of regulations** | Whether the [check for new versions](#new-versions-of-regulations) is switched on, and **Last checked** |
 | **Services** | **Database** with version and size, **Valkey (sessions)**, **Worker (jobs)** with the queue, **Malware scanner** and **Instances** |
 | **Certificates of the agents** | **Root CA**, **Issuing CA** and **Agent endpoint certificate** with the date they are valid until |
 | **Storage** | Number of **Documents** and the space used by all versions |
@@ -74,6 +75,27 @@ Switched on, the job worker asks the address `https://sentry-assets.de/releases/
 - **Switch off update check** on the same card ends the requests. Switching on and off is written to the audit log.
 - To rule the check out on the server, set `SA_UPDATE_CHECK=false` in the `.env` and restart with `docker compose up -d`. The card then offers no switch.
 - SentryAssets never updates itself. The notice only leads to the guide.
+
+### New versions of regulations
+
+The BSI renews the Grundschutz++ catalogue continually, and laws such as NIS 2, the GDPR or the BSIG change. The installation learns of new versions only once you switch on the **check for new versions**. It is separate from the update check and, like it, off until you switch it on.
+
+1. Open **Settings › System health**.
+2. Read on the card **New versions of regulations** what the check sends and which connections it needs, and choose **Switch on the check for new versions**.
+
+Switched on, the job worker asks `https://sentry-assets.de/catalogs/v1/latest.json` at once and then once a day. It names the newest versions of the Grundschutz++ catalogue and of the IT-Grundschutz Kompendium Edition 2023 with their checksums, and for each law the date of its last change. The request contains nothing about your installation, as with the update check.
+
+What follows from it is shown by the card **Regulations and versions** on the **Grundschutz** page, see [New versions of catalogues and laws](/en/guides/grundschutz/#new-versions-of-catalogues-and-laws).
+
+| Connection | When |
+|---|---|
+| `sentry-assets.de`, port 443 (HTTPS) | once a day while the check is switched on |
+| `raw.githubusercontent.com`, port 443 (HTTPS) | only when someone fetches a new Grundschutz++ catalogue |
+| `www.bsi.bund.de`, port 443 (HTTPS) | only when someone fetches a new Kompendium Edition 2023 |
+
+- The worker uses no outgoing HTTP proxy for these. Allow the connections you want to use in your firewall.
+- Switching on and off is written to the audit log; only administrators may switch, at most 20 times an hour.
+- `SA_UPDATE_CHECK=false` in the `.env` rules this check out too. The card then offers no switch.
 
 ## Audit log
 
@@ -235,7 +257,7 @@ The rules apply to the whole organisation. The **Overview** then shows tasks suc
 | Data protection, Auditor | – | view, export, check chain | – | – |
 | Editor, Read only | – | – | – | – |
 
-- **System health** is seen by the administration only; this permission cannot be given to any other role. The same holds for switching the **update check** on and off.
+- **System health** is seen by the administration only; this permission cannot be given to any other role. The same holds for switching the **update check** and the **check for new versions** on and off.
 - The audit log and status tokens are **far-reaching** permissions: the audit log reveals the trail of everyone's actions, and a status token lets a foreign system in for up to a year. With [custom roles](/en/pro/rollen-anpassen/#far-reaching-permissions), the page asks before you give them to another role.
 - The tasks from the lifecycle rules are seen by every role that may read the inventory, counted over the assets it may see.
 
