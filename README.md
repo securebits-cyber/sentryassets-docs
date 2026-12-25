@@ -21,7 +21,8 @@ Die Node-Version steht in `.nvmrc`.
 | `src/content/docs/en/` | dieselben Seiten auf Englisch, mit gleichem Pfad |
 | `astro.config.mjs` | Seitenleiste, Sprachen, Integrationen |
 | `src/styles/custom.css` | Farben und Formen nach dem Design-System von SentryAssets |
-| `src/components/` | Wortmarke und Fußzeile |
+| `src/components/` | Wortmarke, Fußzeile und Liste der Neuigkeiten |
+| `src/loaders/changelog.ts` | füllt die Seite „Changelog“ beim Bau aus `CHANGELOG.md` des Produkt-Repositorys |
 | `src/starlightRouteData.ts`, `src/seo/` | Social Cards, Robots-Direktiven und strukturierte Daten |
 | `public/_headers` | Sicherheits- und Cache-Header für Cloudflare Pages |
 | `scripts/check-content.mjs` | Prüfung nach dem Build |
@@ -34,3 +35,9 @@ Die Node-Version steht in `.nvmrc`.
 - Deutsch in der Sie-Form, Bezeichnungen der Oberfläche wörtlich wie in der App.
 - Diagramme in Mermaid, Platzhalter wie `example.test`, nie echte Hosts, Schlüssel oder Tokens.
 - Funktionen ab Pro beginnen mit `<Badge text="Pro" variant="note" />`.
+
+## Neuigkeiten und Changelog
+
+- Ein Artikel je neuer Funktion unter `src/content/docs/neuigkeiten/` und `src/content/docs/en/neuigkeiten/`, mit `news.date` und `news.edition` (`Community` oder `Pro`) im Frontmatter. Die Seite „Neuigkeiten“ listet ihn von selbst; in die Seitenleiste kommt er nicht.
+- Der Changelog entsteht bei jedem Bau neu. Solange das Produkt-Repository keine `CHANGELOG.md` hat, zeigt die Seite einen Hinweis; bei jedem anderen Fehler bricht der Bau ab. Nach einem Release muss die Website neu gebaut werden.
+- Zum Ausprobieren nimmt `CHANGELOG_URL` eine andere Adresse.

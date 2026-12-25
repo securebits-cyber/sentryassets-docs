@@ -1,0 +1,47 @@
+---
+// Every news article in the language of the page, newest first.
+import { getCollection } from 'astro:content';
+import NewsMeta from './NewsMeta.astro';
+
+const { locale } = Astro.locals.starlightRoute;
+const prefix = locale === 'en' ? 'en/neuigkeiten/' : 'neuigkeiten/';
+const articles = (await getCollection('docs'))
+	.filter(({ id, data }) => id.startsWith(prefix) && data.news)
+	.sort((a, b) => b.data.news!.date.getTime() - a.data.news!.date.getTime() || a.id.localeCompare(b.id));
+---
+
+<ul class="sa-news" role="list">
+	{
+		articles.map(({ id, data }) => (
+			<li>
+				<NewsMeta news={data.news} />
+				<h2>
+					<a href={`/${id}/`}>{data.title}</a>
+				</h2>
+				<p>{data.description}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.sa-news {
+		list-style: none;
+		padding: 0;
+	}
+	.sa-news li {
+		margin: 0;
+		padding-block: 1.5rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+	}
+	.sa-news h2 {
+		margin-block: 0.5rem;
+		font-size: var(--sl-text-h4);
+	}
+	.sa-news h2 a {
+		text-decoration: none;
+	}
+	.sa-news h2 a:hover {
+		text-decoration: underline;
+	}
+</style>
