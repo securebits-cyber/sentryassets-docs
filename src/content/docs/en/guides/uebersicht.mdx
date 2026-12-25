@@ -135,10 +135,36 @@ A click on a task opens its page:
 
 - **Header:** number, title, status and priority, with **Edit** and **Report as done**; a finished task opens again with **Reopen**. **Delete task** is in the menu **⋯** and deletes it with its steps and history.
 - **Key figures:** **Created by**, **Created on**, **Due**, **Effort so far** and the **Progress** of the steps.
-- **History and comments:** who changed what and when, and a field for comments (up to 4,000 characters).
-- **Details** and **Steps** in the column beside it: tick steps off, add new ones with **Add step** (up to 50) or remove them.
+- **History and comments:** who changed what and when and what was said about it, in order of time, with the field for a new comment below, see [Comments](#comments).
+- **Details**, **Steps** and **Attachments** in the column beside it: tick steps off, add new ones with **Add step** (up to 50) or remove them. **Attachments** shows the files of the comments; a click opens the document for download.
 
-Two people never overwrite each other: if someone changed the task meanwhile, the dialog says so and shows the new state. The number of a deleted task is never given again. Comments and descriptions may name people; the audit log records only that they exist, not their text.
+Two people never overwrite each other: if someone changed the task meanwhile, the dialog says so and shows the new state. The number of a deleted task is never given again. Descriptions may name people; the audit log records only that they exist, not their text.
+
+If a person of the inventory is the owner of an open task, they see the number of their tasks in the bell, once their account carries the same e-mail address as the person and no other person or account has that address.
+
+### Comments
+
+Comments exist on tasks, in the basic check of edition 2023 on every requirement of a target object, and on every requirement of Grundschutz++. Who may see the place reads them; who may change there writes them.
+
+<Steps>
+
+1. Write into the field **Write a comment**. Text in \`backticks\` shows as code, such as a command or a path.
+
+2. Type **@** and two letters of a name to mention a person with an account, or **#** and two characters to mention an asset. Pick the match with the arrow keys and **Enter** or with the mouse.
+
+3. If needed, attach a file with the paper clip. It is stored encrypted with the [documents](/en/guides/dokumente/) and checked like any document.
+
+4. Send with **Send** or **Ctrl+Enter**.
+
+</Steps>
+
+A person mentioned sees the comment in the bell under **Mentions** until they open the place; by e-mail with the category **Mentions and assignments** of the [notifications](/en/guides/benachrichtigungen/). An asset mentioned lists under **Mentioned in** on its page where it was mentioned.
+
+Comments cannot be edited. You withdraw your own in the menu **⋯** with **Withdraw**; text, attachment and mentions are then gone, and the history only shows that you withdrew a comment. That way the history stays evidence. The audit log records only the length, the attachment and the number of mentions of a comment, never its text.
+
+<Aside type="note" title="What someone sees">
+Names of people mentioned are shown only to roles that may read the names of accounts (**Administrator**, **Information security**, **Auditor (read only)**, **Data protection**); the others read “Someone”. So only those roles mention people; **Editor** mentions assets. An attachment is shown only to who may read the document with its confidentiality, otherwise it says “Attachment not visible”. Up to 500 comments per place, 4,000 characters and 20 mentions per comment.
+</Aside>
 
 <Aside type="tip" title="Tasks by email">
 Tasks only appear in the interface. If you want an email about deadlines and events, subscribe to [notifications](/en/guides/benachrichtigungen/).

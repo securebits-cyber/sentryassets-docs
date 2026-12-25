@@ -135,10 +135,36 @@ Ein Klick auf eine Aufgabe öffnet ihre Seite:
 
 - **Kopf:** Nummer, Titel, Status und Priorität, dazu **Bearbeiten** und **Als erledigt melden**; eine erledigte Aufgabe öffnen Sie mit **Wieder öffnen** neu. **Aufgabe löschen** steht im Menü **⋯** und löscht sie mit Schritten und Verlauf.
 - **Kennzahlen:** **Erstellt von**, **Erstellt am**, **Fällig**, **Aufwand bisher** und **Fortschritt** der Schritte.
-- **Verlauf und Kommentare:** wer wann was geändert hat, und ein Feld für Kommentare (bis 4 000 Zeichen).
-- **Details** und **Schritte** in der Spalte daneben: Schritte haken Sie ab, fügen mit **Schritt hinzufügen** neue an (bis 50) oder entfernen sie.
+- **Verlauf und Kommentare:** wer wann was geändert hat und was dazu gesagt wurde, nach Zeit geordnet, darunter das Feld für einen neuen Kommentar, siehe [Kommentare](#kommentare).
+- **Details**, **Schritte** und **Anhänge** in der Spalte daneben: Schritte haken Sie ab, fügen mit **Schritt hinzufügen** neue an (bis 50) oder entfernen sie. **Anhänge** zeigt die Dateien aus den Kommentaren; ein Klick öffnet das Dokument zum Herunterladen.
 
-Zwei Personen überschreiben einander nicht: Hat jemand die Aufgabe inzwischen geändert, sagt der Dialog es und zeigt den neuen Stand. Die Nummer einer gelöschten Aufgabe wird nie wieder vergeben. Kommentare und Beschreibungen können Personen nennen; das Audit-Log hält davon nur fest, dass es sie gibt, nicht ihren Text.
+Zwei Personen überschreiben einander nicht: Hat jemand die Aufgabe inzwischen geändert, sagt der Dialog es und zeigt den neuen Stand. Die Nummer einer gelöschten Aufgabe wird nie wieder vergeben. Beschreibungen können Personen nennen; das Audit-Log hält davon nur fest, dass es sie gibt, nicht ihren Text.
+
+Ist eine Person des Bestands Verantwortlicher einer offenen Aufgabe, sieht sie die Zahl ihrer Aufgaben in der Glocke, sobald ihr Konto dieselbe E-Mail-Adresse trägt wie die Person und keine andere Person oder kein anderes Konto diese Adresse hat.
+
+### Kommentare
+
+Kommentare gibt es an Aufgaben, im Grundschutz-Check der Edition 2023 an jeder Anforderung eines Zielobjekts und an jeder Anforderung von Grundschutz++. Lesen darf sie, wer die Stelle sehen darf; schreiben, wer dort ändern darf.
+
+<Steps>
+
+1. Schreiben Sie in das Feld **Kommentar schreiben**. Text in \`Backticks\` erscheint als Code, etwa ein Befehl oder ein Pfad.
+
+2. Tippen Sie **@** und zwei Buchstaben eines Namens, um eine Person mit Konto zu erwähnen, oder **#** und zwei Zeichen, um ein Asset zu erwähnen. Wählen Sie den Treffer mit den Pfeiltasten und **Enter** oder mit der Maus.
+
+3. Hängen Sie bei Bedarf mit der Büroklammer eine Datei an. Sie wird verschlüsselt bei den [Dokumenten](/guides/dokumente/) abgelegt und wie jedes Dokument geprüft.
+
+4. Senden Sie mit **Senden** oder **Strg+Enter**.
+
+</Steps>
+
+Eine erwähnte Person sieht den Kommentar in der Glocke unter **Erwähnungen**, bis sie die Stelle öffnet; per E-Mail mit der Kategorie **Erwähnungen und Zuweisungen** der [Benachrichtigungen](/guides/benachrichtigungen/). Ein erwähntes Asset nennt auf seiner Seite unter **Erwähnt in**, wo es erwähnt wurde.
+
+Kommentare lassen sich nicht bearbeiten. Den eigenen ziehen Sie im Menü **⋯** mit **Zurückziehen** zurück; Text, Anhang und Erwähnungen sind dann weg, der Verlauf zeigt nur, dass Sie einen Kommentar zurückgezogen haben. So bleibt der Verlauf ein Nachweis. Das Audit-Log hält von einem Kommentar nur Länge, Anhang und Zahl der Erwähnungen fest, nie den Text.
+
+<Aside type="note" title="Was jemand sieht">
+Namen erwähnter Personen sieht nur, wer Namen von Konten lesen darf (**Administrator**, **Informationssicherheit**, **Prüfung (nur lesend)**, **Datenschutz**); die anderen lesen „Eine Person“. Personen erwähnt deshalb nur, wer Namen lesen darf; die **Bearbeitung** erwähnt Assets. Einen Anhang sieht nur, wer das Dokument mit seiner Vertraulichkeit lesen darf, sonst steht dort „Anhang nicht sichtbar“. Bis zu 500 Kommentare je Stelle, 4 000 Zeichen und 20 Erwähnungen je Kommentar.
+</Aside>
 
 <Aside type="tip" title="Aufgaben per E-Mail">
 Aufgaben erscheinen nur in der Oberfläche. Möchten Sie zu Fristen und Ereignissen eine E-Mail bekommen, abonnieren Sie [Benachrichtigungen](/guides/benachrichtigungen/).
