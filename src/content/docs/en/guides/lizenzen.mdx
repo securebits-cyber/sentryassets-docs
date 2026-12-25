@@ -30,11 +30,39 @@ Everything on this page is part of the Community edition. Comparing licences wit
 
 ## Software
 
-**Inventory › Software** shows the installed software on devices with an agent. The agent reports installed programs with version and publisher and sends the list only when it has changed (see [What the agent collects](/en/guides/agents/#what-the-agent-collects)). You maintain nothing here by hand.
+**Inventory › Software** is the product catalogue: the software installed on devices with an agent, and products you enter by hand. The agent reports installed programs with version and publisher and sends the list only when it has changed (see [What the agent collects](/en/guides/agents/#what-the-agent-collects)).
 
-For every product the list shows **Name**, **Publisher**, **Platform** and the number of **Versions** and **Devices**. You search for software or publisher and filter by **Platform** (**Windows**, **Linux**, **macOS**), **Source** such as **Debian package**, **RPM**, **Windows Installer** or **winget**, by **Publisher** and **Device class**. Under **Sort by** you choose **Name**, **Most devices** or **Most versions**.
+For every product the list shows **Name**, **Publisher**, **Status**, **Platform** and the number of **Versions** and **Devices**. You search for software or publisher and filter by **Platform** (**Windows**, **Linux**, **macOS**), **Source** such as **Debian package**, **RPM**, **Windows Installer** or **winget**, by **Publisher**, **Device class** and **Status**. Under **Sort by** you choose **Name**, **Most devices** or **Most versions**.
 
-Choosing a product shows its **Versions** and the **Installations** with device, **Source** and **Installed on**; at most 1,000 installations are shown. Installations for a single user only are marked “for one user only”. The software of a single device is on the asset's page in the **Software** tab.
+Choosing a product opens its page with devices and seats bought, **Note**, merged names, **Licences**, **Versions** and **Installations** with device, **Source** and **Installed on**. The software of a single device is on the asset's page in the **Software** tab; installations for a single user only are marked “for one user only” there.
+
+### Rating a product
+
+Open the product and choose **Edit product**. Under **Status** you record where your organisation stands: **Approved**, **Tolerated**, **Not allowed** or **Not rated**. **Name**, **Publisher** and **Note** are changed here too.
+
+<Aside type="note">
+The status is information for you. SentryAssets only reads: it prevents no installation and removes no software.
+</Aside>
+
+### Merging the same product
+
+The same software often reports itself under several names, for example with a version or language in the name. If there are similar names of one publisher, **Similar names found** stands above the list.
+
+<Steps>
+
+1. Choose **View suggestions**.
+
+2. For each group, choose the **Product that stays**, then **Merge**. If the names do not belong together, choose **Different products**; the suggestion then no longer appears.
+
+</Steps>
+
+It works without a suggestion too: tick products in the list and choose **Merge**, or choose **Assign names** on a product's page.
+
+Installations, versions and licences then count for the product that stays, also on devices added later. The column **Reported as** names the original name. **Separate** makes a name a product of its own again.
+
+### Entering a product by hand
+
+For software no agent reports, such as web applications or programs on devices without an agent, choose **Add product**. You can delete a product in the **⋯** menu of its page as long as it is installed on no device, no names are merged into it and no licence is assigned to it.
 
 ## Licences
 
@@ -94,6 +122,10 @@ The licence key is stored encrypted and shown only on request. With **Show**, on
 The licence then shows “… of … taken, … free”. If all seats are taken, a further assignment is still possible; the licence then counts as **Over-assigned**. You remove an assignment in the table with **Remove**.
 
 The licence list filters by **All**, **Expiring** and **Over-assigned**. On a licence's page, the **Contracts** tab lists the linked contracts and **Documents** its documents, such as invoices.
+
+### Products of a licence
+
+Under **Products** on a licence's page, **Choose products** picks up to 20 products of the catalogue it applies to. The product's page then shows the seats of all licences valid today next to the number of devices. Who needs how many seats is worked out by [licence management](/en/pro/lizenzmanagement/) in Pro.
 
 ## Contracts
 
@@ -215,20 +247,20 @@ By e-mail you receive the same tasks, at once or as a daily digest: in your **Pr
 
 | Role | Software | Licences | Contracts | Certificates |
 |---|---|---|---|---|
-| Administrator | view | change, show keys | change | change, internal revocation list servers |
-| Information security | view | change, show keys | change | change |
-| Editor | view | change | change | change |
+| Administrator | change | change, show keys | change | change, internal revocation list servers |
+| Information security | change | change, show keys | change | change |
+| Editor | change | change | change | change |
 | Data protection, Auditor (read only) | view | view | view | view |
 | Read only | view | view | view | – |
 
-“Change” covers adding, editing, assigning or linking, and deleting. Every change is recorded in the audit log; of notes only that they changed.
+“Change” covers adding, editing, assigning or linking, and deleting. Every change is recorded in the audit log; of notes only that they changed. Only accounts not bound to locations change the product catalogue, as it applies to all of them.
 
 ## Limits
 
 - Licences: 1 to 1,000,000 seats; licence keys at most 4,000 characters; notes at most 2,000 characters. The page lists at most 500 assignments.
 - Contracts: notice period at most five years; renewal 1 to 120 months; at most 50 covered objects when adding; the page lists at most 500 links.
 - Certificates: a file of at most 1 MiB with at most 200 certificates, each at most 16 KiB; at most 50,000 certificates per organisation.
-- Software: at most 1,000 installations are shown per product.
+- Software: at most 1,000 installations are shown per product; at most 500 merged names per product and 5,000 products entered by hand. At most 20 products per licence.
 
 ## Check the result
 

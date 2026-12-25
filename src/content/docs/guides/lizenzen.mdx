@@ -30,11 +30,39 @@ Alles auf dieser Seite gehört zur Community-Edition. Den Abgleich von Lizenzen 
 
 ## Software
 
-**Inventar › Software** zeigt die installierte Software auf Geräten mit Agent. Der Agent meldet installierte Programme mit Version und Hersteller und überträgt die Liste nur, wenn sie sich geändert hat (siehe [Was der Agent erfasst](/guides/agents/#was-der-agent-erfasst)). Von Hand pflegen Sie hier nichts.
+**Inventar › Software** ist der Produktkatalog: die installierte Software von Geräten mit Agent und Produkte, die Sie von Hand anlegen. Der Agent meldet installierte Programme mit Version und Hersteller und überträgt die Liste nur, wenn sie sich geändert hat (siehe [Was der Agent erfasst](/guides/agents/#was-der-agent-erfasst)).
 
-Die Liste zeigt je Produkt **Name**, **Hersteller**, **Plattform**, die Zahl der **Versionen** und der **Geräte**. Sie suchen nach Software oder Hersteller und filtern nach **Plattform** (**Windows**, **Linux**, **macOS**), **Quelle** wie **Debian-Paket**, **RPM**, **Windows Installer** oder **winget**, nach **Hersteller** und **Geräteklasse**. Unter **Sortierung** wählen Sie **Name**, **Meiste Geräte** oder **Meiste Versionen**.
+Die Liste zeigt je Produkt **Name**, **Hersteller**, **Status**, **Plattform**, die Zahl der **Versionen** und der **Geräte**. Sie suchen nach Software oder Hersteller und filtern nach **Plattform** (**Windows**, **Linux**, **macOS**), **Quelle** wie **Debian-Paket**, **RPM**, **Windows Installer** oder **winget**, nach **Hersteller**, **Geräteklasse** und **Status**. Unter **Sortierung** wählen Sie **Name**, **Meiste Geräte** oder **Meiste Versionen**.
 
-Ein Klick auf ein Produkt zeigt seine **Versionen** und die **Installationen** mit Gerät, **Quelle** und **Installiert am**; angezeigt werden höchstens 1.000 Installationen. Installationen, die nur für einen Benutzer gelten, sind mit „nur für einen Benutzer“ markiert. Die Software eines einzelnen Geräts sehen Sie auf der Seite des Assets im Reiter **Software**.
+Ein Klick auf ein Produkt öffnet seine Seite mit Geräten und gekauften Plätzen, **Notiz**, zusammengeführten Namen, **Lizenzen**, **Versionen** und **Installationen** mit Gerät, **Quelle** und **Installiert am**. Die Software eines einzelnen Geräts sehen Sie auf der Seite des Assets im Reiter **Software**; Installationen, die nur für einen Benutzer gelten, sind dort mit „nur für einen Benutzer“ markiert.
+
+### Produkt bewerten
+
+Öffnen Sie das Produkt und wählen Sie **Produkt bearbeiten**. Unter **Status** halten Sie fest, wie Ihre Organisation dazu steht: **Freigegeben**, **Geduldet**, **Nicht erlaubt** oder **Nicht bewertet**. Auch **Name**, **Hersteller** und **Notiz** ändern Sie hier.
+
+<Aside type="note">
+Der Status ist eine Angabe für Sie. SentryAssets liest nur: Es verhindert keine Installation und entfernt keine Software.
+</Aside>
+
+### Gleiche Produkte zusammenführen
+
+Dieselbe Software meldet sich oft unter mehreren Namen, etwa mit Version oder Sprache im Namen. Gibt es ähnliche Namen desselben Herstellers, steht über der Liste **Ähnliche Namen gefunden**.
+
+<Steps>
+
+1. Wählen Sie **Vorschläge ansehen**.
+
+2. Wählen Sie je Gruppe das **Produkt, das bleibt**, und dann **Zusammenführen**. Gehören die Namen nicht zusammen, wählen Sie **Verschiedene Produkte**; der Vorschlag erscheint dann nicht mehr.
+
+</Steps>
+
+Ohne Vorschlag geht es auch: Haken Sie Produkte in der Liste an und wählen Sie **Zusammenführen**, oder wählen Sie auf der Seite eines Produkts **Namen zuordnen**.
+
+Installationen, Versionen und Lizenzen zählen danach für das Produkt, das bleibt, auch auf Geräten, die später dazukommen. Die Spalte **Gemeldet als** nennt den ursprünglichen Namen. **Trennen** macht einen Namen wieder zum eigenen Produkt.
+
+### Produkt von Hand anlegen
+
+Für Software, die kein Agent meldet, etwa Webanwendungen oder Programme auf Geräten ohne Agent, wählen Sie **Produkt anlegen**. Löschen können Sie ein Produkt im Menü **⋯** seiner Seite, solange es auf keinem Gerät installiert ist, keine Namen zusammengeführt sind und keine Lizenz zugeordnet ist.
 
 ## Lizenzen
 
@@ -94,6 +122,10 @@ Der Lizenzschlüssel wird verschlüsselt gespeichert und nur auf Anfrage angezei
 Die Lizenz zeigt danach „… von … belegt, … frei“. Sind alle Plätze belegt, ist eine weitere Zuweisung trotzdem möglich; die Lizenz gilt dann als **Überlizenziert**. Eine Zuweisung lösen Sie in der Tabelle mit **Entfernen**.
 
 Die Lizenzliste filtert nach **Alle**, **Läuft ab** und **Überlizenziert**. Auf der Seite einer Lizenz finden Sie in den Reitern **Verträge** die verknüpften Verträge und unter **Belege** ihre Dokumente, etwa Rechnungen.
+
+### Produkte einer Lizenz
+
+Unter **Produkte** auf der Seite einer Lizenz wählen Sie mit **Produkte wählen** bis zu 20 Produkte aus dem Katalog, für die sie gilt. Auf der Seite des Produkts stehen dann die Plätze aller heute gültigen Lizenzen neben der Zahl der Geräte. Wer wie viele Plätze braucht, rechnet das [Lizenzmanagement](/pro/lizenzmanagement/) in Pro aus.
 
 ## Verträge
 
@@ -215,20 +247,20 @@ Das [Lizenzmanagement](/pro/lizenzmanagement/) vergleicht Lizenzen mit der insta
 
 | Rolle | Software | Lizenzen | Verträge | Zertifikate |
 |---|---|---|---|---|
-| Administrator | ansehen | ändern, Schlüssel anzeigen | ändern | ändern, interne Sperrlisten-Server |
-| Informationssicherheit | ansehen | ändern, Schlüssel anzeigen | ändern | ändern |
-| Bearbeitung | ansehen | ändern | ändern | ändern |
+| Administrator | ändern | ändern, Schlüssel anzeigen | ändern | ändern, interne Sperrlisten-Server |
+| Informationssicherheit | ändern | ändern, Schlüssel anzeigen | ändern | ändern |
+| Bearbeitung | ändern | ändern | ändern | ändern |
 | Datenschutz, Prüfung (nur lesend) | ansehen | ansehen | ansehen | ansehen |
 | Lesend | ansehen | ansehen | ansehen | – |
 
-„Ändern“ umfasst Anlegen, Bearbeiten, Zuweisen bzw. Verknüpfen und Löschen. Jede Änderung steht im Audit-Log, Notizen nur als Hinweis, dass sie geändert wurden.
+„Ändern“ umfasst Anlegen, Bearbeiten, Zuweisen bzw. Verknüpfen und Löschen. Jede Änderung steht im Audit-Log, Notizen nur als Hinweis, dass sie geändert wurden. Den Produktkatalog ändern nur Konten ohne Bindung an Standorte, denn er gilt für alle.
 
 ## Grenzen
 
 - Lizenzen: 1 bis 1.000.000 Plätze; Lizenzschlüssel höchstens 4.000 Zeichen; Notizen höchstens 2.000 Zeichen. Die Seite listet höchstens 500 Zuweisungen.
 - Verträge: Kündigungsfrist höchstens fünf Jahre; Verlängerung 1 bis 120 Monate; beim Anlegen höchstens 50 abgedeckte Objekte; die Seite listet höchstens 500 Verknüpfungen.
 - Zertifikate: Datei höchstens 1 MiB mit höchstens 200 Zertifikaten, je Zertifikat höchstens 16 KiB; höchstens 50.000 Zertifikate je Organisation.
-- Software: angezeigt werden höchstens 1.000 Installationen je Produkt.
+- Software: angezeigt werden höchstens 1.000 Installationen je Produkt; höchstens 500 zusammengeführte Namen je Produkt und 5.000 von Hand angelegte Produkte. Höchstens 20 Produkte je Lizenz.
 
 ## Ergebnis prüfen
 
