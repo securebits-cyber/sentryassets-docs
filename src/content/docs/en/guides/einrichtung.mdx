@@ -99,7 +99,7 @@ With OIDC, SentryAssets signs people in through your identity provider (OpenID C
    - If the provider offers a scope named like this claim (such as `groups` in Pocket ID), SentryAssets asks for it besides `openid profile email`. Other providers send the groups without a scope of their own (Keycloak through a mapper, Entra ID as an optional claim, authentik with the scope `profile`).
    - SentryAssets reads groups and names from the ID token. It must be signed (RS256, PS256, ES256 or EdDSA) and must not be encrypted. In authentik, choose a **Signing Key** at the provider, leave **Encryption Key** empty and keep **Include claims in id_token** switched on.
 
-2. Under **Settings › Sign-in**, enter issuer, client ID, client secret and the mapping of groups to roles as a draft, for example `sa-admins=admin` and `sa-auditors=auditor`. The roles are explained in [Roles and permissions](/en/reference/rollen/).
+2. Under **Settings › Sign-in**, enter issuer, client ID, client secret and the mapping of groups to roles as a draft, for example `sa-admins=admin` and `sa-auditors=auditor`. For the group of all employees choose `employee` (“Employee”); `viewer` (“Read only”) shows the whole inventory. The roles are explained in [Roles and permissions](/en/reference/rollen/).
 
 3. Check the draft with a **trial sign-in** using an account that the mapping makes an administrator. Only a successfully tested draft can be activated.
 
@@ -109,7 +109,7 @@ With OIDC, SentryAssets signs people in through your identity provider (OpenID C
 
 - **No matching group:** the sign-in is refused. The audit log entry says how many groups the provider sent, see [Troubleshooting](/en/reference/fehlerbehebung/).
 - **Trial sign-in failed:** the entry “OIDC: test failed” under **Settings › Audit log** names the reason, see [Troubleshooting](/en/reference/fehlerbehebung/).
-- **Several groups:** the first role in the order administrator, information security, editor, data protection, auditor, read only applies (see [Roles and permissions](/en/reference/rollen/)).
+- **Several groups:** the first role in the order administrator, information security, editor, data protection, management, auditor, read only, employee applies (see [Roles and permissions](/en/reference/rollen/)).
 - **Custom roles:** with Pro, groups can also be mapped to [custom roles](/en/pro/rollen-anpassen/); the choice offers them after the fixed roles.
 - **Role:** for OIDC accounts, change the role through the groups at the identity provider, not in SentryAssets.
 - **Permissions revoked:** at every session renewal SentryAssets checks that the account is still active. Revoked groups take effect at the next sign-in at the latest. With [SCIM](/en/pro/scim/) a block applies at once.
