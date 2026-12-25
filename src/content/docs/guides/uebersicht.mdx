@@ -82,7 +82,7 @@ Ein Klick auf eine Kachel öffnet den Teil. Sie sehen nur Kacheln, die Ihre Roll
 
 ## Aufgaben
 
-Aufgaben sind offene Punkte, die SentryAssets aus Ihren Daten ableitet. Sie legen sie nicht selbst an und haken sie nicht ab: Eine Aufgabe verschwindet von allein, sobald ihre Ursache behoben ist. Jede Aufgabe nennt die Zahl der betroffenen Einträge, einen kurzen Hinweis und eine Schaltfläche wie **Prüfen**, **Zuweisen** oder **Ansehen**, die zur passenden, gefilterten Liste führt.
+Die Seite **Aufgaben** zeigt zwei Arten: oben die [eigenen Aufgaben](#eigene-aufgaben), die Sie selbst anlegen und erledigen, darunter die offenen Punkte, die SentryAssets aus Ihren Daten ableitet. Diese legen Sie nicht selbst an und haken sie nicht ab: Eine solche Aufgabe verschwindet von allein, sobald ihre Ursache behoben ist. Jede Aufgabe nennt die Zahl der betroffenen Einträge, einen kurzen Hinweis und eine Schaltfläche wie **Prüfen**, **Zuweisen** oder **Ansehen**, die zur passenden, gefilterten Liste führt.
 
 Sie finden Aufgaben an drei Stellen:
 
@@ -116,6 +116,57 @@ Innerhalb einer Stufe bleiben zusammengehörige Aufgaben beieinander.
 | Installation und Netzwerk | fehlende oder veraltete Sicherung, Seiten der IT-Dokumentation, die zu prüfen sind |
 
 Erweiterungen wie das [ISMS-Add-on](/pro/isms/) oder das [Datenschutz-Add-on](/pro/datenschutz-add-on/) bringen eigene Aufgaben mit, etwa Wiedervorlagen und Fristen.
+
+### Eigene Aufgaben
+
+Für alles, was kein Bereich von selbst meldet, legen Sie eine eigene Aufgabe an, etwa „Zertifikat des Mailservers erneuern“ oder „Drucker im 2. OG tauschen“.
+
+<Steps>
+
+1. Öffnen Sie **Aufgaben** und wählen Sie **Aufgabe anlegen**.
+
+2. Geben Sie einen **Titel** ein, auf Wunsch eine Beschreibung, die **Priorität** (niedrig, normal, hoch, dringend), die Fälligkeit, den **Verantwortlichen** aus den Personen des Bestands und das betroffene Asset.
+
+3. Speichern Sie. Die Aufgabe bekommt eine Nummer wie `AUF-0001` und erscheint in der Karte **Eigene Aufgaben**; die Filter **Offen**, **Erledigt** und **Alle** grenzen die Liste ein.
+
+</Steps>
+
+Aus einer gezählten Aufgabe der Liste wird eine eigene, wenn sich jemand darum kümmern soll: Wählen Sie bei ihr im Menü **⋯** den Eintrag **Als Aufgabe übernehmen**. Titel und Beschreibung sind schon ausgefüllt; ergänzen Sie Verantwortlichen, Fälligkeit und Schritte. Die neue Aufgabe nennt die gezählte als **Quelle** und verlinkt dorthin, wo sie gelöst wird. Solange sie offen ist, steht im Menü statt des Übernehmens **AUF-… öffnen**, damit niemand dieselbe zweimal anlegt. Das Übernehmen gibt es nur für Aufgaben zum Betrieb der IT, etwa zu Agents, Assets, Verträgen, Zertifikaten und Lizenzen: Eigene Aufgaben sieht jede Rolle, Zahlen zu Datenschutz, NIS2, Medizintechnik, ISMS oder Personal aber nicht jede.
+
+Ein Klick auf eine Aufgabe öffnet ihre Seite:
+
+- **Kopf:** Nummer, Titel, Status und Priorität, dazu **Bearbeiten** und **Als erledigt melden**; eine erledigte Aufgabe öffnen Sie mit **Wieder öffnen** neu. **Aufgabe löschen** steht im Menü **⋯** und löscht sie mit Schritten und Verlauf.
+- **Kennzahlen:** **Erstellt von**, **Erstellt am**, **Fällig**, **Aufwand bisher** und **Fortschritt** der Schritte.
+- **Verlauf und Kommentare:** wer wann was geändert hat und was dazu gesagt wurde, nach Zeit geordnet, darunter das Feld für einen neuen Kommentar, siehe [Kommentare](#kommentare).
+- **Details**, **Schritte** und **Anhänge** in der Spalte daneben: Schritte haken Sie ab, fügen mit **Schritt hinzufügen** neue an (bis 50) oder entfernen sie. **Anhänge** zeigt die Dateien aus den Kommentaren; ein Klick öffnet das Dokument zum Herunterladen.
+
+Zwei Personen überschreiben einander nicht: Hat jemand die Aufgabe inzwischen geändert, sagt der Dialog es und zeigt den neuen Stand. Die Nummer einer gelöschten Aufgabe wird nie wieder vergeben. Beschreibungen können Personen nennen; das Audit-Log hält davon nur fest, dass es sie gibt, nicht ihren Text.
+
+Ist eine Person des Bestands Verantwortlicher einer offenen Aufgabe, sieht sie die Zahl ihrer Aufgaben in der Glocke, sobald ihr Konto dieselbe E-Mail-Adresse trägt wie die Person und keine andere Person oder kein anderes Konto diese Adresse hat.
+
+### Kommentare
+
+Kommentare gibt es an Aufgaben, im Grundschutz-Check der Edition 2023 an jeder Anforderung eines Zielobjekts und an jeder Anforderung von Grundschutz++. Lesen darf sie, wer die Stelle sehen darf; schreiben, wer dort ändern darf.
+
+<Steps>
+
+1. Schreiben Sie in das Feld **Kommentar schreiben**. Text in \`Backticks\` erscheint als Code, etwa ein Befehl oder ein Pfad.
+
+2. Tippen Sie **@** und zwei Buchstaben eines Namens, um eine Person mit Konto zu erwähnen, oder **#** und zwei Zeichen, um ein Asset zu erwähnen. Wählen Sie den Treffer mit den Pfeiltasten und **Enter** oder mit der Maus.
+
+3. Hängen Sie bei Bedarf mit der Büroklammer eine Datei an. Sie wird verschlüsselt bei den [Dokumenten](/guides/dokumente/) abgelegt und wie jedes Dokument geprüft.
+
+4. Senden Sie mit **Senden** oder **Strg+Enter**.
+
+</Steps>
+
+Eine erwähnte Person sieht den Kommentar in der Glocke unter **Erwähnungen**, bis sie die Stelle öffnet; per E-Mail mit der Kategorie **Erwähnungen und Zuweisungen** der [Benachrichtigungen](/guides/benachrichtigungen/). Ein erwähntes Asset nennt auf seiner Seite unter **Erwähnt in**, wo es erwähnt wurde.
+
+Kommentare lassen sich nicht bearbeiten. Den eigenen ziehen Sie im Menü **⋯** mit **Zurückziehen** zurück; Text, Anhang und Erwähnungen sind dann weg, der Verlauf zeigt nur, dass Sie einen Kommentar zurückgezogen haben. So bleibt der Verlauf ein Nachweis. Das Audit-Log hält von einem Kommentar nur Länge, Anhang und Zahl der Erwähnungen fest, nie den Text.
+
+<Aside type="note" title="Was jemand sieht">
+Namen erwähnter Personen sieht nur, wer Namen von Konten lesen darf (**Administrator**, **Informationssicherheit**, **Prüfung (nur lesend)**, **Datenschutz**); die anderen lesen „Eine Person“. Personen erwähnt deshalb nur, wer Namen lesen darf; die **Bearbeitung** erwähnt Assets. Einen Anhang sieht nur, wer das Dokument mit seiner Vertraulichkeit lesen darf, sonst steht dort „Anhang nicht sichtbar“. Die Vertraulichkeit wählen Sie neben der Datei: an Aufgaben ist „Intern“ vorgegeben, an Anforderungen im Grundschutz „Vertraulich“, weil dort oft Befunde hängen. Die Datei steht danach auch unter **Dokumente**. Bis zu 500 Kommentare je Stelle, 4 000 Zeichen und 20 Erwähnungen je Kommentar.
+</Aside>
 
 <Aside type="tip" title="Aufgaben per E-Mail">
 Aufgaben erscheinen nur in der Oberfläche. Möchten Sie zu Fristen und Ereignissen eine E-Mail bekommen, abonnieren Sie [Benachrichtigungen](/guides/benachrichtigungen/).
@@ -195,16 +246,44 @@ Jeder Export steht im Audit-Log. Je Person sind 5 Exporte in der Minute möglich
 
 ## Bedienung
 
-- **Kopfleiste:** Oben stehen die Menütaste **Seitenleiste auf- oder zuklappen**, die Suche **Assets, IPs, Bausteine suchen** (öffnet die Befehlspalette, auch mit `Strg + K`), die Benachrichtigungen und, für alle mit Schreibrecht, **Asset anlegen**.
+- **Kopfleiste:** Oben stehen die Menütaste **Seitenleiste auf- oder zuklappen**, die **Suche** (öffnet die Befehlspalette, auch mit `Strg + K`, siehe [Stichwortsuche](#stichwortsuche)), die Benachrichtigungen und, für alle mit Schreibrecht, **Asset anlegen**.
 - **Pfad:** Über dem Titel jeder Seite steht ihr Pfad, etwa **IT-Bestand › Assets › SRV-01**. Jede Stufe außer der Seite selbst ist ein Link; die Aktionen einer Seite stehen rechts neben dem Titel.
 - **Seitenleiste:** Ab 1024 Pixeln Fensterbreite steht sie zunächst ganz da, zwischen 768 und 1023 Pixeln startet sie als schmaler Streifen mit der **Schnellsuche**, damit die Karten der Seite den Platz haben. Die Menütaste klappt sie bei jeder Breite auf oder zu; beim Wechsel der Seite bleibt es dabei, nach dem Neuladen gilt wieder die Breite des Fensters.
 - **Hinweise (Toasts):** Solange der Zeiger oder der Tastaturfokus auf einem Hinweis liegt, läuft seine Zeit nicht ab. Gleiche Hinweise werden zusammengefasst. In einem offenen Dialog stehen sie im Fuß des Dialogs, damit er sie nicht verdeckt. Verschwindet ein Hinweis mit dem Fokus darin, kehrt der Fokus dorthin zurück, woher er kam.
+
+### Stichwortsuche
+
+Die Suche oben findet nicht nur Namen und Nummern, sondern jedes Wort, das in einem Eintrag steht, etwa ein Wort aus der Begründung eines Beschaffungsantrags.
+
+1. Klicken Sie oben auf **Suche** oder drücken Sie `Strg + K`.
+2. Geben Sie ein oder mehrere Wörter ein, jedes mit mindestens zwei Zeichen. Gefunden wird, was **alle** Wörter enthält; sie dürfen in verschiedenen Feldern stehen, auch in den Positionen eines Antrags oder den Schritten einer Aufgabe. Groß- und Kleinschreibung spielt keine Rolle, höchstens fünf Wörter zählen.
+3. Die Treffer stehen nach Bereich, jeweils mit Nummer und einem Ausschnitt der Fundstelle, die Wörter darin hervorgehoben.
+4. **Alle Treffer für „…“** öffnet die Seite **Suche** mit bis zu 50 Treffern je Bereich. Gibt es mehr, grenzen Sie mit einem weiteren Wort ein.
+
+Durchsucht werden:
+
+| Bereich | Felder |
+|---|---|
+| Assets | Name, Inventar- und Seriennummer, Hostname, MAC-Adresse, Hersteller, Modell, Notizen und die Textfelder der Kategorie; personenbezogene Felder nur, wenn Ihre Rolle sie sehen darf |
+| Software | Name, gemeldete Namen, Hersteller, Notiz |
+| Aufgaben | Titel, Beschreibung, Schritte |
+| Beschaffung | Titel, Beschreibung, Abteilung, Antragsteller, Angebot, Ablehnungsgrund und die Positionen |
+| Verträge | Titel, Vertragsnummer, Notizen |
+| Lizenzen | Produkt, Bestellnummer, Notizen; nie der Lizenzschlüssel |
+| Zertifikate | Namen, Aussteller, Seriennummer, Fingerabdruck, alternative Namen, Vorlage, Notizen |
+| Verbrauchsmaterial | Name, Kategorie, Artikelnummer, EAN, Notizen |
+| Lieferanten | Name, Kundennummer, Notizen; Ansprechpartner nur mit dem Recht, sie zu sehen |
+| Dokumente | Titel und Dateinamen, bis zu der Vertraulichkeit, die Sie lesen dürfen |
+| IT-Dokumentation | Titel, Schlagworte und Druckexemplar der Seiten, die Sie sehen; nicht der Seitentext |
+
+Sie finden nur, was Sie auch in der Liste des Bereichs sehen dürfen; einen Bereich ohne Leserecht nennt die Suche gar nicht. Inhalte hochgeladener Dateien werden nicht durchsucht: Sie bleiben verschlüsselt. Den Text von Seiten der IT-Dokumentation durchsucht die Suche ebenfalls nicht, weil er je Version verschlüsselt gespeichert ist; nutzen Sie dafür Titel und Schlagworte.
 
 ## Rechte
 
 | Bereich | Wer |
 |---|---|
 | Übersicht, Aufgaben, Berichte | jede Rolle, jeweils nur mit den Daten, die die Rolle im Bereich lesen darf |
+| Eigene Aufgaben anlegen, ändern und löschen | **Administrator**, **Informationssicherheit**, **Bearbeitung**; nicht mit Bindung an Standorte ([Rechte je Standort](/pro/standortrechte/), Pro). Verantwortliche und Assets sieht und setzt nur, wer das Inventar lesen darf |
 | Asset-Zustand | jede Rolle |
 | Status-Tokens anlegen und widerrufen | **Administrator** |
 

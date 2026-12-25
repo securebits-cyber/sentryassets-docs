@@ -68,7 +68,15 @@ for (const page of english) {
 	if (!german.includes(page)) findings.push(`en/${page}: no German page`);
 }
 
-for (const file of [...sources, 'astro.config.mjs', ...walk('src/components'), ...walk('src/seo')]) {
+// News articles need their date and edition, the same in both languages.
+const newsOf = (path) => readFileSync(path, 'utf8').match(/^news:\n  date: (\S+)\n  edition: (\S+)$/m)?.slice(1).join(' ');
+for (const page of german.filter((p) => p.startsWith('neuigkeiten/') && p !== 'neuigkeiten/index.mdx')) {
+	const news = newsOf(join(CONTENT, page));
+	if (!news) findings.push(`${page}: no date and edition under "news"`);
+	else if (english.has(page) && newsOf(join(CONTENT, 'en', page)) !== news) findings.push(`en/${page}: other date or edition than the German page`);
+}
+
+for (const file of [...sources, 'astro.config.mjs', ...walk('src/loaders'), ...walk('src/components'), ...walk('src/seo')]) {
 	const text = readFileSync(file, 'utf8');
 	for (const term of FORBIDDEN) {
 		if (term.test(text)) findings.push(`${file}: forbidden term ${term}`);
