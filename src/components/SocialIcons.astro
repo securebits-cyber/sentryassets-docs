@@ -1,0 +1,82 @@
+---
+// News and changelog as links before the icons. This slot is the one Starlight shows both
+// in the header and, on small screens, at the end of the menu.
+import { Icon } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+
+const { locale } = Astro.locals.starlightRoute;
+const english = locale === 'en';
+const base = english ? '/en' : '';
+const links = [
+	{ href: `${base}/neuigkeiten/`, label: english ? 'News' : 'Neuigkeiten', icon: 'star' },
+	{ href: `${base}/reference/changelog/`, label: 'Changelog', icon: 'list-format' },
+] as const;
+const path = Astro.url.pathname;
+---
+
+<nav class="sa-links" aria-label={english ? 'News and changelog' : 'Neuigkeiten und Changelog'}>
+	{
+		links.map(({ href, label, icon }) => (
+			<a
+				{href}
+				title={label}
+				aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}
+			>
+				<Icon name={icon} class="sa-icon" />
+				<span>{label}</span>
+			</a>
+		))
+	}
+</nav>
+<div class="sa-social"><Default /></div>
+
+<style>
+	.sa-links {
+		display: flex;
+		gap: 0.25rem;
+	}
+	.sa-links a {
+		padding: 0.35rem 0.75rem;
+		border-radius: 9999px;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		color: var(--sl-color-gray-2);
+	}
+	.sa-links a:hover {
+		color: var(--sl-color-white);
+	}
+	.sa-links a[aria-current] {
+		background: var(--sa-tint-brand);
+		color: var(--sa-text-brand);
+	}
+	.sa-links .sa-icon {
+		display: none;
+	}
+	.sa-social {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+	}
+	/* Beside the sidebar on a tablet the header has no room for words: the two links become
+	   icons, and the links away from the documentation wait for a wider window. */
+	@media (min-width: 50rem) and (max-width: 63.99rem) {
+		.sa-links a {
+			padding: 0.5rem;
+		}
+		.sa-links .sa-icon {
+			display: block;
+		}
+		.sa-links span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.sa-social {
+			display: none;
+		}
+	}
+</style>

@@ -141,7 +141,9 @@ site-search button[data-open-modal] {
 .hero::before {
 	content: '';
 	position: absolute;
-	inset: -4rem -2.5rem -2rem;
+	/* As wide as the window: an edge of its own would show, and on a phone it would make
+	   the page wider than the screen. */
+	inset: -4rem calc(50% - 50vw) -2rem;
 	z-index: -1;
 	background: radial-gradient(
 		120% 105% at 78% 12%,
@@ -157,6 +159,11 @@ site-search button[data-open-modal] {
 		color-mix(in srgb, var(--sl-color-accent) 20%, transparent) 0%,
 		transparent 64%
 	);
+}
+
+/* 50vw counts the scrollbar in as well. */
+.main-pane:has(.hero) {
+	overflow-x: clip;
 }
 
 /* The hero image carries its own frame; Starlight caps it at 25rem, too small for a

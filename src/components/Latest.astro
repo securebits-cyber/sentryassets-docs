@@ -1,0 +1,150 @@
+---
+// On the start page: the newest news article and the newest published version, each as one
+// box. Both fill themselves at build time.
+import { getEntry } from 'astro:content';
+import { Icon } from '@astrojs/starlight/components';
+import { latestRelease } from '../latestRelease';
+import { newsArticles } from '../news';
+import NewsMeta from './NewsMeta.astro';
+
+const { locale } = Astro.locals.starlightRoute;
+const english = locale === 'en';
+const base = english ? '/en' : '';
+const text = english
+	? {
+			label: 'Latest',
+			news: 'News',
+			allNews: 'All news',
+			none: 'No version has been published yet. The changelog starts with the first one.',
+			version: 'Version',
+			all: 'To the changelog',
+		}
+	: {
+			label: 'Neuestes',
+			news: 'Neuigkeiten',
+			allNews: 'Alle Neuigkeiten',
+			none: 'Noch ist keine Version veröffentlicht. Der Changelog beginnt mit der ersten.',
+			version: 'Version',
+			all: 'Zum Changelog',
+		};
+
+const [article] = await newsArticles(locale);
+// The changelog exists in English only.
+const release = latestRelease((await getEntry('docs', 'en/reference/changelog'))?.body ?? '');
+const released =
+	release?.date &&
+	new Intl.DateTimeFormat(english ? 'en-GB' : 'de-DE', { dateStyle: 'long', timeZone: 'UTC' }).format(
+		new Date(release.date)
+	);
+---
+
+<section class="sa-latest not-content" aria-label={text.label}>
+	{
+		article && (
+			<div class="sa-box">
+				<h2>
+					<Icon name="star" /> {text.news}
+				</h2>
+				<NewsMeta news={article.data.news} />
+				<h3>
+					<a href={`/${article.id}/`}>{article.data.title}</a>
+				</h3>
+				<p>{article.data.description}</p>
+				<a class="sa-more" href={`${base}/neuigkeiten/`}>
+					{text.allNews} <Icon name="right-arrow" />
+				</a>
+			</div>
+		)
+	}
+	<div class="sa-box">
+		<h2><Icon name="list-format" /> Changelog</h2>
+		{
+			release ? (
+				<>
+					{released && (
+						<p class="sa-date">
+							<time datetime={release.date}>{released}</time>
+						</p>
+					)}
+					<h3>
+						<a href="/en/reference/changelog/">
+							{text.version} {release.version}
+						</a>
+					</h3>
+					<ul lang="en">
+						{release.entries.map((entry) => (
+							<li>{entry}</li>
+						))}
+					</ul>
+				</>
+			) : (
+				<p>{text.none}</p>
+			)
+		}
+		<a class="sa-more" href={`${base}/reference/changelog/`}>
+			{text.all} <Icon name="right-arrow" />
+		</a>
+	</div>
+</section>
+
+<style>
+	.sa-latest {
+		display: grid;
+		gap: 1.5rem;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+		margin-bottom: 3rem;
+	}
+	.sa-box {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 1rem;
+		background: var(--sl-color-bg);
+	}
+	.sa-box h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sa-text-brand);
+	}
+	.sa-box h3 {
+		font-size: var(--sl-text-lg);
+	}
+	.sa-box h3 a {
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	.sa-box h3 a:hover {
+		text-decoration: underline;
+	}
+	.sa-box p,
+	.sa-box ul {
+		margin: 0;
+		color: var(--sl-color-gray-2);
+	}
+	.sa-box ul {
+		padding-inline-start: 1.25rem;
+	}
+	.sa-box .sa-date {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	/* At the bottom of both boxes, however long their texts are. */
+	.sa-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		margin-top: auto;
+		padding-top: 0.25rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		text-decoration: none;
+		color: var(--sa-text-brand);
+	}
+	.sa-more:hover {
+		text-decoration: underline;
+	}
+</style>

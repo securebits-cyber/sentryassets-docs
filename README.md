@@ -38,6 +38,6 @@ Die Node-Version steht in `.nvmrc`.
 
 ## Neuigkeiten und Changelog
 
-- Ein Artikel je neuer Funktion unter `src/content/docs/neuigkeiten/` und `src/content/docs/en/neuigkeiten/`, mit `news.date` und `news.edition` (`Community` oder `Pro`) im Frontmatter. Die Seite „Neuigkeiten“ listet ihn von selbst; in die Seitenleiste kommt er nicht.
-- Der Changelog entsteht bei jedem Bau neu. Solange das Produkt-Repository keine `CHANGELOG.md` hat, zeigt die Seite einen Hinweis; bei jedem anderen Fehler bricht der Bau ab. Nach einem Release muss die Website neu gebaut werden.
+- Ein Artikel je neuer Funktion unter `src/content/docs/neuigkeiten/` und `src/content/docs/en/neuigkeiten/`, mit `news.date` und `news.edition` (`Community` oder `Pro`) im Frontmatter. Die Seite „Neuigkeiten“ listet ihn von selbst, die Startseite zeigt den neuesten. Neuigkeiten und Changelog stehen in der Kopfleiste (`src/components/SocialIcons.astro`), nicht in der Seitenleiste.
+- Der Changelog entsteht bei jedem Bau neu. Solange das Produkt-Repository keine `CHANGELOG.md` hat, zeigt die Seite einen Hinweis; bei jedem anderen Fehler bricht der Bau ab. Die Startseite nennt die neueste veröffentlichte Version. Nach einem Release muss die Website neu gebaut werden.
 - Zum Ausprobieren nimmt `CHANGELOG_URL` eine andere Adresse.
