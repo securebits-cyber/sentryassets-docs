@@ -47,6 +47,19 @@ Die Seite **Entra ID und Intune** führt in diesen Schritten:
 - Ein Treffer nur über den Namen oder bei einem privaten Gerät wird nur angeboten und braucht eine Bestätigung.
 - **Nichts gelangt von selbst ins Inventar:** Neue Geräte werden gesammelt zu Assets, neue Personen zu Verantwortlichen; abweichende Angaben übernehmen Sie Feld für Feld. Jeder Eintrag lässt sich von Hand verknüpfen, ignorieren oder zurücksetzen.
 
+## Dienst- und Gerätekonten
+
+Nicht jedes Mitglied einer Gruppe ist eine Person. Unter **Personen** wählen Sie an jeder Zeile die **Kontoart**: Person, Dienstkonto oder Gerätekonto. Für mehrere Konten zugleich markieren Sie sie in der Liste **Neu** und wählen **Kontoart setzen**.
+
+Ohne Ihre Wahl gilt:
+
+1. **Aus dem Active Directory synchronisiert:** die Kontoart, die das Konto [dort](/pro/active-directory/#dienst--und-gerätekonten) hat. Verantwortlichen, Zweck und Gerät tragen Sie auch dort ein, der Reiter verlinkt dorthin.
+2. **Sonst am Anmeldenamen erkannt:** etwa `svc-…`, `…-svc` und die Konten von Entra Connect.
+
+Dienst- und Gerätekonten stehen im Reiter **Dienst- und Gerätekonten**. Sie lösen keinen Eintritt und keinen Austritt aus und werden nie als Mitarbeiter angelegt. Tragen Sie dort ein, wer für das Konto verantwortlich ist, wofür es da ist und auf welchem Gerät es genutzt wird.
+
+Kontoarten setzen und Personen zuordnen kann nur, wer nicht an Standorte gebunden ist.
+
 <Aside>
 Trennen löscht Einstellungen, Schlüssel und alles Gelesene. Assets und Verantwortliche bleiben erhalten.
 </Aside>

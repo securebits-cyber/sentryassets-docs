@@ -47,6 +47,19 @@ The page **Entra ID and Intune** leads through these steps:
 - A match by name alone or on a personal device is only offered and needs a confirmation.
 - **Nothing reaches the inventory by itself:** new devices become assets and new people owners in bulk; differing details are taken over field by field. Each entry can be linked by hand, ignored or reset.
 
+## Service and device accounts
+
+Not every member of a group is a person. Under **People**, choose the **kind of account** in each row: person, service account or device account. For several accounts at once, select them in the list **New** and choose **Set kind of account**.
+
+Without your choice, this applies:
+
+1. **Synchronised from Active Directory:** the kind the account has [there](/en/pro/active-directory/#service-and-device-accounts). You enter the responsible person, purpose and device there too; the tab links to it.
+2. **Otherwise recognised by the sign-in name:** such as `svc-…`, `…-svc` and the accounts of Entra Connect.
+
+Service and device accounts are listed in the tab **Service and device accounts**. They start no joining and no leaving and are never created as employees. Enter there who answers for the account, what it is for and the device it is used on.
+
+Only users who are not bound to locations can set kinds and link people.
+
 <Aside>
 Disconnecting deletes the settings, the key and everything read. Assets and owners stay.
 </Aside>
