@@ -15,7 +15,7 @@ import { Badge, Steps, Aside } from '@astrojs/starlight/components';
 
 The Community edition matches the computers of Active Directory with the inventory. Pro also reads the **people** of chosen groups, links them to responsible persons and tells you who is new and who is leaving.
 
-Both are under **Discovery › Directory service**: the tab **Computers** in every edition, and from Pro **Users**, **Leaving**, **New joiners**, **Devices** and, for the administration, **Settings**. Without Pro these tabs explain what they bring.
+Both are under **Discovery › Directory service**: the tab **Computers** in every edition, and from Pro **Users**, **Service and device accounts**, **Leaving**, **New joiners**, **Devices** and, for the administration, **Settings**. Without Pro these tabs explain what they bring.
 
 Reading uses the connection you set up and tested under **Settings › Directory services**, with the same service account and read-only. No second service account is needed. SentryAssets changes and disables nothing in AD.
 
@@ -76,6 +76,28 @@ If **Managed by** (`managedBy`) of a computer in AD names a person of the chosen
 - **Take over proposal** sets the asset's responsible person, with your rights in the inventory.
 - **Do not take over** remembers the proposal; you can undo it at once. If AD names someone else later, a new proposal appears.
 - Computers whose manager is nobody of the chosen groups, or not linked to a responsible person yet, are counted but not proposed.
+
+## Service and device accounts
+
+Not every account belongs to a person. Under **Users** and **New joiners** you choose the **kind of account** in each row:
+
+- **Person:** an employee with an account of their own.
+- **Service account:** a program signs in with it, such as `svc-nextcloud-ldap`.
+- **Device account:** a device or a shared workstation uses it, such as "Reception".
+
+For several accounts at once, select them in the list **New** and choose **Set kind of account**. **Undo** takes every change back.
+
+SentryAssets recognises clear cases by itself: by the sign-in name (`svc-…`, `srv-…`, `…-svc`, managed service accounts with `$`), by the built-in accounts such as Administrator and Guest, or by an OU such as `ServiceAccounts` or `DeviceAccounts`. If it is wrong, change the kind; your choice stays with every reconciliation.
+
+Service and device accounts neither join nor leave and are never created as employees. They are listed in the tab **Service and device accounts**. For each account, enter:
+
+1. **Responsible:** who answers for the account. Accounts in use without someone responsible come first, and the tab counts them.
+2. **Purpose:** what it is for, in a sentence. Do not enter passwords here.
+3. **Device:** the asset it is used on, if there is one.
+
+If such an account became an employee earlier, its row names the employee with a link. Delete the entry there if it only exists because of the account.
+
+The kind of account exists for Active Directory, not yet for [Entra ID](/en/pro/entra/).
 
 ## Joiners and leavers
 

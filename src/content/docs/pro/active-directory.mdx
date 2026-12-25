@@ -15,7 +15,7 @@ import { Badge, Steps, Aside } from '@astrojs/starlight/components';
 
 Die Community-Edition gleicht die Computer des Active Directory mit dem Inventar ab. Pro liest zusätzlich die **Personen** gewählter Gruppen, ordnet sie den Verantwortlichen zu und meldet, wer neu ist und wer geht.
 
-Sie finden beides unter **Discovery › Verzeichnisdienst**: den Reiter **Computer** in jeder Edition, dazu ab Pro **Benutzer**, **Austritt fällig**, **Neu eingetreten**, **Geräte** und für die Administration **Einstellungen**. Ohne Pro zeigen diese Reiter, was sie bringen.
+Sie finden beides unter **Discovery › Verzeichnisdienst**: den Reiter **Computer** in jeder Edition, dazu ab Pro **Benutzer**, **Dienst- und Gerätekonten**, **Austritt fällig**, **Neu eingetreten**, **Geräte** und für die Administration **Einstellungen**. Ohne Pro zeigen diese Reiter, was sie bringen.
 
 Gelesen wird über die Verbindung, die Sie unter **Einstellungen › Verzeichnisdienste** eingerichtet und getestet haben, mit demselben Dienstkonto und nur lesend. Ein zweites Dienstkonto ist nicht nötig. SentryAssets ändert und sperrt im AD nichts.
 
@@ -76,6 +76,28 @@ Nennt im AD **Verwaltet von** (`managedBy`) eines Computers eine Person aus den 
 - **Vorschlag übernehmen** setzt den Verantwortlichen am Asset, mit Ihren Rechten im Inventar.
 - **Nicht übernehmen** merkt sich den Vorschlag; Sie können es sofort rückgängig machen. Nennt das AD später jemand anderen, erscheint ein neuer Vorschlag.
 - Gezählt, aber nicht vorgeschlagen werden Computer, deren Verwalter niemand aus den gewählten Gruppen ist oder noch keinem Verantwortlichen zugeordnet.
+
+## Dienst- und Gerätekonten
+
+Nicht jedes Konto gehört einer Person. Unter **Benutzer** und **Neu eingetreten** wählen Sie an jeder Zeile die **Kontoart**:
+
+- **Person:** ein Mitarbeiter mit eigenem Konto.
+- **Dienstkonto:** Ein Programm meldet sich damit an, etwa `svc-nextcloud-ldap`.
+- **Gerätekonto:** Ein Gerät oder ein gemeinsamer Arbeitsplatz nutzt es, etwa „Anmeldung Passau“.
+
+Für mehrere Konten zugleich markieren Sie sie in der Liste **Neu** und wählen **Kontoart setzen**. Jede Änderung lässt sich mit **Rückgängig** zurücknehmen.
+
+Eindeutige Konten erkennt SentryAssets selbst: am Anmeldenamen (`svc-…`, `srv-…`, `…-svc`, verwaltete Dienstkonten mit `$`), an den eingebauten Konten wie Administrator und Gast oder an einer OU wie `ServiceAccounts`, `Dienstkonten` oder `Gerätekonten`. Liegt es falsch, stellen Sie die Kontoart um; Ihre Wahl bleibt bei jedem Abgleich erhalten.
+
+Dienst- und Gerätekonten haben keinen Eintritt und keinen Austritt und werden nie als Mitarbeiter angelegt. Sie stehen im Reiter **Dienst- und Gerätekonten**. Dort tragen Sie je Konto ein:
+
+1. **Verantwortlich:** wer für das Konto einsteht. Aktive Konten ohne Verantwortlichen stehen oben, der Reiter zählt sie.
+2. **Zweck:** wofür es da ist, in einem Satz. Tragen Sie hier keine Passwörter ein.
+3. **Gerät:** auf welchem Asset es genutzt wird, falls es eines gibt.
+
+Wurde aus einem solchen Konto früher schon ein Mitarbeiter, nennt die Zeile ihn mit Link. Löschen Sie ihn dort, wenn er nur wegen des Kontos entstanden ist.
+
+Die Kontoart gibt es für das Active Directory, noch nicht für [Entra ID](/pro/entra/).
 
 ## Ein- und Austritte
 
