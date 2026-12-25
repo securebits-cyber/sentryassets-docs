@@ -246,10 +246,36 @@ Every export is recorded in the audit log. Up to 5 exports per minute are possib
 
 ## Operation
 
-- **Top bar:** at the top stand the menu button **Expand or collapse the sidebar**, the search **Search assets, IPs, modules** (opens the command palette, also with `Ctrl + K`), the notifications and, for everyone who may write, **Create asset**.
+- **Top bar:** at the top stand the menu button **Expand or collapse the sidebar**, the search **Search everywhere** (opens the command palette, also with `Ctrl + K`, see [Keyword search](#keyword-search)), the notifications and, for everyone who may write, **Create asset**.
 - **Path:** above the title of every page stands its path, such as **IT estate › Assets › SRV-01**. Every step but the page itself is a link; the actions of a page stand to the right of its title.
 - **Sidebar:** from 1024 pixels of window width on it is shown in full at first; between 768 and 1023 pixels it starts as a narrow strip with the **Quick search**, so that the cards of the page have the room. The menu button folds or unfolds it at every width; it stays so when the page changes, and after a reload the window width counts again.
 - **Notices (toasts):** while the pointer or the keyboard focus rests on a notice, its time does not run out. Identical notices are combined. In an open dialog they stand in the dialog's footer, so that it does not cover them. If a notice goes with the focus in it, the focus returns to where it came from.
+
+### Keyword search
+
+The search at the top finds not only names and numbers but every word that stands in an entry, such as a word from the reason of a procurement request.
+
+1. Click **Search everywhere** at the top or press `Ctrl + K`.
+2. Enter one or more words, each of at least two characters. Found is what contains **every** word; they may stand in different fields, also in the positions of a request or the steps of a task. Upper and lower case do not matter; at most five words count.
+3. The matches stand by area, each with its number and an excerpt of where it was found, the words in it highlighted.
+4. **All matches for “…”** opens the page **Search** with up to 50 matches per area. If there are more, narrow the search with another word.
+
+Searched are:
+
+| Area | Fields |
+|---|---|
+| Assets | name, inventory and serial number, host name, MAC address, manufacturer, model, notes and the text fields of the category; personal fields only if your role may see them |
+| Tasks | title, description, steps |
+| Procurement | title, description, department, requester, offer, reason for rejection and the positions |
+| Contracts | title, contract number, notes |
+| Licences | product, order number, notes; never the licence key |
+| Certificates | names, issuer, serial number, fingerprint, alternative names, template, notes |
+| Consumables | name, category, article number, EAN, notes |
+| Suppliers | name, customer number, notes; contacts only with the right to see them |
+| Documents | title and file names, up to the confidentiality you may read |
+| IT documentation | title, tags and printed copy of the pages you see; not the page text |
+
+You find only what you may see in the list of the area; an area you may not read is not named at all. The contents of uploaded files are not searched: they stay encrypted. The search does not look into the text of IT documentation pages either, because it is stored encrypted per version; use title and tags for those.
 
 ## Rights
 
