@@ -31,6 +31,7 @@ export default defineConfig({
 				components: {
 					SiteTitle: './src/components/SiteTitle.astro',
 					Footer: './src/components/Footer.astro',
+					SocialIcons: './src/components/SocialIcons.astro',
 				},
 				// Adds og:image, robots directives and JSON-LD (see the file).
 				routeMiddleware: './src/starlightRouteData.ts',
@@ -145,15 +146,7 @@ export default defineConfig({
 							{ icon: 'i-ph:database-duotone', slug: 'pro/icecat' },
 							{ icon: 'i-ph:user-switch-duotone', slug: 'pro/ein-und-austritte' },
 							{ icon: 'i-ph:devices-duotone', slug: 'pro/selbstbedienung' },
-							{
-						label: 'Neuigkeiten',
-						translations: { en: 'News' },
-						items: [
-							{ icon: 'i-ph:megaphone-duotone', slug: 'neuigkeiten' },
-							{ icon: 'i-ph:clock-counter-clockwise-duotone', slug: 'reference/changelog' },
 						],
-					},
-				],
 					},
 				],
 			},
