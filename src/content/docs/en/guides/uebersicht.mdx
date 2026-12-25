@@ -82,7 +82,7 @@ A click on a tile opens the part. You only see tiles your role may read. Areas o
 
 ## Tasks
 
-Tasks are open items that SentryAssets derives from your data. You do not create them or tick them off: a task disappears by itself once its cause is fixed. Each task names the number of entries concerned, a short hint and a button such as **Check**, **Assign** or **View** that leads to the matching, filtered list.
+The **Tasks** page shows two kinds: at the top your [own tasks](#own-tasks), which you create and finish yourself, below them the open items SentryAssets derives from your data. You do not create those or tick them off: such a task disappears by itself once its cause is fixed. Each task names the number of entries concerned, a short hint and a button such as **Check**, **Assign** or **View** that leads to the matching, filtered list.
 
 You find tasks in three places:
 
@@ -116,6 +116,29 @@ Within a level, related tasks stay together.
 | Installation and network | missing or outdated backup, IT documentation pages to review |
 
 Extensions such as the [ISMS add-on](/en/pro/isms/) or the [data protection add-on](/en/pro/datenschutz-add-on/) bring tasks of their own, such as follow-ups and deadlines.
+
+### Own tasks
+
+For anything no area reports by itself, you add a task of your own, such as “Renew the mail server's certificate” or “Replace the printer on the 2nd floor”.
+
+<Steps>
+
+1. Open **Tasks** and choose **Add task**.
+
+2. Enter a **title**, if you like a description, the **priority** (low, normal, high, urgent), the due date, the **owner** from the people of the inventory and the affected asset.
+
+3. Save. The task gets a number such as `AUF-0001` and appears in the card **Own tasks**; the filters **Open**, **Done** and **All** narrow the list.
+
+</Steps>
+
+A click on a task opens its page:
+
+- **Header:** number, title, status and priority, with **Edit** and **Report as done**; a finished task opens again with **Reopen**. **Delete task** is in the menu **⋯** and deletes it with its steps and history.
+- **Key figures:** **Created by**, **Created on**, **Due**, **Effort so far** and the **Progress** of the steps.
+- **History and comments:** who changed what and when, and a field for comments (up to 4,000 characters).
+- **Details** and **Steps** in the column beside it: tick steps off, add new ones with **Add step** (up to 50) or remove them.
+
+Two people never overwrite each other: if someone changed the task meanwhile, the dialog says so and shows the new state. The number of a deleted task is never given again. Comments and descriptions may name people; the audit log records only that they exist, not their text.
 
 <Aside type="tip" title="Tasks by email">
 Tasks only appear in the interface. If you want an email about deadlines and events, subscribe to [notifications](/en/guides/benachrichtigungen/).
@@ -205,6 +228,7 @@ Every export is recorded in the audit log. Up to 5 exports per minute are possib
 | Area | Who |
 |---|---|
 | Overview, tasks, reports | every role, each only with the data the role may read in that area |
+| Add, change and delete own tasks | **Administrator**, **Information security**, **Editor**; not when bound to locations ([rights per location](/en/pro/standortrechte/), Pro). Owners and assets are shown and set only by those who may read the inventory |
 | Asset state | every role |
 | Creating and revoking status tokens | **Administrator** |
 

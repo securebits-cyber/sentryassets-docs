@@ -82,7 +82,7 @@ Ein Klick auf eine Kachel öffnet den Teil. Sie sehen nur Kacheln, die Ihre Roll
 
 ## Aufgaben
 
-Aufgaben sind offene Punkte, die SentryAssets aus Ihren Daten ableitet. Sie legen sie nicht selbst an und haken sie nicht ab: Eine Aufgabe verschwindet von allein, sobald ihre Ursache behoben ist. Jede Aufgabe nennt die Zahl der betroffenen Einträge, einen kurzen Hinweis und eine Schaltfläche wie **Prüfen**, **Zuweisen** oder **Ansehen**, die zur passenden, gefilterten Liste führt.
+Die Seite **Aufgaben** zeigt zwei Arten: oben die [eigenen Aufgaben](#eigene-aufgaben), die Sie selbst anlegen und erledigen, darunter die offenen Punkte, die SentryAssets aus Ihren Daten ableitet. Diese legen Sie nicht selbst an und haken sie nicht ab: Eine solche Aufgabe verschwindet von allein, sobald ihre Ursache behoben ist. Jede Aufgabe nennt die Zahl der betroffenen Einträge, einen kurzen Hinweis und eine Schaltfläche wie **Prüfen**, **Zuweisen** oder **Ansehen**, die zur passenden, gefilterten Liste führt.
 
 Sie finden Aufgaben an drei Stellen:
 
@@ -116,6 +116,29 @@ Innerhalb einer Stufe bleiben zusammengehörige Aufgaben beieinander.
 | Installation und Netzwerk | fehlende oder veraltete Sicherung, Seiten der IT-Dokumentation, die zu prüfen sind |
 
 Erweiterungen wie das [ISMS-Add-on](/pro/isms/) oder das [Datenschutz-Add-on](/pro/datenschutz-add-on/) bringen eigene Aufgaben mit, etwa Wiedervorlagen und Fristen.
+
+### Eigene Aufgaben
+
+Für alles, was kein Bereich von selbst meldet, legen Sie eine eigene Aufgabe an, etwa „Zertifikat des Mailservers erneuern“ oder „Drucker im 2. OG tauschen“.
+
+<Steps>
+
+1. Öffnen Sie **Aufgaben** und wählen Sie **Aufgabe anlegen**.
+
+2. Geben Sie einen **Titel** ein, auf Wunsch eine Beschreibung, die **Priorität** (niedrig, normal, hoch, dringend), die Fälligkeit, den **Verantwortlichen** aus den Personen des Bestands und das betroffene Asset.
+
+3. Speichern Sie. Die Aufgabe bekommt eine Nummer wie `AUF-0001` und erscheint in der Karte **Eigene Aufgaben**; die Filter **Offen**, **Erledigt** und **Alle** grenzen die Liste ein.
+
+</Steps>
+
+Ein Klick auf eine Aufgabe öffnet ihre Seite:
+
+- **Kopf:** Nummer, Titel, Status und Priorität, dazu **Bearbeiten** und **Als erledigt melden**; eine erledigte Aufgabe öffnen Sie mit **Wieder öffnen** neu. **Aufgabe löschen** steht im Menü **⋯** und löscht sie mit Schritten und Verlauf.
+- **Kennzahlen:** **Erstellt von**, **Erstellt am**, **Fällig**, **Aufwand bisher** und **Fortschritt** der Schritte.
+- **Verlauf und Kommentare:** wer wann was geändert hat, und ein Feld für Kommentare (bis 4 000 Zeichen).
+- **Details** und **Schritte** in der Spalte daneben: Schritte haken Sie ab, fügen mit **Schritt hinzufügen** neue an (bis 50) oder entfernen sie.
+
+Zwei Personen überschreiben einander nicht: Hat jemand die Aufgabe inzwischen geändert, sagt der Dialog es und zeigt den neuen Stand. Die Nummer einer gelöschten Aufgabe wird nie wieder vergeben. Kommentare und Beschreibungen können Personen nennen; das Audit-Log hält davon nur fest, dass es sie gibt, nicht ihren Text.
 
 <Aside type="tip" title="Aufgaben per E-Mail">
 Aufgaben erscheinen nur in der Oberfläche. Möchten Sie zu Fristen und Ereignissen eine E-Mail bekommen, abonnieren Sie [Benachrichtigungen](/guides/benachrichtigungen/).
@@ -205,6 +228,7 @@ Jeder Export steht im Audit-Log. Je Person sind 5 Exporte in der Minute möglich
 | Bereich | Wer |
 |---|---|
 | Übersicht, Aufgaben, Berichte | jede Rolle, jeweils nur mit den Daten, die die Rolle im Bereich lesen darf |
+| Eigene Aufgaben anlegen, ändern und löschen | **Administrator**, **Informationssicherheit**, **Bearbeitung**; nicht mit Bindung an Standorte ([Rechte je Standort](/pro/standortrechte/), Pro). Verantwortliche und Assets sieht und setzt nur, wer das Inventar lesen darf |
 | Asset-Zustand | jede Rolle |
 | Status-Tokens anlegen und widerrufen | **Administrator** |
 
