@@ -1,6 +1,6 @@
 ---
 title: SIEM-Export
-description: Mit Pro leitet SentryAssets das Audit-Log laufend an bis zu drei SIEM-Ziele weiter, per Syslog über TLS, JSON Lines über HTTPS oder Splunk HEC.
+description: Mit Pro leitet SentryAssets das Audit-Log laufend an bis zu drei SIEM-Ziele weiter, per Syslog über TLS, JSON Lines über HTTPS, Splunk HEC oder an Wazuh.
 head:
   - tag: title
     content: Audit-Log an SIEM exportieren (Syslog) | SentryAssets Docs
@@ -22,8 +22,9 @@ Das Audit-Log geht laufend an bis zu drei Ziele, sobald Einträge entstehen.
 | Syslog | RFC 5424 über TLS, Standard-Port 6514 |
 | JSON Lines | HTTPS, optional mit Bearer-Token |
 | Splunk | HTTP Event Collector |
+| Wazuh | über rsyslog mit TLS, Standard-Port 6514, siehe [Wazuh](#wazuh) |
 
-Jeder Eintrag ist die Zeile des Datei-Exports mit ihrem Hash; das SIEM kann die Kette also nachrechnen. Einträge versiegelter Bereiche, etwa der vertraulichen Akte des [Datenschutz-Add-ons](/pro/datenschutz-add-on/#vertrauliche-akte), erhält ein Ziel mit **allen Einträgen** nur als Platzhalter mit Zeitpunkt, Bereich und Hash; ein Ziel mit **Sicherheitsereignissen** erhält sie gar nicht.
+Jeder Eintrag ist die Zeile des Datei-Exports mit ihrem Hash (für Wazuh leicht angepasst); das SIEM kann die Kette also nachrechnen. Einträge versiegelter Bereiche, etwa der vertraulichen Akte des [Datenschutz-Add-ons](/pro/datenschutz-add-on/#vertrauliche-akte), erhält ein Ziel mit **allen Einträgen** nur als Platzhalter mit Zeitpunkt, Bereich und Hash; ein Ziel mit **Sicherheitsereignissen** erhält sie gar nicht.
 
 ## Einrichten
 
@@ -35,6 +36,86 @@ Jeder Eintrag ist die Zeile des Datei-Exports mit ihrem Hash; das SIEM kann die 
 4. Eine Testnachricht muss ankommen, bevor das Ziel Einträge erhält.
 
 </Steps>
+
+## Wazuh
+
+Wazuh nimmt selbst kein Syslog über TLS an. Davor steht deshalb rsyslog: Es empfängt die Einträge über TLS 1.3 und schreibt sie in eine Datei, die Wazuh liest. rsyslog läuft auf dem Wazuh-Server (nur Wazuh 4) oder auf einem Linux-Rechner mit Wazuh-Agent (Wazuh 4 und 5). Alle Vorlagen stehen auch auf der Seite **SIEM-Export** zum Kopieren bereit.
+
+<Steps>
+
+1. Installieren Sie rsyslog mit OpenSSL, unter Debian und Ubuntu:
+
+   ```bash
+   sudo apt install rsyslog rsyslog-openssl
+   ```
+
+2. Legen Sie `cert.pem`, `key.pem` und `ca.pem` unter `/etc/rsyslog.d/tls` ab, den Schlüssel nur für root und rsyslog lesbar. Das Zertifikat muss auf den Hostnamen des Rechners lauten. Unter Ubuntu darf rsyslog Dateien an anderen Orten nicht lesen (AppArmor).
+
+3. Speichern Sie diese Konfiguration als `/etc/rsyslog.d/30-sentryassets.conf`, prüfen Sie sie mit `sudo rsyslogd -N1` und starten Sie rsyslog neu:
+
+   ```text
+   global(
+     maxMessageSize="64k"
+     defaultNetstreamDriverCAFile="/etc/rsyslog.d/tls/ca.pem"
+     defaultNetstreamDriverCertFile="/etc/rsyslog.d/tls/cert.pem"
+     defaultNetstreamDriverKeyFile="/etc/rsyslog.d/tls/key.pem"
+   )
+   module(load="imtcp" StreamDriver.Name="ossl" StreamDriver.Mode="1" StreamDriver.AuthMode="anon"
+          gnutlsPriorityString="MinProtocol=TLSv1.3")
+   template(name="sentryassets" type="string" string="%msg%\n")
+   ruleset(name="sentryassets") {
+     action(type="omfile" file="/var/log/sentryassets/audit.json" template="sentryassets" fileCreateMode="0640")
+   }
+   input(type="imtcp" port="6514" ruleset="sentryassets")
+   ```
+
+4. Geben Sie Port 6514 in der Firewall **nur für den Server von SentryAssets** frei. rsyslog prüft nicht, wer sendet.
+
+5. Ergänzen Sie die Datei in `/var/ossec/etc/ossec.conf` des Wazuh-Agents oder des Wazuh-Servers und starten Sie ihn neu:
+
+   ```xml
+   <localfile>
+     <log_format>json</log_format>
+     <location>/var/log/sentryassets/audit.json</location>
+   </localfile>
+   ```
+
+6. Nur Wazuh 4: Speichern Sie diese Regeln auf dem Wazuh-Server als `/var/ossec/etc/rules/sentryassets_rules.xml` und starten Sie ihn neu. Sie melden jeden Eintrag, fehlgeschlagene Anmeldungen und viele Fehlversuche von einer Adresse:
+
+   ```xml
+   <group name="sentryassets,">
+     <rule id="110000" level="3">
+       <decoded_as>json</decoded_as>
+       <field name="integration">^sentryassets$</field>
+       <description>SentryAssets: $(action)</description>
+       <options>no_full_log</options>
+     </rule>
+     <rule id="110001" level="5">
+       <if_sid>110000</if_sid>
+       <action>auth.login_failed</action>
+       <description>SentryAssets: failed sign-in</description>
+       <group>authentication_failed,</group>
+     </rule>
+     <rule id="110002" level="10" frequency="8" timeframe="120">
+       <if_matched_sid>110001</if_matched_sid>
+       <same_srcip />
+       <description>SentryAssets: many failed sign-ins from $(srcip)</description>
+       <group>authentication_failures,</group>
+     </rule>
+   </group>
+   ```
+
+7. Legen Sie in SentryAssets ein Ziel der Art **Wazuh** an, mit dem Rechner, auf dem rsyslog läuft, als Host und bei einer eigenen CA mit deren Zertifikat.
+
+</Steps>
+
+**Wazuh 5** kennt diese Regeln nicht mehr. Legen Sie dort einen eigenen Decoder und eigene Regeln an; unsere Einträge erkennen Sie am Feld `integration` mit dem Wert `sentryassets`. Ohne Decoder speichert Wazuh 5 sie nur, wenn das Speichern nicht zugeordneter Ereignisse eingeschaltet ist.
+
+**Was anders ankommt:** Die Änderungen eines Eintrags stehen als ein Text in `changes`, damit der Index von Wazuh jeden Eintrag annimmt. Dazu kommen `integration` und `srcip`, die Adresse der Gegenstelle. Um den Hash nachzurechnen, lassen Sie diese beiden Felder weg und lesen `changes` als JSON. Ist ein Eintrag zu lang für Wazuh, kommt er ohne Änderungen und mit `changes_omitted` an; vollständig steht er im Audit-Log.
+
+:::caution[Personenbezogene Daten]
+Die Datei enthält Namen und Adressen. Begrenzen Sie mit `logrotate`, wie lange sie liegen bleibt, und den Zugriff auf root und die Administration. Wazuh prüft etwa jede Minute, ob die Datei ersetzt wurde; behalten Sie deshalb die letzte Datei und nutzen Sie `copytruncate` nicht.
+:::
 
 ## Verhalten
 
