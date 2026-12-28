@@ -51,7 +51,7 @@ Wazuh nimmt selbst kein Syslog über TLS an. Davor steht deshalb rsyslog: Es emp
 
 2. Legen Sie `cert.pem`, `key.pem` und `ca.pem` unter `/etc/rsyslog.d/tls` ab, den Schlüssel nur für root und rsyslog lesbar. Das Zertifikat muss auf den Hostnamen des Rechners lauten. Unter Ubuntu darf rsyslog Dateien an anderen Orten nicht lesen (AppArmor).
 
-3. Speichern Sie diese Konfiguration als `/etc/rsyslog.d/30-sentryassets.conf`, prüfen Sie sie mit `sudo rsyslogd -N1` und starten Sie rsyslog neu:
+3. Speichern Sie diese Konfiguration als `/etc/rsyslog.d/30-sentryassets.conf`, ersetzen Sie `IP-ADDRESS-OF-SENTRYASSETS` durch die Adresse des Servers von SentryAssets, prüfen Sie sie mit `sudo rsyslogd -N1` und starten Sie rsyslog neu:
 
    ```text
    global(
@@ -64,23 +64,47 @@ Wazuh nimmt selbst kein Syslog über TLS an. Davor steht deshalb rsyslog: Es emp
           gnutlsPriorityString="MinProtocol=TLSv1.3")
    template(name="sentryassets" type="string" string="%msg%\n")
    ruleset(name="sentryassets") {
-     action(type="omfile" file="/var/log/sentryassets/audit.json" template="sentryassets" fileCreateMode="0640")
+     if $fromhost-ip == "IP-ADDRESS-OF-SENTRYASSETS" then {
+       action(type="omfile" file="/var/log/sentryassets/audit.json" template="sentryassets"
+              dirCreateMode="0750" fileCreateMode="0640")
+     }
    }
    input(type="imtcp" port="6514" ruleset="sentryassets")
    ```
 
-4. Geben Sie Port 6514 in der Firewall **nur für den Server von SentryAssets** frei. rsyslog prüft nicht, wer sendet.
+4. Geben Sie Port 6514 in der Firewall **nur für den Server von SentryAssets** frei. rsyslog verwirft Nachrichten anderer Adressen, prüft aber kein Zertifikat des Absenders.
 
-5. Ergänzen Sie die Datei in `/var/ossec/etc/ossec.conf` des Wazuh-Agents oder des Wazuh-Servers und starten Sie ihn neu:
+5. Die Datei enthält Namen und Adressen. Speichern Sie diese Vorlage als `/etc/logrotate.d/sentryassets`, damit alte Einträge nach 14 Tagen gelöscht werden:
+
+   ```text
+   /var/log/sentryassets/audit.json {
+     daily
+     rotate 14
+     missingok
+     notifempty
+     compress
+     delaycompress
+     postrotate
+       systemctl kill -s HUP rsyslog.service
+     endscript
+   }
+   ```
+
+6. Legen Sie in SentryAssets ein Ziel der Art **Wazuh** an, mit dem Rechner, auf dem rsyslog läuft, als Host und bei einer eigenen CA mit deren Zertifikat. Senden Sie die Testnachricht: Damit legt rsyslog die Datei an. Sie muss vor dem nächsten Schritt da sein, sonst überspringt Wazuh die ersten Einträge.
+
+7. Ergänzen Sie die Datei in `/var/ossec/etc/ossec.conf` des Wazuh-Agents oder des Wazuh-Servers und starten Sie ihn neu:
 
    ```xml
    <localfile>
      <log_format>json</log_format>
      <location>/var/log/sentryassets/audit.json</location>
+     <only-future-events max-size="100MB">no</only-future-events>
    </localfile>
    ```
 
-6. Nur Wazuh 4: Speichern Sie diese Regeln auf dem Wazuh-Server als `/var/ossec/etc/rules/sentryassets_rules.xml` und starten Sie ihn neu. Sie melden jeden Eintrag, fehlgeschlagene Anmeldungen und viele Fehlversuche von einer Adresse:
+   SentryAssets sendet an Wazuh höchstens 1.000 Einträge je Minute, passend zu dessen Standardwerten. Damit nach einem längeren Ausfall von Wazuh nichts fehlt, erhöhen Sie `queue_size` unter `client_buffer` in der `ossec.conf` und `logcollector.queue_size` in `/var/ossec/etc/local_internal_options.conf` auf `100000`.
+
+8. Nur Wazuh 4: Speichern Sie diese Regeln auf dem Wazuh-Server als `/var/ossec/etc/rules/sentryassets_rules.xml` und starten Sie ihn neu. Sie melden jeden Eintrag, fehlgeschlagene Anmeldungen und viele Fehlversuche von einer Adresse:
 
    ```xml
    <group name="sentryassets,">
@@ -102,10 +126,15 @@ Wazuh nimmt selbst kein Syslog über TLS an. Davor steht deshalb rsyslog: Es emp
        <description>SentryAssets: many failed sign-ins from $(srcip)</description>
        <group>authentication_failures,</group>
      </rule>
+     <rule id="110003" level="5">
+       <if_sid>110000</if_sid>
+       <field name="changes_omitted">^true$</field>
+       <description>SentryAssets: $(action), changes too long, see the audit log</description>
+     </rule>
    </group>
    ```
 
-7. Legen Sie in SentryAssets ein Ziel der Art **Wazuh** an, mit dem Rechner, auf dem rsyslog läuft, als Host und bei einer eigenen CA mit deren Zertifikat.
+9. Senden Sie die Testnachricht noch einmal und prüfen Sie, ob sie mit der Aktion `siem.test` in Wazuh steht. Verwirft rsyslog sie wegen einer falschen Adresse, erfährt SentryAssets das nicht. Schalten Sie das Ziel erst danach ein.
 
 </Steps>
 
@@ -114,7 +143,7 @@ Wazuh nimmt selbst kein Syslog über TLS an. Davor steht deshalb rsyslog: Es emp
 **Was anders ankommt:** Die Änderungen eines Eintrags stehen als ein Text in `changes`, damit der Index von Wazuh jeden Eintrag annimmt. Dazu kommen `integration` und `srcip`, die Adresse der Gegenstelle. Um den Hash nachzurechnen, lassen Sie diese beiden Felder weg und lesen `changes` als JSON. Ist ein Eintrag zu lang für Wazuh, kommt er ohne Änderungen und mit `changes_omitted` an; vollständig steht er im Audit-Log.
 
 :::caution[Personenbezogene Daten]
-Die Datei enthält Namen und Adressen. Begrenzen Sie mit `logrotate`, wie lange sie liegen bleibt, und den Zugriff auf root und die Administration. Wazuh prüft etwa jede Minute, ob die Datei ersetzt wurde; behalten Sie deshalb die letzte Datei und nutzen Sie `copytruncate` nicht.
+Begrenzen Sie den Zugriff auf die Datei auf root und die Administration. Wazuh prüft etwa jede Minute, ob die Datei ersetzt wurde; behalten Sie deshalb die letzte Datei und nutzen Sie `copytruncate` nicht.
 :::
 
 ## Verhalten

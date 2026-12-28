@@ -51,7 +51,7 @@ Wazuh itself takes no syslog over TLS. So rsyslog stands in front of it: it rece
 
 2. Put `cert.pem`, `key.pem` and `ca.pem` in `/etc/rsyslog.d/tls`, the key readable for root and rsyslog only. The certificate must name the host of that machine. On Ubuntu, rsyslog may not read files elsewhere (AppArmor).
 
-3. Save this configuration as `/etc/rsyslog.d/30-sentryassets.conf`, check it with `sudo rsyslogd -N1` and restart rsyslog:
+3. Save this configuration as `/etc/rsyslog.d/30-sentryassets.conf`, replace `IP-ADDRESS-OF-SENTRYASSETS` by the address of the SentryAssets server, check it with `sudo rsyslogd -N1` and restart rsyslog:
 
    ```text
    global(
@@ -64,23 +64,47 @@ Wazuh itself takes no syslog over TLS. So rsyslog stands in front of it: it rece
           gnutlsPriorityString="MinProtocol=TLSv1.3")
    template(name="sentryassets" type="string" string="%msg%\n")
    ruleset(name="sentryassets") {
-     action(type="omfile" file="/var/log/sentryassets/audit.json" template="sentryassets" fileCreateMode="0640")
+     if $fromhost-ip == "IP-ADDRESS-OF-SENTRYASSETS" then {
+       action(type="omfile" file="/var/log/sentryassets/audit.json" template="sentryassets"
+              dirCreateMode="0750" fileCreateMode="0640")
+     }
    }
    input(type="imtcp" port="6514" ruleset="sentryassets")
    ```
 
-4. Open port 6514 in the firewall **for the SentryAssets server only**. rsyslog does not check who sends.
+4. Open port 6514 in the firewall **for the SentryAssets server only**. rsyslog drops messages from other addresses but checks no certificate of the sender.
 
-5. Add the file to `/var/ossec/etc/ossec.conf` of the Wazuh agent or the Wazuh server and restart it:
+5. The file holds names and addresses. Save this template as `/etc/logrotate.d/sentryassets` so that old entries are deleted after 14 days:
+
+   ```text
+   /var/log/sentryassets/audit.json {
+     daily
+     rotate 14
+     missingok
+     notifempty
+     compress
+     delaycompress
+     postrotate
+       systemctl kill -s HUP rsyslog.service
+     endscript
+   }
+   ```
+
+6. In SentryAssets, add a target of the kind **Wazuh** with the machine running rsyslog as the host and, if you use your own CA, its certificate. Send the test message: it makes rsyslog create the file. The file must be there before the next step, or Wazuh skips the first entries.
+
+7. Add the file to `/var/ossec/etc/ossec.conf` of the Wazuh agent or the Wazuh server and restart it:
 
    ```xml
    <localfile>
      <log_format>json</log_format>
      <location>/var/log/sentryassets/audit.json</location>
+     <only-future-events max-size="100MB">no</only-future-events>
    </localfile>
    ```
 
-6. Wazuh 4 only: save these rules on the Wazuh server as `/var/ossec/etc/rules/sentryassets_rules.xml` and restart it. They report every entry, failed sign-ins and many failed attempts from one address:
+   SentryAssets sends at most 1,000 entries a minute to Wazuh, which fits its defaults. So that nothing is missing after a longer outage of Wazuh, raise `queue_size` under `client_buffer` in `ossec.conf` and `logcollector.queue_size` in `/var/ossec/etc/local_internal_options.conf` to `100000`.
+
+8. Wazuh 4 only: save these rules on the Wazuh server as `/var/ossec/etc/rules/sentryassets_rules.xml` and restart it. They report every entry, failed sign-ins and many failed attempts from one address:
 
    ```xml
    <group name="sentryassets,">
@@ -102,10 +126,15 @@ Wazuh itself takes no syslog over TLS. So rsyslog stands in front of it: it rece
        <description>SentryAssets: many failed sign-ins from $(srcip)</description>
        <group>authentication_failures,</group>
      </rule>
+     <rule id="110003" level="5">
+       <if_sid>110000</if_sid>
+       <field name="changes_omitted">^true$</field>
+       <description>SentryAssets: $(action), changes too long, see the audit log</description>
+     </rule>
    </group>
    ```
 
-7. In SentryAssets, add a target of the kind **Wazuh** with the machine running rsyslog as the host and, if you use your own CA, its certificate.
+9. Send the test message once more and check that it is in Wazuh with the action `siem.test`. If rsyslog drops it because of a wrong address, SentryAssets does not learn of it. Only then switch the target on.
 
 </Steps>
 
@@ -114,7 +143,7 @@ Wazuh itself takes no syslog over TLS. So rsyslog stands in front of it: it rece
 **What arrives differently:** the changes of an entry are one text in `changes`, so that the index of Wazuh takes every entry. `integration` and `srcip`, the address of the other side, are added. To recompute the hash, leave out these two fields and read `changes` as JSON. An entry too long for Wazuh arrives without its changes and with `changes_omitted`; the audit log holds it in full.
 
 :::caution[Personal data]
-The file holds names and addresses. Use `logrotate` to limit how long it is kept, and limit access to root and the administrators. Wazuh checks about once a minute whether the file was replaced; so keep the last file and do not use `copytruncate`.
+Limit access to the file to root and the administrators. Wazuh checks about once a minute whether the file was replaced; so keep the last file and do not use `copytruncate`.
 :::
 
 ## Behaviour
